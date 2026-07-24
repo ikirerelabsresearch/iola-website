@@ -36,7 +36,7 @@ const team = [
   {
     initials: 'MM',
     photo: '/mayank.jpeg',
-    name: 'Mayank Mutha',
+    name: 'Mayank Jain Banda Mutha',
     role: 'Co-Founder & Head of Spacecraft Systems · India',
     bio: 'Aerospace engineer focused on spacecraft systems, mission design, and nanosatellite development. Contributes across systems engineering, spacecraft architecture, hardware development, and long-term technical execution of the IOLA roadmap.',
   },
