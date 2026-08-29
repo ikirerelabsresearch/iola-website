@@ -25,65 +25,36 @@ function Label({ children }: { children: React.ReactNode }) {
 
 const h2Style = { fontVariationSettings: "'wght' 580", letterSpacing: '-0.025em', color: '#111827' }
 
-const methodology = [
-  { step: 'Understand', desc: 'Study the physics, constraints, and operational realities of the problem.' },
-  { step: 'Simulate',   desc: 'Build environments that allow ideas to be tested before implementation.' },
-  { step: 'Validate',   desc: 'Measure performance, identify weaknesses, and compare against established baselines.' },
-  { step: 'Iterate',    desc: 'Improve designs through repeated experimentation.' },
-  { step: 'Deploy',     desc: 'Apply validated findings to future spacecraft systems.' },
-]
-
 const areas = [
   {
-    title: 'Orbital Simulation',
+    title: 'Orbital Dynamics & Mission Simulation',
     status: 'Active Research',
-    body: 'Building simulation environments that model orbital dynamics, spacecraft behavior, mission operations, and future satellite interactions. Simulation allows us to evaluate ideas before they become hardware.',
+    body: 'Propagation, manoeuvres, orbital environments and mission behaviour.',
     bullets: null as string[] | null,
   },
   {
-    title: 'Orbital Mechanics & Propagation',
+    title: 'Spacecraft Systems Modelling',
     status: 'Active Research',
-    body: 'Researching how spacecraft move, interact, and evolve within orbital environments. This includes orbital propagation, trajectory analysis, mission planning, and long-term orbital behavior modeling.',
+    body: 'Power, thermal, communications, attitude, payload and subsystem interactions.',
     bullets: null as string[] | null,
   },
   {
-    title: 'Conjunction Assessment',
-    status: 'Active Research',
-    body: 'Developing systems that identify and evaluate potential close approaches between orbital objects. Understanding conjunction risk is an important part of future autonomous spacecraft operations.',
-    bullets: null as string[] | null,
-  },
-  {
-    title: 'Autonomous Systems',
-    status: 'Active Research',
-    body: 'Exploring how spacecraft can make intelligent operational decisions with minimal human intervention. Areas of interest include:',
-    bullets: ['Autonomous planning', 'Decision making', 'Resource management', 'Mission adaptation', 'Operational optimization'],
-  },
-  {
-    title: 'Reinforcement Learning',
+    title: 'Autonomous Mission Systems',
     status: 'Research & Development',
-    body: 'Researching reinforcement learning approaches for future autonomous spacecraft behavior. The objective is to understand how intelligent agents might eventually support mission execution, coordination, and decision-making in complex orbital environments. Current work focuses on experimentation, benchmarking, and environment development.',
+    body: 'Planning, coordination, learning and safe decision-making.',
     bullets: null as string[] | null,
   },
   {
-    title: 'Multipurpose Nanosatellite Architecture',
+    title: 'Space Domain Awareness',
+    status: 'Active Research',
+    body: 'Orbital traffic, conjunction risk and operational context.',
+    bullets: null as string[] | null,
+  },
+  {
+    title: 'Simulation-to-Flight Systems',
     status: 'Research & Development',
-    body: 'Researching spacecraft architectures capable of supporting multiple mission profiles from a single platform. This includes:',
-    bullets: ['System design', 'Mission flexibility', 'Payload integration', 'Operational adaptability', 'Future onboard autonomy'],
-  },
-]
-
-const currentFocus = [
-  {
-    title: 'Orbital Simulation',
-    desc: 'Improving our ability to model and understand orbital environments.',
-  },
-  {
-    title: 'Conjunction Assessment',
-    desc: 'Developing methods for identifying and analyzing close orbital approaches.',
-  },
-  {
-    title: 'Autonomous Systems Research',
-    desc: 'Exploring decision-making systems that may contribute to future autonomous spacecraft operations.',
+    body: 'Keeping ground, simulation and future flight software coherent.',
+    bullets: null as string[] | null,
   },
 ]
 
@@ -91,17 +62,11 @@ const collaborators = [
   'Researchers',
   'Universities',
   'Aerospace engineers',
-  'Machine learning practitioners',
-  'Space agencies',
   'Technical collaborators',
 ]
 
 export default function Research() {
-  const introRef    = useReveal()
-  const methodRef   = useReveal()
   const areasRef    = useReveal()
-  const focusRef    = useReveal()
-  const visionRef   = useReveal()
   const collabRef   = useReveal()
 
   return (
@@ -121,57 +86,10 @@ export default function Research() {
             Research Before Flight
           </h1>
           <p style={{ fontSize: '1.05rem', color: '#64748b', lineHeight: '1.7', maxWidth: '520px' }}>
-            Developing the scientific, engineering, and autonomy foundations required for programmable autonomous multipurpose nanosatellites.
+            We investigate the engineering problems that must be solved before autonomous spacecraft can be trusted in operation.
           </p>
         </div>
       </section>
-
-      {/* ── Why Research Matters ──────────────────────── */}
-      <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={introRef} className="reveal">
-          <Label>Introduction</Label>
-          <h2 className="text-2xl mb-6" style={h2Style}>Why Research Matters</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>Space systems are expensive to build, difficult to modify, and unforgiving of mistakes.</p>
-            <p>A software bug can be patched. A satellite already in orbit is far less forgiving.</p>
-            <p>For that reason, research sits at the center of everything we do. Before hardware is designed, before systems are deployed, and before missions are flown, we validate ideas through simulation, experimentation, and first-principles engineering.</p>
-            <p>Our goal is simple: reduce uncertainty before reaching orbit.</p>
-          </div>
-        </div>
-      </section>
-
-      <div style={{ borderTop: '1px solid #e2e8f0' }} />
-
-      {/* ── Research Methodology ──────────────────────── */}
-      <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={methodRef} className="reveal">
-          <Label>Research Methodology</Label>
-          <h2 className="text-2xl mb-4" style={h2Style}>How We Approach Problems</h2>
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '24px' }}>
-            Our research process follows a simple sequence:
-          </p>
-
-          <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)', marginBottom: '24px' }}>
-            {methodology.map((m, i) => (
-              <div key={m.step} style={{
-                display: 'flex', gap: '20px', alignItems: 'flex-start',
-                padding: '20px 24px',
-                borderBottom: i < methodology.length - 1 ? '1px solid #f1f5f9' : 'none',
-                background: '#fff',
-              }}>
-                <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#1E5FA8', flexShrink: 0, paddingTop: '2px', minWidth: '72px' }}>{m.step}</p>
-                <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.7' }}>{m.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            This process allows us to move deliberately while reducing technical and operational risk.
-          </p>
-        </div>
-      </section>
-
-      <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
       {/* ── Research Areas ────────────────────────────── */}
       <section className="py-20 max-w-[720px] mx-auto px-8">
@@ -224,60 +142,13 @@ export default function Research() {
 
       <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
-      {/* ── Current Focus ─────────────────────────────── */}
-      <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={focusRef} className="reveal">
-          <Label>Current Development Focus</Label>
-          <h2 className="text-2xl mb-4" style={h2Style}>What We Are Working On Today</h2>
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '24px' }}>
-            Our current efforts are focused on three primary objectives:
-          </p>
-
-          <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)', marginBottom: '24px' }}>
-            {currentFocus.map((f, i) => (
-              <div key={f.title} style={{
-                padding: '24px 28px',
-                borderBottom: i < currentFocus.length - 1 ? '1px solid #e2e8f0' : 'none',
-                background: i === 0 ? '#f0f4f9' : '#fff',
-                borderLeft: i === 0 ? '3px solid #0A2463' : '3px solid transparent',
-              }}>
-                <p style={{ fontWeight: 600, fontSize: '14px', color: '#111827', marginBottom: '4px', letterSpacing: '-0.01em' }}>{f.title}</p>
-                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7' }}>{f.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            These research areas form the foundation for later hardware development.
-          </p>
-        </div>
-      </section>
-
-      <div style={{ borderTop: '1px solid #e2e8f0' }} />
-
-      {/* ── Long-Term Vision ──────────────────────────── */}
-      <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={visionRef} className="reveal">
-          <Label>Long-Term Research Vision</Label>
-          <h2 className="text-2xl mb-6" style={h2Style}>From Research To Spacecraft</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>Research is not the final objective.</p>
-            <p>The purpose of research is to inform engineering decisions.</p>
-            <p>The insights generated through simulation, orbital analysis, autonomy research, and spacecraft architecture studies ultimately feed into the development of future programmable autonomous multipurpose nanosatellites.</p>
-            <p>Every experiment, benchmark, and validation effort moves us one step closer to that goal.</p>
-          </div>
-        </div>
-      </section>
-
-      <div style={{ borderTop: '1px solid #e2e8f0' }} />
-
       {/* ── Open Collaboration ────────────────────────── */}
       <section className="py-20 max-w-[720px] mx-auto px-8">
         <div ref={collabRef} className="reveal">
           <Label>Open Collaboration</Label>
           <h2 className="text-2xl mb-6" style={h2Style}>Work With Us</h2>
           <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '16px' }}>
-            We welcome conversations with:
+            We welcome conversations with researchers, universities, aerospace engineers, and technical collaborators whose work aligns with ours.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '28px' }}>
             {collaborators.map(c => (
@@ -288,7 +159,7 @@ export default function Research() {
             ))}
           </div>
           <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '28px' }}>
-            If your work aligns with our mission, we'd love to hear from you.
+            If your work aligns with our mission, we would like to hear from you.
           </p>
           <a
             href="/contact"

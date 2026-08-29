@@ -25,15 +25,6 @@ function Label({ children }: { children: React.ReactNode }) {
 
 const h2Style = { fontVariationSettings: "'wght' 580", letterSpacing: '-0.025em', color: '#111827' }
 
-const buildingItems = [
-  'Orbital simulation systems',
-  'Autonomous decision-making systems',
-  'Orbital mechanics and conjunction analysis',
-  'Reinforcement learning environments',
-  'Spacecraft architectures',
-  'Future onboard autonomy technologies',
-]
-
 const roles = [
   {
     title: 'Machine Learning & Autonomous Systems',
@@ -106,11 +97,11 @@ export default function Careers() {
             <Label>Careers</Label>
           </div>
           <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontVariationSettings: "'wght' 600", letterSpacing: '-0.03em', lineHeight: '1.08', color: '#111827', marginBottom: '16px' }}>
-            Build The Future Of<br />
-            <span style={{ color: '#0A2463' }}>Autonomous Spacecraft</span>
+            Build the Systems That Make<br />
+            <span style={{ color: '#0A2463' }}>Autonomous Spacecraft Possible</span>
           </h1>
           <p style={{ fontSize: '1.05rem', color: '#64748b', lineHeight: '1.7', maxWidth: '500px' }}>
-            Join us as we develop programmable autonomous multipurpose nanosatellites and the technologies that will power the next generation of space systems.
+            IOLA works across software engineering, orbital mechanics, spacecraft systems, autonomy and mission operations.
           </p>
         </div>
       </section>
@@ -125,13 +116,10 @@ export default function Careers() {
             </div>
             <div style={{ padding: '24px 28px', background: '#fff', display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.8' }}>
-                IOLA is an early-stage aerospace research and engineering company. We are pre-revenue, pre-funding, and focused on solving difficult technical problems that may take years to fully realize.
+                We are an early team. Every hire materially changes the company.
               </p>
               <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.8' }}>
-                The people joining today are not joining a mature aerospace company. They are helping build one. This stage requires curiosity, patience, and a willingness to work on problems with long development horizons and uncertain answers.
-              </p>
-              <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.8' }}>
-                In return, contributors gain direct exposure to frontier research, spacecraft development, autonomous systems, and the opportunity to help shape a company from its earliest stages.
+                We recruit selectively for people who can own difficult problems across disciplines and remain close to the engineering.
               </p>
             </div>
           </div>
@@ -141,18 +129,9 @@ export default function Careers() {
         <div ref={buildRef} className="reveal" style={{ marginBottom: '56px' }}>
           <Label>What We Are Building</Label>
           <h2 className="text-2xl mb-4" style={h2Style}>The Mission</h2>
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '16px' }}>
-            Our long-term objective is to develop programmable autonomous multipurpose nanosatellites capable of performing multiple missions from a single spacecraft platform. To get there, we are researching and developing:
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
+            Our objective is to build autonomous multipurpose orbital infrastructure. To get there, we are developing the software, autonomy and spacecraft systems required to design, validate and operate future satellite fleets.
           </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '16px' }}>
-            {buildingItems.map(item => (
-              <div key={item} style={{ display: 'flex', gap: '10px', alignItems: 'baseline' }}>
-                <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#0A2463', flexShrink: 0, display: 'inline-block', opacity: 0.5 }} />
-                <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.7' }}>{item}</p>
-              </div>
-            ))}
-          </div>
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>Every contributor helps move that mission forward.</p>
         </div>
 
         {/* ── Areas of Interest ─────────────────────────── */}

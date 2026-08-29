@@ -68,58 +68,19 @@ const beliefs = [
   },
 ]
 
-const stages = [
-  {
-    n: '01',
-    title: 'Research & Simulation',
-    desc: 'Developing the environments and tools required to study spacecraft behavior, orbital dynamics, and mission operations.',
-  },
-  {
-    n: '02',
-    title: 'Autonomy & Coordination',
-    desc: 'Researching intelligent decision-making systems capable of supporting future autonomous spacecraft operations.',
-  },
-  {
-    n: '03',
-    title: 'Multipurpose Nanosatellite Development',
-    desc: 'Applying validated research toward the design and development of programmable autonomous nanosatellite platforms.',
-  },
-]
-
-const autonomyPoints = [
-  'Respond to changing conditions',
-  'Optimize mission performance',
-  'Manage routine operations',
-  'Improve operational efficiency',
-  'Scale beyond traditional management approaches',
-]
-
-const researchAreas = [
-  'Orbital simulation',
-  'Orbital mechanics',
-  'Conjunction assessment',
-  'Autonomous decision systems',
-  'Reinforcement learning research',
-  'Nanosatellite architecture development',
-]
-
-const applications = [
-  'Earth observation',
-  'Environmental monitoring',
-  'Communications: Internet, Voice, SMS',
-  'Logistics support',
-  'Scientific research',
+const buildingItems = [
+  { name: 'IkirereSim', desc: 'Mission engineering and simulation.' },
+  { name: 'IkirereOrbit', desc: 'Orbital awareness and traffic risk.' },
+  { name: 'IkirereMesh', desc: 'Autonomy and fleet coordination under development.' },
+  { name: 'Future IOLA Spacecraft', desc: 'The physical infrastructure these systems are ultimately being built to operate.' },
 ]
 
 export default function About() {
-  const missionRef    = useReveal()
-  const buildingRef   = useReveal()
-  const autonomyRef   = useReveal()
-  const researchRef   = useReveal()
-  const stagesRef     = useReveal()
-  const teamRef       = useReveal()
-  const beliefRef     = useReveal()
-  const closingRef    = useReveal()
+  const missionRef  = useReveal()
+  const buildingRef = useReveal()
+  const purposeRef  = useReveal()
+  const teamRef     = useReveal()
+  const beliefRef   = useReveal()
 
   return (
     <>
@@ -139,11 +100,11 @@ export default function About() {
             <Label>About IOLA</Label>
           </div>
           <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontVariationSettings: "'wght' 600", letterSpacing: '-0.03em', lineHeight: '1.1', color: '#111827', marginBottom: '16px' }}>
-            Building The Future Of<br />
-            <span style={{ color: '#0A2463' }}>Multipurpose Spacecraft</span>
+            Building The Operating Infrastructure For<br />
+            <span style={{ color: '#0A2463' }}>Autonomous Space Systems</span>
           </h1>
           <p style={{ fontSize: '1.05rem', color: '#64748b', lineHeight: '1.7', maxWidth: '540px' }}>
-            Ikirere Orbital Labs is a team of ML researchers and aerospace engineers developing programmable autonomous multipurpose nanosatellites designed to perform multiple missions from a single spacecraft. Our mission is to help make space systems more capable, accessible, and adaptable for the next generation of space applications.
+            Ikirere Orbital Labs is a research and engineering company building autonomous multipurpose orbital infrastructure. Our work begins with software, progresses through autonomy and flight validation, and ultimately leads to IOLA-owned spacecraft operating as a coordinated fleet.
           </p>
         </div>
       </section>
@@ -154,12 +115,11 @@ export default function About() {
           <Label>Mission</Label>
           <h2 className="text-2xl mb-6" style={h2}>Why We Exist</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>For decades, most satellites have been designed around a simple principle: one spacecraft, one mission.</p>
-            <p>A communications satellite handles communications. An Earth observation satellite performs imaging. A weather satellite performs weather monitoring.</p>
-            <p>This approach has delivered tremendous value, but it also creates significant limitations. Development cycles remain long, costs remain high, and mission flexibility is constrained once a spacecraft reaches orbit.</p>
-            <p>We believe the future will look different.</p>
-            <p>Just as computers evolved from specialized machines into programmable platforms capable of supporting countless applications, we believe spacecraft will evolve into programmable autonomous systems capable of supporting multiple missions throughout their operational lifetime.</p>
-            <p>IOLA exists to help build that future.</p>
+            <p>Space systems are becoming more numerous, more capable and more operationally complex.</p>
+            <p>Designing a spacecraft remains fragmented across specialised tools. Understanding the live orbital environment requires another operational layer. Coordinating fleets introduces still more decisions that cannot scale indefinitely through human operators alone.</p>
+            <p>We believe these problems converge.</p>
+            <p>A reusable spacecraft fleet requires a reusable operating architecture beneath it.</p>
+            <p>That is what IOLA is building.</p>
           </div>
         </div>
       </section>
@@ -170,107 +130,37 @@ export default function About() {
       <section className="py-20 max-w-[720px] mx-auto px-8">
         <div ref={buildingRef} className="reveal">
           <Label>What We Are Building</Label>
-          <h2 className="text-2xl mb-6" style={h2}>Programmable Autonomous Multipurpose Nanosatellites</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>Our long-term objective is the development of nanosatellite systems that can support multiple mission profiles from a single spacecraft architecture.</p>
-            <p>Potential applications include:</p>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', margin: '16px 0 20px 0' }}>
-            {applications.map(a => (
-              <div key={a} style={{ display: 'flex', gap: '10px', alignItems: 'baseline' }}>
-                <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#0A2463', flexShrink: 0, display: 'inline-block', opacity: 0.5 }} />
-                <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.7' }}>{a}</p>
+          <h2 className="text-2xl mb-6" style={h2}>The IOLA System</h2>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0', border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)', marginBottom: '24px' }}>
+            {buildingItems.map((item, i) => (
+              <div key={item.name} style={{
+                padding: '24px 28px',
+                borderBottom: i < buildingItems.length - 1 ? '1px solid #e2e8f0' : 'none',
+                background: '#fff',
+              }}>
+                <p style={{ fontWeight: 600, fontSize: '14.5px', color: '#111827', marginBottom: '6px', letterSpacing: '-0.01em' }}>{item.name}</p>
+                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7' }}>{item.desc}</p>
               </div>
             ))}
           </div>
+
           <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            Rather than designing a new spacecraft for every mission, we are exploring how future satellite platforms can become more adaptable, reconfigurable, reusable and capable.
+            These are not four separate ambitions. They are stages of one system.
           </p>
         </div>
       </section>
 
       <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
-      {/* ── Why Autonomy Matters ─────────────────────── */}
+      {/* ── Long-Term Purpose ────────────────────────── */}
       <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={autonomyRef} className="reveal">
-          <Label>Autonomy</Label>
-          <h2 className="text-2xl mb-6" style={h2}>Spacecraft Must Become Smarter</h2>
+        <div ref={purposeRef} className="reveal">
+          <Label>Vision</Label>
+          <h2 className="text-2xl mb-6" style={h2}>One Spacecraft Family. Multiple Missions. One Coordinated Fleet.</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>As satellite networks grow and orbital environments become increasingly complex, human operators alone cannot manage every decision across every spacecraft.</p>
-            <p>Future systems will require increasing levels of autonomy.</p>
-            <p>Autonomous systems can help spacecraft:</p>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', margin: '16px 0 20px 0' }}>
-            {autonomyPoints.map(a => (
-              <div key={a} style={{ display: 'flex', gap: '10px', alignItems: 'baseline' }}>
-                <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#0A2463', flexShrink: 0, display: 'inline-block', opacity: 0.5 }} />
-                <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.7' }}>{a}</p>
-              </div>
-            ))}
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>For us, autonomy is not a separate product.</p>
-            <p>It is a foundational capability of future multipurpose spacecraft.</p>
-          </div>
-        </div>
-      </section>
-
-      <div style={{ borderTop: '1px solid #e2e8f0' }} />
-
-      {/* ── Why Research Comes First ─────────────────── */}
-      <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={researchRef} className="reveal">
-          <Label>Research</Label>
-          <h2 className="text-2xl mb-6" style={h2}>Build Carefully. Validate Early.</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>Space is unforgiving.</p>
-            <p>Mistakes discovered after launch are expensive, difficult to correct, and sometimes impossible to recover from.</p>
-            <p>For that reason, we begin with research and validation.</p>
-            <p>Our work includes:</p>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', margin: '16px 0 20px 0' }}>
-            {researchAreas.map(r => (
-              <div key={r} style={{ display: 'flex', gap: '10px', alignItems: 'baseline' }}>
-                <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#0A2463', flexShrink: 0, display: 'inline-block', opacity: 0.5 }} />
-                <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.7' }}>{r}</p>
-              </div>
-            ))}
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>Every capability is studied, tested, and validated before it informs future spacecraft development.</p>
-            <p>Research is not the destination.</p>
-            <p>Research is how we reduce risk before building hardware.</p>
-          </div>
-        </div>
-      </section>
-
-      <div style={{ borderTop: '1px solid #e2e8f0' }} />
-
-      {/* ── Development Stages ───────────────────────── */}
-      <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={stagesRef} className="reveal">
-          <Label>Development Approach</Label>
-          <h2 className="text-2xl mb-4" style={h2}>Building In Stages</h2>
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '24px' }}>We follow a phased development approach.</p>
-
-          <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)', marginBottom: '24px' }}>
-            {stages.map((s, i) => (
-              <div key={s.n} style={{
-                padding: '24px 28px',
-                borderBottom: i < stages.length - 1 ? '1px solid #e2e8f0' : 'none',
-                background: '#fff',
-              }}>
-                <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#94a3b8', marginBottom: '6px' }}>Phase {s.n}</p>
-                <p style={{ fontWeight: 600, fontSize: '14.5px', color: '#111827', marginBottom: '6px', letterSpacing: '-0.01em' }}>{s.title}</p>
-                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7' }}>{s.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>Each phase builds on the one before it.</p>
-            <p>The goal is steady progress, not shortcuts.</p>
+            <p>IOLA intends to operate autonomous multipurpose spacecraft supporting applications across telecommunications, climate and environmental monitoring, agriculture, mapping, and security and defence.</p>
+            <p>Customers ultimately access capability rather than having to build and operate an entire satellite system themselves.</p>
           </div>
         </div>
       </section>
@@ -338,20 +228,6 @@ export default function About() {
                 <p style={{ fontSize: '13.5px', color: '#64748b', lineHeight: '1.75' }}>{b.body}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <div style={{ borderTop: '1px solid #e2e8f0' }} />
-
-      {/* ── Closing ──────────────────────────────────── */}
-      <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={closingRef} className="reveal">
-          <Label>Vision</Label>
-          <h2 className="text-2xl mb-6" style={h2}>Building Toward A More Capable Space Future</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>We believe future spacecraft will become more autonomous, more adaptable, and capable of supporting a broader range of missions than today's systems.</p>
-            <p>Our focus is building toward that future through disciplined research, careful engineering, and long-term execution.</p>
           </div>
         </div>
       </section>

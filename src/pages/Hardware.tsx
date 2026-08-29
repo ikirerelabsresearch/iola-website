@@ -801,10 +801,10 @@ export default function Hardware() {
         pointerEvents: 'none',
       }}>
         <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#94a3b8', margin: 0 }}>
-          Hardware · IOLA-H1-RA-0001 v0.5
+          Horizon-1
         </p>
         <p style={{ fontSize: '18px', fontWeight: 600, letterSpacing: '-0.02em', color: '#111827', margin: '2px 0 0' }}>
-          Horizon-1 · 12U XL Flat-Sat
+          Flight validation for the IOLA operating stack
         </p>
       </div>
 
@@ -817,7 +817,7 @@ export default function Hardware() {
           {Object.keys(COMPONENTS).length} components
         </p>
         <p style={{ fontSize: '11px', color: '#64748b', margin: '2px 0 0', letterSpacing: '0.02em' }}>
-          Phase 0 / Phase A Architecture Study
+          Architecture & Engineering Validation
         </p>
       </div>
 

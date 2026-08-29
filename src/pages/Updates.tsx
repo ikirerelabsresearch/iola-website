@@ -140,10 +140,10 @@ export default function Updates() {
             <Label>Updates</Label>
           </div>
           <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontVariationSettings: "'wght' 600", letterSpacing: '-0.03em', lineHeight: '1.08', color: '#111827', marginBottom: '16px' }}>
-            Our Progress
+            What We Build. What We Learn. What Changes.
           </h1>
           <p style={{ fontSize: '1.05rem', color: '#64748b', lineHeight: '1.7', maxWidth: '480px' }}>
-            Progress updates, research milestones, technical breakthroughs, lessons learned, and development progress as we work toward programmable autonomous multipurpose nanosatellites.
+            We publish meaningful engineering, research and company milestones as they happen.
           </p>
         </div>
       </section>
