@@ -27,10 +27,11 @@ function Label({ children }: { children: React.ReactNode }) {
 const h2Style = { fontVariationSettings: "'wght' 580", letterSpacing: '-0.025em', color: '#111827' }
 
 export default function Contact() {
-  const optionsRef  = useReveal()
-  const connectRef  = useReveal()
-  const philoRef    = useReveal()
-  const closingRef  = useReveal()
+  const optionsRef      = useReveal()
+  const partnershipsRef = useReveal()
+  const connectRef      = useReveal()
+  const philoRef        = useReveal()
+  const closingRef      = useReveal()
 
   return (
     <>
@@ -46,11 +47,11 @@ export default function Contact() {
             <Label>Contact</Label>
           </div>
           <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontVariationSettings: "'wght' 600", letterSpacing: '-0.03em', lineHeight: '1.1', color: '#111827', marginBottom: '16px' }}>
-            {"Bring Us a Real Spacecraft"}<br />
+            {"Bring Us a Spacecraft"}<br />
             <span style={{ color: '#0A2463' }}>or Mission Problem</span>
           </h1>
           <p style={{ fontSize: '1.05rem', color: '#64748b', lineHeight: '1.7', maxWidth: '480px' }}>
-            We work with spacecraft companies, operators, universities, research teams, aerospace organisations and government partners. If you are designing a spacecraft, validating a mission, analysing the orbital environment or exploring autonomous operations, we would like to understand the problem.
+            Ikirere works with spacecraft companies, operators, universities, government organisations, technology partners and investors.
           </p>
         </div>
       </section>
@@ -66,7 +67,7 @@ export default function Contact() {
             <div style={{ padding: '28px 28px 28px 24px', borderBottom: '1px solid #e2e8f0', borderLeft: '3px solid #0A2463', background: '#f8fafc' }}>
               <p style={{ fontWeight: 600, fontSize: '14.5px', color: '#111827', marginBottom: '8px', letterSpacing: '-0.01em' }}>Customers & Pilot Projects</p>
               <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7', marginBottom: '12px' }}>
-                Mission engineering, simulation and orbital-awareness problems.
+                For spacecraft simulation, mission engineering, orbital intelligence, conjunction analysis or autonomous-operations requirements.
               </p>
               <a href="mailto:research@ikirere.com" style={{ color: '#0A2463', fontSize: '14px', fontWeight: 500, textDecoration: 'underline', textDecorationColor: 'rgba(10,36,99,0.3)' }}>
                 research@ikirere.com
@@ -78,9 +79,12 @@ export default function Contact() {
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = 'transparent'; (e.currentTarget as HTMLElement).style.background = '#fff' }}
             >
               <p style={{ fontWeight: 600, fontSize: '14.5px', color: '#111827', marginBottom: '8px', letterSpacing: '-0.01em' }}>Research Collaboration</p>
-              <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7' }}>
-                One real problem. One scoped study. One concrete output.
+              <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7', marginBottom: '12px' }}>
+                For work involving orbital mechanics, spacecraft systems, simulation, autonomous systems, reinforcement learning or related technical research.
               </p>
+              <a href="mailto:research@ikirere.com" style={{ color: '#0A2463', fontSize: '14px', fontWeight: 500, textDecoration: 'underline', textDecorationColor: 'rgba(10,36,99,0.3)' }}>
+                research@ikirere.com
+              </a>
             </div>
 
             <div style={{ padding: '28px 28px 28px 24px', borderBottom: '1px solid #e2e8f0', borderLeft: '3px solid transparent', background: '#fff', transition: 'border-left-color 0.2s, background 0.2s' }}
@@ -88,8 +92,60 @@ export default function Contact() {
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = 'transparent'; (e.currentTarget as HTMLElement).style.background = '#fff' }}
             >
               <p style={{ fontWeight: 600, fontSize: '14.5px', color: '#111827', marginBottom: '8px', letterSpacing: '-0.01em' }}>Technical & Industry Partnerships</p>
+              <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7', marginBottom: '12px' }}>
+                For spacecraft systems, mission software, ground infrastructure, autonomy, aerospace engineering or flight-integration partnerships.
+              </p>
+              <a href="mailto:research@ikirere.com" style={{ color: '#0A2463', fontSize: '14px', fontWeight: 500, textDecoration: 'underline', textDecorationColor: 'rgba(10,36,99,0.3)' }}>
+                research@ikirere.com
+              </a>
+            </div>
+
+            <div style={{ padding: '28px 28px 28px 24px', borderBottom: '1px solid #e2e8f0', borderLeft: '3px solid transparent', background: '#fff', transition: 'border-left-color 0.2s, background 0.2s' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = '#0A2463'; (e.currentTarget as HTMLElement).style.background = '#f8fafc' }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = 'transparent'; (e.currentTarget as HTMLElement).style.background = '#fff' }}
+            >
+              <p style={{ fontWeight: 600, fontSize: '14.5px', color: '#111827', marginBottom: '8px', letterSpacing: '-0.01em' }}>Government & Strategic Partnerships</p>
+              <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7', marginBottom: '12px' }}>
+                For sovereign space capability, mission systems, orbital intelligence, security applications and long-term infrastructure programmes.
+              </p>
+              <a href="mailto:research@ikirere.com" style={{ color: '#0A2463', fontSize: '14px', fontWeight: 500, textDecoration: 'underline', textDecorationColor: 'rgba(10,36,99,0.3)' }}>
+                research@ikirere.com
+              </a>
+            </div>
+
+            <div style={{ padding: '28px 28px 28px 24px', borderLeft: '3px solid transparent', background: '#fff', transition: 'border-left-color 0.2s, background 0.2s' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = '#0A2463'; (e.currentTarget as HTMLElement).style.background = '#f8fafc' }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = 'transparent'; (e.currentTarget as HTMLElement).style.background = '#fff' }}
+            >
+              <p style={{ fontWeight: 600, fontSize: '14.5px', color: '#111827', marginBottom: '8px', letterSpacing: '-0.01em' }}>Investment</p>
+              <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7', marginBottom: '12px' }}>
+                For investors interested in autonomous space systems, orbital infrastructure, aerospace software and spacecraft platforms.
+              </p>
+              <a href="mailto:jason@ikirere.com" style={{ color: '#0A2463', fontSize: '14px', fontWeight: 500, textDecoration: 'underline', textDecorationColor: 'rgba(10,36,99,0.3)' }}>
+                jason@ikirere.com
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        {/* ── Partnerships ─────────────────────────────── */}
+        <div ref={partnershipsRef} className="reveal" style={{ marginBottom: '56px' }}>
+          <Label>Partnerships</Label>
+          <h2 className="text-2xl mb-6" style={h2Style}>Working Across Industries</h2>
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '24px' }}>
+            Ikirere works with U.S. technology partners including Kingdom Built Technologies and Tirion Industries across orbital intelligence, space systems and defense applications.
+          </p>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0', border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
+
+            <div style={{ padding: '28px 28px 28px 24px', borderBottom: '1px solid #e2e8f0', borderLeft: '3px solid transparent', background: '#fff', transition: 'border-left-color 0.2s, background 0.2s' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = '#0A2463'; (e.currentTarget as HTMLElement).style.background = '#f8fafc' }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = 'transparent'; (e.currentTarget as HTMLElement).style.background = '#fff' }}
+            >
+              <p style={{ fontWeight: 600, fontSize: '14.5px', color: '#111827', marginBottom: '8px', letterSpacing: '-0.01em' }}>Kingdom Built Technologies</p>
               <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7' }}>
-                Spacecraft, mission software, autonomy, ground systems and flight integration.
+                Joint work on IkirereOrbit and orbital-intelligence capabilities.
               </p>
             </div>
 
@@ -97,9 +153,9 @@ export default function Contact() {
               onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = '#0A2463'; (e.currentTarget as HTMLElement).style.background = '#f8fafc' }}
               onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = 'transparent'; (e.currentTarget as HTMLElement).style.background = '#fff' }}
             >
-              <p style={{ fontWeight: 600, fontSize: '14.5px', color: '#111827', marginBottom: '8px', letterSpacing: '-0.01em' }}>Government & Strategic Partnerships</p>
+              <p style={{ fontWeight: 600, fontSize: '14.5px', color: '#111827', marginBottom: '8px', letterSpacing: '-0.01em' }}>Tirion Industries</p>
               <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7' }}>
-                Sovereign capability, orbital operations, research programmes and long-term infrastructure.
+                Integration of satellite and space-domain capability into defense and security intelligence applications.
               </p>
             </div>
 
@@ -173,14 +229,21 @@ export default function Contact() {
           <Label>Response Philosophy</Label>
           <h2 className="text-2xl mb-6" style={h2Style}>Every Serious Inquiry Is Read</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>Every serious inquiry is read directly by the founding team.</p>
+            <p>Tell us:</p>
+            <ul style={{ paddingLeft: '20px', margin: 0 }}>
+              <li>who you are</li>
+              <li>what mission or problem you are working on</li>
+              <li>what capability you need</li>
+              <li>where you believe Ikirere can contribute</li>
+            </ul>
+            <p>Serious technical, commercial, government and investment inquiries are reviewed directly by the founding team.</p>
           </div>
         </div>
 
         {/* ── Closing ───────────────────────────────────── */}
         <div ref={closingRef} className="reveal" style={{ paddingTop: '40px', borderTop: '1px solid #e2e8f0' }}>
           <Label>Get In Touch</Label>
-          <h2 className="text-2xl mb-6" style={h2Style}>Start a Conversation</h2>
+          <h2 className="text-2xl mb-6" style={h2Style}>Start the Conversation</h2>
           <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '28px' }}>
             If you have a real spacecraft problem, a mission question, or a partnership opportunity, we would like to hear from you.
           </p>
@@ -198,7 +261,7 @@ export default function Contact() {
             onMouseEnter={e => (e.currentTarget.style.background = '#0d2d7a')}
             onMouseLeave={e => (e.currentTarget.style.background = '#0A2463')}
           >
-            Start a Conversation
+            Contact Ikirere
             <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 7h9M7.5 3l4 4-4 4"/></svg>
           </a>
         </div>

@@ -29,7 +29,7 @@ const areas = [
   {
     title: 'Orbital Dynamics & Mission Simulation',
     status: 'Active Research',
-    body: 'Propagation, manoeuvres, orbital environments and mission behaviour.',
+    body: 'Propagation, manoeuvres, orbital environments, mission geometry and spacecraft behaviour.',
     bullets: null as string[] | null,
   },
   {
@@ -41,33 +41,47 @@ const areas = [
   {
     title: 'Autonomous Mission Systems',
     status: 'Research & Development',
-    body: 'Planning, coordination, learning and safe decision-making.',
+    body: 'Planning, coordination, decision-making, learning and safe autonomous operations.',
     bullets: null as string[] | null,
   },
   {
     title: 'Space Domain Awareness',
     status: 'Active Research',
-    body: 'Orbital traffic, conjunction risk and operational context.',
+    body: 'Orbital traffic, conjunction risk, object behaviour and operational context.',
     bullets: null as string[] | null,
   },
   {
     title: 'Simulation-to-Flight Systems',
     status: 'Research & Development',
-    body: 'Keeping ground, simulation and future flight software coherent.',
+    body: 'Keeping simulation, ground software and future flight systems technically coherent.',
     bullets: null as string[] | null,
   },
 ]
 
-const collaborators = [
-  'Researchers',
-  'Universities',
-  'Aerospace engineers',
-  'Technical collaborators',
+const currentWorkItems = [
+  'Spacecraft digital twins',
+  'Orbital propagation and manoeuvre modelling',
+  'Autonomous spacecraft decision systems',
+  'Multi-agent coordination',
+  'Conjunction and orbital-risk analysis',
+  'Spacecraft subsystem modelling',
+  'Simulation-to-flight interfaces',
+  'Mission-control systems',
+]
+
+const collaborationOutcomes = [
+  'Validated models',
+  'Real mission studies',
+  'Experimental results',
+  'Publishable technical work',
+  'Systems that can move toward operational use',
 ]
 
 export default function Research() {
-  const areasRef    = useReveal()
-  const collabRef   = useReveal()
+  const philosophyRef = useReveal()
+  const areasRef      = useReveal()
+  const currentRef    = useReveal()
+  const collabRef     = useReveal()
 
   return (
     <>
@@ -86,19 +100,32 @@ export default function Research() {
             Research Before Flight
           </h1>
           <p style={{ fontSize: '1.05rem', color: '#64748b', lineHeight: '1.7', maxWidth: '520px' }}>
-            We investigate the engineering problems that must be solved before autonomous spacecraft can be trusted in operation.
+            Ikirere investigates the engineering problems that determine how spacecraft are designed, operated and trusted with increasing autonomy.
           </p>
         </div>
       </section>
+
+      {/* ── Research Philosophy ────────────────────────── */}
+      <section className="py-20 max-w-[720px] mx-auto px-8">
+        <div ref={philosophyRef} className="reveal">
+          <Label>Approach</Label>
+          <h2 className="text-2xl mb-4" style={h2Style}>Research Must Change What We Can Build</h2>
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '16px' }}>
+            Our research is tied directly to the systems we engineer.
+          </p>
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
+            We focus on problems where better models, algorithms or system architectures can materially improve spacecraft design, mission operations or autonomous decision-making.
+          </p>
+        </div>
+      </section>
+
+      <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
       {/* ── Research Areas ────────────────────────────── */}
       <section className="py-20 max-w-[720px] mx-auto px-8">
         <div ref={areasRef} className="reveal">
           <Label>Research Areas</Label>
           <h2 className="text-2xl mb-4" style={h2Style}>Core Research Areas</h2>
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '32px' }}>
-            The following research domains contribute directly to our long-term objective of developing autonomous multipurpose nanosatellites.
-          </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0', border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
             {areas.map((a, i) => (
@@ -142,25 +169,49 @@ export default function Research() {
 
       <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
-      {/* ── Open Collaboration ────────────────────────── */}
+      {/* ── Current Work ──────────────────────────────── */}
       <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={collabRef} className="reveal">
-          <Label>Open Collaboration</Label>
-          <h2 className="text-2xl mb-6" style={h2Style}>Work With Us</h2>
+        <div ref={currentRef} className="reveal">
+          <Label>Current Work</Label>
+          <h2 className="text-2xl mb-4" style={h2Style}>What We Are Working On</h2>
           <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '16px' }}>
-            We welcome conversations with researchers, universities, aerospace engineers, and technical collaborators whose work aligns with ours.
+            Current research supports IkirereSim, IkirereOrbit, IkirereMesh and the spacecraft systems that connect them.
           </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '28px' }}>
-            {collaborators.map(c => (
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '16px' }}>
+            Selected work includes:
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            {currentWorkItems.map(c => (
               <div key={c} style={{ display: 'flex', gap: '10px', alignItems: 'baseline' }}>
                 <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#0A2463', flexShrink: 0, display: 'inline-block', opacity: 0.5 }} />
                 <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.7' }}>{c}</p>
               </div>
             ))}
           </div>
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '28px' }}>
-            If your work aligns with our mission, we would like to hear from you.
+        </div>
+      </section>
+
+      <div style={{ borderTop: '1px solid #e2e8f0' }} />
+
+      {/* ── Collaboration ─────────────────────────────── */}
+      <section className="py-20 max-w-[720px] mx-auto px-8">
+        <div ref={collabRef} className="reveal">
+          <Label>Collaboration</Label>
+          <h2 className="text-2xl mb-6" style={h2Style}>Research With Us</h2>
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '16px' }}>
+            We collaborate with universities, laboratories, aerospace teams and independent researchers working on problems relevant to spacecraft engineering and autonomous space systems.
           </p>
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '16px' }}>
+            We are particularly interested in collaborations that produce:
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '28px' }}>
+            {collaborationOutcomes.map(c => (
+              <div key={c} style={{ display: 'flex', gap: '10px', alignItems: 'baseline' }}>
+                <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#0A2463', flexShrink: 0, display: 'inline-block', opacity: 0.5 }} />
+                <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.7' }}>{c}</p>
+              </div>
+            ))}
+          </div>
           <a
             href="/contact"
             style={{
@@ -175,7 +226,7 @@ export default function Research() {
             onMouseEnter={e => (e.currentTarget.style.background = '#0d2d7a')}
             onMouseLeave={e => (e.currentTarget.style.background = '#0A2463')}
           >
-            Get In Touch
+            Discuss a Research Collaboration
             <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 7h9M7.5 3l4 4-4 4"/></svg>
           </a>
         </div>

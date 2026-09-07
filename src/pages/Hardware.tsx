@@ -1,12 +1,39 @@
 import { useRef, useState, useCallback, useEffect } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, Html } from '@react-three/drei'
+import { Link } from 'react-router'
 import * as THREE from 'three'
 import {
   aluMat, darkMat, steelMat, highlightMat, solarMat, solarGridMat,
   AM, AG, DeployablePanel, usePart,
   BODY_X, BODY_Y, BODY_Z,
 } from '../components/CubeSatModel'
+
+// ── Reveal hook & shared styles (same pattern as other pages) ─────────────────
+function useReveal() {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const obs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { el.classList.add('visible'); obs.disconnect() } },
+      { threshold: 0.1 }
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+  return ref
+}
+
+function Label({ children }: { children: React.ReactNode }) {
+  return (
+    <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#94a3b8', marginBottom: '10px' }}>
+      {children}
+    </p>
+  )
+}
+
+const h2Style = { fontVariationSettings: "'wght' 580", letterSpacing: '-0.025em', color: '#111827' }
 
 // ── Component catalogue — sourced from IOLA-H1-RA-0001 v0.5 FRE ──────────────
 // All CBE values from Section 13.3 mass budget and subsystem design (Section 10)
@@ -773,6 +800,25 @@ function HintBar({ dismissed, onDismiss }: { dismissed: boolean; onDismiss: () =
   )
 }
 
+// ── Validation items ──────────────────────────────────────────────────────────
+const validationItems = [
+  'Spacecraft command and telemetry',
+  'Mission software',
+  'Autonomous decision systems',
+  'Orbital-state estimation',
+  'Spacecraft subsystem behaviour',
+  'Ground-to-space operations',
+  'Mission-control workflows',
+  'Safety and operational constraints',
+]
+
+// ── Spacecraft direction capabilities ─────────────────────────────────────────
+const directionCapabilities = [
+  { name: 'Telecommunications', desc: 'Voice and data.' },
+  { name: 'Earth Observation', desc: 'Agriculture, environmental monitoring, mapping and infrastructure intelligence.' },
+  { name: 'Security & Defense', desc: 'Monitoring, situational awareness and sovereign capability.' },
+]
+
 // ── Page ───────────────────────────────────────────────────────────────────────
 export default function Hardware() {
   const [exploded, setExploded]   = useState(false)
@@ -781,6 +827,12 @@ export default function Hardware() {
   const [resetTrigger, setReset]  = useState(0)
   const [hintDismissed, setHint]  = useState(false)
   const [rotating, setRotating]   = useState(true)
+
+  const purposeRef    = useReveal()
+  const validationRef = useReveal()
+  const directionRef  = useReveal()
+  const approachRef   = useReveal()
+  const ctaRef        = useReveal()
 
   const handleDoubleClick = useCallback(() => {
     setExploded(e => !e)
@@ -793,109 +845,253 @@ export default function Hardware() {
   }, [])
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: 'calc(100vh - 64px)', overflow: 'hidden', background: '#faf9f7' }}>
-
-      {/* Page title — top left */}
-      <div style={{
-        position: 'absolute', top: '24px', left: '24px', zIndex: 10,
-        pointerEvents: 'none',
-      }}>
-        <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#94a3b8', margin: 0 }}>
-          Horizon-1
-        </p>
-        <p style={{ fontSize: '18px', fontWeight: 600, letterSpacing: '-0.02em', color: '#111827', margin: '2px 0 0' }}>
-          Flight validation for the IOLA operating stack
-        </p>
-      </div>
-
-      {/* Component count — top right */}
-      <div style={{
-        position: 'absolute', top: '24px', right: '24px', zIndex: 10,
-        pointerEvents: 'none', textAlign: 'right',
-      }}>
-        <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#94a3b8', margin: 0 }}>
-          {Object.keys(COMPONENTS).length} components
-        </p>
-        <p style={{ fontSize: '11px', color: '#64748b', margin: '2px 0 0', letterSpacing: '0.02em' }}>
-          Architecture & Engineering Validation
-        </p>
-      </div>
-
-      {/* 3D Canvas */}
-      <Canvas
-        shadows
-        dpr={[1, 1.5]}
-        camera={{ position: [0.90, 0.70, 2.00], fov: 50, near: 0.01, far: 30 }}
-        onDoubleClick={handleDoubleClick}
-        gl={{
-          antialias: true,
-          powerPreference: 'default',
-          failIfMajorPerformanceCaveat: false,
-          toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.12,
-          outputColorSpace: THREE.SRGBColorSpace,
-        }}
-        style={{ background: '#faf9f7' }}
+    <>
+      {/* ── Hero section ──────────────────────────────────── */}
+      <section
+        className="relative overflow-hidden"
+        style={{ padding: '80px 0 64px', borderBottom: '1px solid #e2e8f0' }}
       >
-        <OrbitControls
-          enableZoom
-          minDistance={0.4}
-          maxDistance={3.5}
-          enablePan={false}
-          dampingFactor={0.08}
-          enableDamping
+        <div
+          className="absolute pointer-events-none"
+          style={{ top: '-60px', right: '-40px', width: '400px', height: '400px', background: 'radial-gradient(circle, rgba(200,134,10,0.05) 0%, transparent 65%)', borderRadius: '50%' }}
+          aria-hidden
+        />
+        <div className="max-w-[720px] mx-auto px-8 relative z-10">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-5 h-px" style={{ background: 'linear-gradient(to right, transparent, #1E5FA8)' }} />
+            <Label>Spacecraft Systems</Label>
+          </div>
+          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontVariationSettings: "'wght' 600", letterSpacing: '-0.03em', lineHeight: '1.1', color: '#111827', marginBottom: '8px' }}>
+            Horizon-1
+          </h1>
+          <p style={{ fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)', fontVariationSettings: "'wght' 560", letterSpacing: '-0.02em', lineHeight: '1.3', color: '#0A2463', marginBottom: '20px' }}>
+            Ikirere Flight Platform
+          </p>
+          <p style={{ fontSize: '1.05rem', color: '#64748b', lineHeight: '1.7', maxWidth: '540px', marginBottom: '24px' }}>
+            Horizon-1 is Ikirere's spacecraft platform for validating mission software, autonomous operations and integrated spacecraft systems in flight.
+          </p>
+          <span style={{
+            display: 'inline-block',
+            fontSize: '10px',
+            fontWeight: 600,
+            letterSpacing: '0.10em',
+            textTransform: 'uppercase',
+            color: '#0A2463',
+            background: 'rgba(10,36,99,0.08)',
+            padding: '5px 14px',
+            borderRadius: '100px',
+          }}>
+            Architecture &amp; Engineering Development
+          </span>
+        </div>
+      </section>
+
+      {/* ── 3D Viewer section ─────────────────────────────── */}
+      <div style={{ position: 'relative', width: '100%', height: '70vh', minHeight: '500px', overflow: 'hidden', background: '#faf9f7' }}>
+
+        {/* Page title — top left */}
+        <div style={{
+          position: 'absolute', top: '24px', left: '24px', zIndex: 10,
+          pointerEvents: 'none',
+        }}>
+          <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#94a3b8', margin: 0 }}>
+            Spacecraft Systems
+          </p>
+          <p style={{ fontSize: '18px', fontWeight: 600, letterSpacing: '-0.02em', color: '#111827', margin: '2px 0 0' }}>
+            Flight validation for the IOLA operating stack
+          </p>
+        </div>
+
+        {/* Component count — top right */}
+        <div style={{
+          position: 'absolute', top: '24px', right: '24px', zIndex: 10,
+          pointerEvents: 'none', textAlign: 'right',
+        }}>
+          <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#94a3b8', margin: 0 }}>
+            {Object.keys(COMPONENTS).length} components
+          </p>
+          <p style={{ fontSize: '11px', color: '#64748b', margin: '2px 0 0', letterSpacing: '0.02em' }}>
+            Architecture &amp; Engineering Development
+          </p>
+        </div>
+
+        {/* 3D Canvas */}
+        <Canvas
+          shadows
+          dpr={[1, 1.5]}
+          camera={{ position: [0.90, 0.70, 2.00], fov: 50, near: 0.01, far: 30 }}
+          onDoubleClick={handleDoubleClick}
+          gl={{
+            antialias: true,
+            powerPreference: 'default',
+            failIfMajorPerformanceCaveat: false,
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.12,
+            outputColorSpace: THREE.SRGBColorSpace,
+          }}
+          style={{ background: '#faf9f7' }}
+        >
+          <OrbitControls
+            enableZoom
+            minDistance={0.4}
+            maxDistance={3.5}
+            enablePan={false}
+            dampingFactor={0.08}
+            enableDamping
+          />
+
+          <ambientLight intensity={0.60} />
+          <directionalLight
+            position={[-1.2, 1.8, -1.0]} intensity={2.6} color="#f9f0e4"
+            castShadow
+            shadow-mapSize={[1024, 1024]}
+            shadow-camera-near={0.1} shadow-camera-far={10}
+            shadow-camera-left={-1} shadow-camera-right={1}
+            shadow-camera-top={1} shadow-camera-bottom={-1}
+            shadow-radius={10} shadow-bias={-0.001}
+          />
+          <directionalLight position={[1.5, 0.5, -0.8]} intensity={0.8} color="#eef2ff" />
+          <directionalLight position={[0.5, 1.0, 1.8]} intensity={1.0} color="#f0f4ff" />
+          <pointLight position={[0.8, -0.5, 0.5]} intensity={0.3} color="#c8860a" />
+
+          <Satellite exploded={exploded} deployed={deployed} selected={selected} onSelect={setSelected} rotating={rotating} />
+
+          {/* Shadow catcher */}
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.28, 0]} receiveShadow>
+            <planeGeometry args={[6, 6]} />
+            <shadowMaterial transparent opacity={0.15} />
+          </mesh>
+
+          <CameraReset trigger={resetTrigger} />
+        </Canvas>
+
+        {/* Overlays */}
+        <HintBar dismissed={hintDismissed} onDismiss={() => setHint(true)} />
+
+        {selected && (
+          <DetailPanel id={selected} onClose={() => setSelected(null)} />
+        )}
+
+        <Toolbar
+          exploded={exploded}
+          onExplode={() => setExploded(e => !e)}
+          deployed={deployed}
+          onToggleDeploy={() => setDeployed(d => !d)}
+          onReset={handleReset}
+          selected={selected}
+          rotating={rotating}
+          onToggleRotation={() => setRotating(r => !r)}
         />
 
-        <ambientLight intensity={0.60} />
-        <directionalLight
-          position={[-1.2, 1.8, -1.0]} intensity={2.6} color="#f9f0e4"
-          castShadow
-          shadow-mapSize={[1024, 1024]}
-          shadow-camera-near={0.1} shadow-camera-far={10}
-          shadow-camera-left={-1} shadow-camera-right={1}
-          shadow-camera-top={1} shadow-camera-bottom={-1}
-          shadow-radius={10} shadow-bias={-0.001}
-        />
-        <directionalLight position={[1.5, 0.5, -0.8]} intensity={0.8} color="#eef2ff" />
-        <directionalLight position={[0.5, 1.0, 1.8]} intensity={1.0} color="#f0f4ff" />
-        <pointLight position={[0.8, -0.5, 0.5]} intensity={0.3} color="#c8860a" />
+        {/* Panel slide-in animation */}
+        <style>{`
+          @keyframes panelIn {
+            from { opacity: 0; transform: translateX(-24px); }
+            to   { opacity: 1; transform: translateX(0); }
+          }
+        `}</style>
+      </div>
 
-        <Satellite exploded={exploded} deployed={deployed} selected={selected} onSelect={setSelected} rotating={rotating} />
+      {/* ── Purpose ───────────────────────────────────────── */}
+      <section className="py-20 max-w-[720px] mx-auto px-8">
+        <div ref={purposeRef} className="reveal">
+          <Label>Purpose</Label>
+          <h2 className="text-2xl mb-6" style={h2Style}>Built to Move Software Into Orbit</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
+            <p>Simulation removes uncertainty before launch.</p>
+            <p>Flight proves what only orbit can prove.</p>
+            <p>Horizon-1 is designed to connect Ikirere's software architecture with real spacecraft hardware, telemetry, command systems and orbital operations.</p>
+          </div>
+        </div>
+      </section>
 
-        {/* Shadow catcher */}
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.28, 0]} receiveShadow>
-          <planeGeometry args={[6, 6]} />
-          <shadowMaterial transparent opacity={0.15} />
-        </mesh>
+      <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
-        <CameraReset trigger={resetTrigger} />
-      </Canvas>
+      {/* ── What It Validates ─────────────────────────────── */}
+      <section className="py-20 max-w-[720px] mx-auto px-8">
+        <div ref={validationRef} className="reveal">
+          <Label>Validation</Label>
+          <h2 className="text-2xl mb-6" style={h2Style}>From Ground Systems to Flight</h2>
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '20px' }}>
+            Horizon-1 supports validation across:
+          </p>
+          <ul style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.7', paddingLeft: '20px', margin: 0 }}>
+            {validationItems.map(item => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      {/* Overlays */}
-      <HintBar dismissed={hintDismissed} onDismiss={() => setHint(true)} />
+      <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
-      {selected && (
-        <DetailPanel id={selected} onClose={() => setSelected(null)} />
-      )}
+      {/* ── Spacecraft Direction ───────────────────────────── */}
+      <section className="py-20 max-w-[720px] mx-auto px-8">
+        <div ref={directionRef} className="reveal">
+          <Label>Direction</Label>
+          <h2 className="text-2xl mb-6" style={h2Style}>Toward Multipurpose Spacecraft</h2>
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '28px' }}>
+            Horizon is part of Ikirere's broader spacecraft programme. The long-term platform is a family of autonomous multipurpose spacecraft designed to support multiple mission classes across a common architecture.
+          </p>
 
-      <Toolbar
-        exploded={exploded}
-        onExplode={() => setExploded(e => !e)}
-        deployed={deployed}
-        onToggleDeploy={() => setDeployed(d => !d)}
-        onReset={handleReset}
-        selected={selected}
-        rotating={rotating}
-        onToggleRotation={() => setRotating(r => !r)}
-      />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0', border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
+            {directionCapabilities.map((item, i) => (
+              <div key={item.name} style={{
+                padding: '24px 28px',
+                borderBottom: i < directionCapabilities.length - 1 ? '1px solid #e2e8f0' : 'none',
+                background: '#fff',
+              }}>
+                <p style={{ fontWeight: 600, fontSize: '14.5px', color: '#111827', marginBottom: '6px', letterSpacing: '-0.01em' }}>{item.name}</p>
+                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7' }}>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {/* Panel slide-in animation */}
-      <style>{`
-        @keyframes panelIn {
-          from { opacity: 0; transform: translateX(-24px); }
-          to   { opacity: 1; transform: translateX(0); }
-        }
-      `}</style>
-    </div>
+      <div style={{ borderTop: '1px solid #e2e8f0' }} />
+
+      {/* ── Engineering Approach ───────────────────────────── */}
+      <section className="py-20 max-w-[720px] mx-auto px-8">
+        <div ref={approachRef} className="reveal">
+          <Label>Approach</Label>
+          <h2 className="text-2xl mb-6" style={h2Style}>Software, Hardware and Operations as One System</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
+            <p>Ikirere develops spacecraft architecture together with the software and operational systems that will use it.</p>
+            <p>The objective is not merely to place hardware in orbit.</p>
+            <p>It is to build spacecraft that belong to a larger operating system.</p>
+          </div>
+        </div>
+      </section>
+
+      <div style={{ borderTop: '1px solid #e2e8f0' }} />
+
+      {/* ── CTA ───────────────────────────────────────────── */}
+      <section className="py-20 max-w-[720px] mx-auto px-8">
+        <div ref={ctaRef} className="reveal">
+          <h2 className="text-2xl mb-4" style={h2Style}>Building or Operating Spacecraft?</h2>
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '28px' }}>
+            Talk to us about mission systems, simulation, orbital intelligence, autonomy or future flight integration.
+          </p>
+          <Link
+            to="/contact"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '8px',
+              background: '#0A2463', color: '#fff',
+              fontSize: '13px', fontWeight: 500,
+              padding: '10px 22px', borderRadius: '7px',
+              boxShadow: '0 1px 3px rgba(10,36,99,0.3)',
+              transition: 'background 0.2s',
+              textDecoration: 'none',
+            }}
+            onMouseEnter={e => (e.currentTarget.style.background = '#0d2d7a')}
+            onMouseLeave={e => (e.currentTarget.style.background = '#0A2463')}
+          >
+            Work With Ikirere
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 7h9M7.5 3l4 4-4 4"/></svg>
+          </Link>
+        </div>
+      </section>
+    </>
   )
 }

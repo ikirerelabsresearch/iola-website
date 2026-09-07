@@ -25,63 +25,38 @@ function Label({ children }: { children: React.ReactNode }) {
 
 const h2Style = { fontVariationSettings: "'wght' 580", letterSpacing: '-0.025em', color: '#111827' }
 
-const roles = [
-  {
-    title: 'Machine Learning & Autonomous Systems',
-    desc: 'Reinforcement learning, autonomous decision-making, optimization systems, and intelligent spacecraft operations.',
-  },
-  {
-    title: 'Orbital Mechanics',
-    desc: 'Orbital propagation, conjunction assessment, trajectory analysis, mission planning, and orbital modeling.',
-  },
-  {
-    title: 'Aerospace Engineering',
-    desc: 'Spacecraft architecture, systems engineering, mission design, subsystem integration, and nanosatellite development.',
-  },
-  {
-    title: 'Simulation Engineering',
-    desc: 'Physics-based simulation environments, modeling frameworks, validation systems, and digital spacecraft development.',
-  },
-  {
-    title: 'Software Engineering',
-    desc: 'Platform development, infrastructure, data systems, visualization tools, and research tooling.',
-  },
-  {
-    title: 'Embedded Systems & Flight Software',
-    desc: 'Future onboard computing systems, firmware development, spacecraft software, and autonomy integration.',
-  },
-  {
-    title: 'Research',
-    desc: 'Academic research, experimentation, benchmarking, technical writing, and scientific validation.',
-  },
+const areas = [
+  'Spacecraft engineering',
+  'Orbital mechanics',
+  'Simulation and numerical methods',
+  'Software engineering',
+  'Autonomous systems',
+  'Machine learning',
+  'Reinforcement learning',
+  'Embedded and flight software',
+  'Communications systems',
+  'Spacecraft power and thermal systems',
+  'Attitude determination and control',
+  'Ground systems',
+  'Mission operations',
+  'Aerospace systems engineering',
 ]
 
-const values = [
-  'Think from first principles',
-  'Learn quickly',
-  'Enjoy difficult technical challenges',
-  'Communicate clearly',
-  'Care about engineering rigor',
-  'Can work independently',
-  'Are comfortable operating with uncertainty',
-]
-
-const applyItems = [
-  'A brief introduction',
-  'What interests you about the mission',
-  "Projects you've worked on",
-  'Relevant research, code, or technical work',
-  'Anything else that demonstrates how you think',
+const valueLines = [
+  'Technical depth.',
+  'Ability to learn quickly.',
+  'Comfort working across disciplines.',
+  'Strong engineering judgment.',
+  'Willingness to test assumptions against reality.',
+  'Ability to own difficult problems from first principles through implementation.',
 ]
 
 export default function Careers() {
   const contextRef  = useReveal()
-  const buildRef    = useReveal()
   const rolesRef    = useReveal()
   const valuesRef   = useReveal()
   const philoRef    = useReveal()
   const applyRef    = useReveal()
-  const closingRef  = useReveal()
 
   return (
     <>
@@ -97,129 +72,97 @@ export default function Careers() {
             <Label>Careers</Label>
           </div>
           <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontVariationSettings: "'wght' 600", letterSpacing: '-0.03em', lineHeight: '1.08', color: '#111827', marginBottom: '16px' }}>
-            Build the Systems That Make<br />
-            <span style={{ color: '#0A2463' }}>Autonomous Spacecraft Possible</span>
+            Build Systems That Operate<br />
+            <span style={{ color: '#0A2463' }}>in Space</span>
           </h1>
           <p style={{ fontSize: '1.05rem', color: '#64748b', lineHeight: '1.7', maxWidth: '500px' }}>
-            IOLA works across software engineering, orbital mechanics, spacecraft systems, autonomy and mission operations.
+            Ikirere works across spacecraft engineering, software, orbital mechanics, autonomy, simulation and mission operations.
           </p>
         </div>
       </section>
 
       <section className="py-20 max-w-[720px] mx-auto px-8">
 
-        {/* ── Where we are ────────────────────────────── */}
+        {/* ── Why Ikirere ────────────────────────────── */}
         <div ref={contextRef} className="reveal" style={{ marginBottom: '56px' }}>
           <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
             <div style={{ padding: '12px 20px', background: '#f0f4f9', borderBottom: '1px solid #e2e8f0', borderLeft: '3px solid #0A2463' }}>
-              <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#1E5FA8' }}>Where we are</p>
+              <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#1E5FA8' }}>Why Ikirere</p>
             </div>
             <div style={{ padding: '24px 28px', background: '#fff', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+              <h2 className="text-2xl" style={h2Style}>Small Team. Large Technical Surface.</h2>
               <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.8' }}>
-                We are an early team. Every hire materially changes the company.
+                We are building across the full stack required for autonomous space systems.
               </p>
               <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.8' }}>
-                We recruit selectively for people who can own difficult problems across disciplines and remain close to the engineering.
+                That means engineers at Ikirere work close to the actual problem, not several layers removed from it.
               </p>
             </div>
           </div>
         </div>
 
-        {/* ── What We Are Building ──────────────────────── */}
-        <div ref={buildRef} className="reveal" style={{ marginBottom: '56px' }}>
-          <Label>What We Are Building</Label>
-          <h2 className="text-2xl mb-4" style={h2Style}>The Mission</h2>
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            Our objective is to build autonomous multipurpose orbital infrastructure. To get there, we are developing the software, autonomy and spacecraft systems required to design, validate and operate future satellite fleets.
-          </p>
-        </div>
-
-        {/* ── Areas of Interest ─────────────────────────── */}
+        {/* ── Where We Need People ─────────────────────── */}
         <div ref={rolesRef} className="reveal" style={{ marginBottom: '56px' }}>
-          <Label>Areas of Interest</Label>
-          <h2 className="text-2xl mb-8" style={h2Style}>Where We Need Help</h2>
+          <Label>Areas We Care About</Label>
+          <h2 className="text-2xl mb-8" style={h2Style}>Where We Need People</h2>
 
           <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
-            {roles.map((r, i) => (
-              <div key={r.title}
+            {areas.map((area, i) => (
+              <div key={area}
                 style={{
-                  display: 'flex', gap: '16px', alignItems: 'flex-start',
-                  padding: '20px 24px',
-                  borderBottom: i < roles.length - 1 ? '1px solid #f1f5f9' : 'none',
+                  display: 'flex', gap: '16px', alignItems: 'center',
+                  padding: '14px 24px',
+                  borderBottom: i < areas.length - 1 ? '1px solid #f1f5f9' : 'none',
                   background: '#fff',
                   transition: 'background 0.15s',
                 }}
                 onMouseEnter={e => (e.currentTarget.style.background = '#f8fafc')}
                 onMouseLeave={e => (e.currentTarget.style.background = '#fff')}
               >
-                <div style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#0A2463', flexShrink: 0, marginTop: '8px' }} />
-                <div>
-                  <p style={{ fontWeight: 600, fontSize: '14px', color: '#111827', marginBottom: '3px' }}>{r.title}</p>
-                  <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.6' }}>{r.desc}</p>
-                </div>
+                <div style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#0A2463', flexShrink: 0 }} />
+                <p style={{ fontWeight: 500, fontSize: '14px', color: '#111827' }}>{area}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* ── Who Thrives Here ──────────────────────────── */}
+        {/* ── What Matters Here ──────────────────────────── */}
         <div ref={valuesRef} className="reveal" style={{ marginBottom: '56px' }}>
-          <Label>Who Thrives Here</Label>
-          <h2 className="text-2xl mb-4" style={h2Style}>What We Value</h2>
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '16px' }}>
-            We care more about how you think than where you studied. We look for people who:
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '20px' }}>
-            {values.map(v => (
-              <div key={v} style={{ display: 'flex', gap: '10px', alignItems: 'baseline' }}>
-                <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#0A2463', flexShrink: 0, display: 'inline-block', opacity: 0.5 }} />
-                <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.7' }}>{v}</p>
-              </div>
+          <Label>Culture</Label>
+          <h2 className="text-2xl mb-6" style={h2Style}>What Matters Here</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {valueLines.map(line => (
+              <p key={line} style={{ fontSize: '15px', fontVariationSettings: "'wght' 560", color: '#1e293b', lineHeight: '1.6' }}>
+                {line}
+              </p>
             ))}
           </div>
-          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            Formal credentials are respected. Demonstrated curiosity and execution matter more.
-          </p>
         </div>
 
-        {/* ── Working Philosophy ────────────────────────── */}
+        {/* ── Long-Term Thinking ────────────────────────── */}
         <div ref={philoRef} className="reveal" style={{ marginBottom: '56px', paddingTop: '40px', borderTop: '1px solid #e2e8f0' }}>
-          <Label>Our Working Philosophy</Label>
-          <h2 className="text-2xl mb-6" style={h2Style}>Long-Term Thinking</h2>
+          <Label>Long Term</Label>
+          <h2 className="text-2xl mb-6" style={h2Style}>We Are Building for Flight</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>Building advanced space systems is not a sprint. The technologies we are researching today may take years to fully mature.</p>
-            <p>We optimize for correctness, learning, and steady progress rather than shortcuts.</p>
-            <p>The goal is not to move fast and break things. The goal is to build things that eventually work in orbit.</p>
+            <p>The work at Ikirere is intended to move beyond prototypes.</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <p>Software should reach operators.</p>
+              <p>Autonomous systems should reach spacecraft.</p>
+              <p>Spacecraft should reach orbit.</p>
+            </div>
+            <p>We want people who want to build through that entire journey.</p>
           </div>
         </div>
 
         {/* ── Apply ─────────────────────────────────────── */}
         <div ref={applyRef} className="reveal" style={{ paddingTop: '40px', borderTop: '1px solid #e2e8f0' }}>
-          <Label>How to Apply</Label>
-          <h2 className="text-2xl mb-5" style={h2Style}>Apply Directly</h2>
-          <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.8', marginBottom: '6px' }}>
-            Send an email to{' '}
-            <a href="mailto:research@ikirere.com?subject=IOLA — " style={{ color: '#0A2463', textDecoration: 'underline', textDecorationColor: 'rgba(10,36,99,0.3)' }}>
-              research@ikirere.com
-            </a>
-          </p>
-          <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.8', marginBottom: '16px' }}>
-            Subject: <strong style={{ color: '#111827' }}>IOLA — [Your Area Of Interest]</strong>
-          </p>
-          <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.8', marginBottom: '10px' }}>Include:</p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', margin: '0 0 20px 0' }}>
-            {applyItems.map(item => (
-              <div key={item} style={{ display: 'flex', gap: '10px', alignItems: 'baseline' }}>
-                <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#0A2463', flexShrink: 0, display: 'inline-block', marginTop: '2px' }} />
-                <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.7' }}>{item}</p>
-              </div>
-            ))}
-          </div>
-          <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.8', marginBottom: '28px' }}>
-            We review every serious technical inquiry directly.
+          <Label>Apply</Label>
+          <h2 className="text-2xl mb-5" style={h2Style}>Work on Something That Has to Survive Reality</h2>
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '28px' }}>
+            If your background aligns with the problems we are working on, send us a concise note explaining what you have built and what you want to work on.
           </p>
           <a
-            href="mailto:research@ikirere.com?subject=IOLA — "
+            href="mailto:research@ikirere.com"
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '8px',
               background: '#0A2463', color: '#fff',
@@ -232,23 +175,10 @@ export default function Careers() {
             onMouseEnter={e => (e.currentTarget.style.background = '#0d2d7a')}
             onMouseLeave={e => (e.currentTarget.style.background = '#0A2463')}
           >
-            Send An Email
+            Contact Ikirere
           </a>
         </div>
 
-      </section>
-
-      {/* ── Closing ──────────────────────────────────────── */}
-      <div style={{ borderTop: '1px solid #e2e8f0' }} />
-      <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={closingRef} className="reveal">
-          <Label>Join Us</Label>
-          <h2 className="text-2xl mb-6" style={h2Style}>Help Build What Comes Next</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>The future of space systems will be shaped by people willing to tackle difficult problems long before the answers are obvious.</p>
-            <p>If that sounds like the kind of work you enjoy, we'd love to hear from you.</p>
-          </div>
-        </div>
       </section>
     </>
   )

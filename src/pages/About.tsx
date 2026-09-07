@@ -30,61 +30,70 @@ const team = [
     initials: 'JQ',
     photo: '/jason-ggle.jpg',
     name: 'Jason Quist',
-    role: 'Founder & CEO · Kigali, Rwanda',
-    bio: 'Founder, systems architect, and researcher focused on autonomous systems, space technology, spacecraft autonomy, and long-term aerospace innovation. Leads company strategy, research direction, product development, and technical vision.',
+    role: 'Founder & CEO',
+    bio: 'Software engineer and applied AI/autonomous-systems builder with experience across software engineering, reinforcement learning, multi-agent systems, simulation and orbital intelligence. Jason leads Ikirere’s software architecture, autonomous systems and product engineering.',
   },
   {
     initials: 'MM',
     photo: '/mayank.jpeg',
     name: 'Mayank Jain Banda Mutha',
-    role: 'Co-Founder & Head of Spacecraft Systems · India',
-    bio: 'Aerospace engineer focused on spacecraft systems, mission design, and nanosatellite development. Contributes across systems engineering, spacecraft architecture, hardware development, and long-term technical execution of the IOLA roadmap.',
-  },
-  {
-    initials: 'AD',
-    photo: '/alph.jpg',
-    name: 'Alph Doamekpor',
-    role: 'Strategy & Aerospace Advisor · Germany',
-    bio: 'Aerospace advisor with experience across major international space organizations including ESA, NASA, and EUMETSAT. Provides guidance across mission architecture, systems engineering, and long-term aerospace strategy.',
+    role: 'Co-Founder & CTO',
+    bio: 'Aerospace engineer with industry experience at Dhruva Space and Cosmoserve Space across spacecraft engineering, mission systems and hardware development. Mayank leads spacecraft architecture, flight systems and hardware engineering.',
   },
 ]
 
-const beliefs = [
+const principles = [
   {
-    heading: 'First Principles Thinking',
-    body: 'We begin with the underlying physics, constraints, and realities of the problem rather than assumptions about how things have always been done.',
+    heading: 'Physics First',
+    body: 'Systems must remain grounded in the physical environment in which spacecraft operate.',
   },
   {
-    heading: 'Long-Term Thinking',
-    body: 'Space systems require patience. Meaningful advances are measured in years, not weeks.',
+    heading: 'Operationally Useful',
+    body: 'A technically impressive feature that does not improve a real mission is not enough.',
   },
   {
-    heading: 'Validation Before Claims',
-    body: 'Capabilities are validated through research, testing, and evidence before they become part of the company narrative.',
+    heading: 'Autonomy With Control',
+    body: 'Autonomous systems must operate within clear safety and mission constraints.',
   },
   {
-    heading: 'Progress Through Iteration',
-    body: 'Complex systems are built step by step. Every stage should reduce uncertainty and increase confidence.',
+    heading: 'Long-Term Architecture',
+    body: 'Every layer should strengthen the infrastructure required for larger spacecraft fleets and more complex missions.',
   },
 ]
 
 const buildingItems = [
-  { name: 'IkirereSim', desc: 'Mission engineering and simulation.' },
-  { name: 'IkirereOrbit', desc: 'Orbital awareness and traffic risk.' },
-  { name: 'IkirereMesh', desc: 'Autonomy and fleet coordination under development.' },
-  { name: 'Future IOLA Spacecraft', desc: 'The physical infrastructure these systems are ultimately being built to operate.' },
+  { name: 'IkirereSim', desc: 'Mission engineering, digital twin and spacecraft simulation.' },
+  { name: 'IkirereOrbit', desc: 'Space domain awareness, orbital intelligence and conjunction analysis.' },
+  { name: 'IkirereMesh', desc: 'Autonomous decision-making, coordination and fleet operations.' },
+  { name: 'Spacecraft Systems', desc: 'The physical infrastructure these systems are designed to support and ultimately operate.' },
+]
+
+const capabilities = [
+  {
+    title: 'Telecommunications',
+    desc: 'Voice communications. Data and broadband connectivity. Coverage for areas where terrestrial infrastructure is limited or uneconomic.',
+  },
+  {
+    title: 'Earth Observation',
+    desc: 'Agricultural and crop intelligence. Environmental and climate monitoring. Infrastructure and road mapping. Logistics and geographic intelligence.',
+  },
+  {
+    title: 'Security & Defense',
+    desc: 'Persistent monitoring. Situational awareness. Strategic and sovereign space capability.',
+  },
 ]
 
 export default function About() {
-  const missionRef  = useReveal()
-  const buildingRef = useReveal()
-  const purposeRef  = useReveal()
-  const teamRef     = useReveal()
-  const beliefRef   = useReveal()
+  const missionRef   = useReveal()
+  const buildingRef  = useReveal()
+  const directionRef = useReveal()
+  const howRef       = useReveal()
+  const teamRef      = useReveal()
+  const longTermRef  = useReveal()
 
   return (
     <>
-      {/* ── Page hero ─────────────────────────────────── */}
+      {/* -- Page hero ---------------------------------------- */}
       <section
         className="relative overflow-hidden"
         style={{ padding: '80px 0 64px', borderBottom: '1px solid #e2e8f0' }}
@@ -97,40 +106,38 @@ export default function About() {
         <div className="max-w-[720px] mx-auto px-8 relative z-10">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-5 h-px" style={{ background: 'linear-gradient(to right, transparent, #1E5FA8)' }} />
-            <Label>About IOLA</Label>
+            <Label>About Ikirere</Label>
           </div>
           <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontVariationSettings: "'wght' 600", letterSpacing: '-0.03em', lineHeight: '1.1', color: '#111827', marginBottom: '16px' }}>
-            Building The Operating Infrastructure For<br />
+            Building the Infrastructure for<br />
             <span style={{ color: '#0A2463' }}>Autonomous Space Systems</span>
           </h1>
           <p style={{ fontSize: '1.05rem', color: '#64748b', lineHeight: '1.7', maxWidth: '540px' }}>
-            Ikirere Orbital Labs is a research and engineering company building autonomous multipurpose orbital infrastructure. Our work begins with software, progresses through autonomy and flight validation, and ultimately leads to IOLA-owned spacecraft operating as a coordinated fleet.
+            Ikirere is a research and engineering company building mission software, orbital intelligence, autonomous systems and future spacecraft infrastructure.
           </p>
         </div>
       </section>
 
-      {/* ── Why We Exist ─────────────────────────────── */}
+      {/* -- Why We Exist ------------------------------------- */}
       <section className="py-20 max-w-[720px] mx-auto px-8">
         <div ref={missionRef} className="reveal">
           <Label>Mission</Label>
-          <h2 className="text-2xl mb-6" style={h2}>Why We Exist</h2>
+          <h2 className="text-2xl mb-6" style={h2}>Space Operations Are Becoming a Systems Problem</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>Space systems are becoming more numerous, more capable and more operationally complex.</p>
-            <p>Designing a spacecraft remains fragmented across specialised tools. Understanding the live orbital environment requires another operational layer. Coordinating fleets introduces still more decisions that cannot scale indefinitely through human operators alone.</p>
-            <p>We believe these problems converge.</p>
-            <p>A reusable spacecraft fleet requires a reusable operating architecture beneath it.</p>
-            <p>That is what IOLA is building.</p>
+            <p>Spacecraft are becoming more capable, fleets are becoming larger and the orbital environment is becoming more complex.</p>
+            <p>Engineering, orbital awareness and mission operations are still often handled across disconnected systems.</p>
+            <p>Ikirere is building a common architecture across those layers.</p>
           </div>
         </div>
       </section>
 
       <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
-      {/* ── What We Are Building ─────────────────────── */}
+      {/* -- What We Are Building ------------------------------ */}
       <section className="py-20 max-w-[720px] mx-auto px-8">
         <div ref={buildingRef} className="reveal">
           <Label>What We Are Building</Label>
-          <h2 className="text-2xl mb-6" style={h2}>The IOLA System</h2>
+          <h2 className="text-2xl mb-6" style={h2}>One Technical Foundation</h2>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0', border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)', marginBottom: '24px' }}>
             {buildingItems.map((item, i) => (
@@ -146,32 +153,75 @@ export default function About() {
           </div>
 
           <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            These are not four separate ambitions. They are stages of one system.
+            These are not separate ambitions. They are parts of one operating architecture for space systems.
           </p>
         </div>
       </section>
 
       <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
-      {/* ── Long-Term Purpose ────────────────────────── */}
+      {/* -- Company Direction --------------------------------- */}
       <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={purposeRef} className="reveal">
+        <div ref={directionRef} className="reveal">
           <Label>Vision</Label>
-          <h2 className="text-2xl mb-6" style={h2}>One Spacecraft Family. Multiple Missions. One Coordinated Fleet.</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
-            <p>IOLA intends to operate autonomous multipurpose spacecraft supporting applications across telecommunications, climate and environmental monitoring, agriculture, mapping, and security and defence.</p>
-            <p>Customers ultimately access capability rather than having to build and operate an entire satellite system themselves.</p>
+          <h2 className="text-2xl mb-6" style={h2}>Autonomous Multipurpose Orbital Infrastructure</h2>
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '24px' }}>
+            Ikirere is building toward a coordinated fleet of multipurpose spacecraft that can provide capability across telecommunications, Earth observation and security. Customers access the capability they need without taking on the full burden of designing, launching and operating dedicated spacecraft.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 overflow-hidden"
+            style={{ border: '1px solid #e2e8f0', borderRadius: '10px', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
+            {capabilities.map((c, i) => (
+              <div key={c.title}
+                style={{
+                  padding: '28px 24px',
+                  background: '#fff',
+                  borderRight: i < 2 ? '1px solid #e2e8f0' : 'none',
+                  transition: 'background 0.2s',
+                }}
+                onMouseEnter={e => (e.currentTarget.style.background = '#f8fafc')}
+                onMouseLeave={e => (e.currentTarget.style.background = '#fff')}>
+                <p style={{ fontSize: '14px', fontWeight: 600, color: '#111827', marginBottom: '6px', letterSpacing: '-0.01em' }}>{c.title}</p>
+                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.65' }}>{c.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
-      {/* ── Team ──────────────────────────────────────── */}
+      {/* -- How We Work --------------------------------------- */}
+      <section className="py-20 max-w-[720px] mx-auto px-8">
+        <div ref={howRef} className="reveal">
+          <Label>Philosophy</Label>
+          <h2 className="text-2xl mb-6" style={h2}>Build. Validate. Operate.</h2>
+          <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: '1.8', marginBottom: '24px' }}>
+            Ikirere works from physics, engineering constraints and real operational requirements. We build systems that can be tested, measured and progressively trusted with more responsibility.
+          </p>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0', border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
+            {principles.map((b, i) => (
+              <div key={b.heading}
+                style={{ padding: '28px 28px 28px 24px', borderBottom: i < principles.length - 1 ? '1px solid #e2e8f0' : 'none', borderLeft: '3px solid #e2e8f0', background: '#fff', transition: 'border-left-color 0.2s, background 0.2s' }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = '#0A2463'; (e.currentTarget as HTMLElement).style.background = '#f8fafc' }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = '#e2e8f0'; (e.currentTarget as HTMLElement).style.background = '#fff' }}
+              >
+                <p style={{ fontWeight: 600, fontSize: '0.95rem', color: '#111827', marginBottom: '8px' }}>{b.heading}</p>
+                <p style={{ fontSize: '13.5px', color: '#64748b', lineHeight: '1.75' }}>{b.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div style={{ borderTop: '1px solid #e2e8f0' }} />
+
+      {/* -- Team ---------------------------------------------- */}
       <section className="py-20 max-w-[720px] mx-auto px-8">
         <div ref={teamRef} className="reveal">
           <Label>Team</Label>
-          <h2 className="text-2xl mb-10" style={h2}>The People Building IOLA</h2>
+          <h2 className="text-2xl mb-10" style={h2}>The Founding Team</h2>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0', border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
             {team.map((m, i) => (
@@ -211,23 +261,15 @@ export default function About() {
 
       <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
-      {/* ── Philosophy ───────────────────────────────── */}
+      {/* -- Built for the Long Term --------------------------- */}
       <section className="py-20 max-w-[720px] mx-auto px-8">
-        <div ref={beliefRef} className="reveal">
-          <Label>Philosophy</Label>
-          <h2 className="text-2xl mb-10" style={h2}>Principles That Guide Our Work</h2>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0', border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
-            {beliefs.map((b, i) => (
-              <div key={b.heading}
-                style={{ padding: '28px 28px 28px 24px', borderBottom: i < beliefs.length - 1 ? '1px solid #e2e8f0' : 'none', borderLeft: '3px solid #e2e8f0', background: '#fff', transition: 'border-left-color 0.2s, background 0.2s' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = '#0A2463'; (e.currentTarget as HTMLElement).style.background = '#f8fafc' }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderLeftColor = '#e2e8f0'; (e.currentTarget as HTMLElement).style.background = '#fff' }}
-              >
-                <p style={{ fontWeight: 600, fontSize: '0.95rem', color: '#111827', marginBottom: '8px' }}>{b.heading}</p>
-                <p style={{ fontSize: '13.5px', color: '#64748b', lineHeight: '1.75' }}>{b.body}</p>
-              </div>
-            ))}
+        <div ref={longTermRef} className="reveal">
+          <Label>Long Term</Label>
+          <h2 className="text-2xl mb-6" style={h2}>Built for the Long Term</h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', fontSize: '0.95rem', color: '#475569', lineHeight: '1.8' }}>
+            <p>Ikirere is building the systems required to engineer, understand and operate increasingly autonomous spacecraft.</p>
+            <p>The ambition is not a single software product or a single satellite.</p>
+            <p>It is infrastructure.</p>
           </div>
         </div>
       </section>

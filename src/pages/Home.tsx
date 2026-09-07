@@ -69,31 +69,16 @@ function OrbitalArc() {
         strokeWidth="0.5"
         strokeOpacity="0.08"
       />
-      <ellipse
-        cx="820" cy="560"
-        rx="380" ry="200"
-        fill="url(#horizonGlow)"
-      />
+      <ellipse cx="820" cy="560" rx="380" ry="200" fill="url(#horizonGlow)" />
       <defs>
         <radialGradient id="horizonGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%"   stopColor="#C8860A" stopOpacity="0.07" />
+          <stop offset="0%" stopColor="#C8860A" stopOpacity="0.07" />
           <stop offset="100%" stopColor="#C8860A" stopOpacity="0" />
         </radialGradient>
       </defs>
     </svg>
   )
 }
-
-// ── Partner logos — real assets from /public ─────────────────────────────────
-const logoStyle: React.CSSProperties = {
-  height: '28px',
-  width: 'auto',
-  maxWidth: '120px',
-  objectFit: 'contain',
-  objectPosition: 'left center',
-  filter: 'none',
-}
-
 
 // ── Section label ─────────────────────────────────────────────────────────────
 function Label({ children }: { children: React.ReactNode }) {
@@ -108,64 +93,71 @@ function Label({ children }: { children: React.ReactNode }) {
 const h2Style = { fontVariationSettings: "'wght' 580", letterSpacing: '-0.025em', color: '#111827' }
 
 // ── Data ──────────────────────────────────────────────────────────────────────
-const products = [
+const systems = [
   {
     name: 'IkirereSim',
-    heading: 'Engineer the mission before committing to hardware.',
-    body: 'Configure spacecraft, model missions, run physics-based orbital simulations, execute manoeuvres, monitor telemetry and compare configurations in one engineering environment.',
-    highlight: 'Change a component or mission assumption and immediately see the mission consequence.',
+    title: 'Mission Engineering & Digital Twin',
+    body: 'A physics-first spacecraft engineering environment for mission design, simulation, system analysis and validation.',
+    lines: ['Configure the spacecraft.', 'Run the mission.', 'Change an assumption.', 'See the consequence.'],
+    cta: 'Explore IkirereSim',
+    to: '/about',
   },
   {
     name: 'IkirereOrbit',
-    heading: 'Know what is happening in orbit.',
-    body: 'Live Space Domain Awareness and Space Traffic Control for tracking orbital objects, screening conjunction risk and understanding the operational environment around a mission.',
-    highlight: null as string | null,
-  },
-]
-
-const progression = [
-  { label: 'SIM', desc: 'Design, simulate, analyse.' },
-  { label: 'MESH', desc: 'Reason, coordinate, decide.' },
-  { label: 'FLIGHT', desc: 'Validate the stack on real spacecraft.' },
-  { label: 'FLEET', desc: 'Operate multipurpose spacecraft as shared infrastructure.' },
-]
-
-const stages = [
-  {
-    n: 'TODAY', title: 'Mission Engineering & Orbital Awareness', active: true,
-    desc: 'IkirereSim and IkirereOrbit provide tools spacecraft teams can use today for mission engineering, validation and orbital awareness.',
+    title: 'Space Domain Awareness & Orbital Intelligence',
+    body: 'Operational intelligence for an increasingly crowded orbital environment. Track objects, analyse conjunction risk, understand mission context and maintain awareness around spacecraft operations.',
+    lines: null as string[] | null,
+    cta: 'Explore IkirereOrbit',
+    href: 'https://orbit.ikirere.com',
   },
   {
-    n: 'NEXT', title: 'Autonomy & Flight Validation', active: false,
-    desc: 'IkirereMesh is being developed and validated inside the simulation environment before progressing toward flight hardware.',
+    name: 'IkirereMesh',
+    title: 'Autonomous Spacecraft Operations',
+    body: 'The autonomy layer for spacecraft decision-making, coordination and fleet operations. IkirereMesh brings mission context, spacecraft state and operational intelligence together to support increasingly autonomous space systems.',
+    lines: null as string[] | null,
+    cta: 'Explore the Architecture',
+    to: '/research',
+  },
+]
+
+const architecture = [
+  { label: 'ENGINEER', desc: 'Mission design, spacecraft modelling, simulation and system validation.' },
+  { label: 'UNDERSTAND', desc: 'Orbital awareness, conjunction analysis and operational context.' },
+  { label: 'OPERATE', desc: 'Autonomous decision-making, mission operations and fleet coordination.' },
+]
+
+const customers = [
+  { title: 'Spacecraft Companies', desc: 'Mission design, digital twins, system modelling and engineering workflows.' },
+  { title: 'Satellite Operators', desc: 'Orbital intelligence, conjunction analysis and operational awareness.' },
+  { title: 'Research & Universities', desc: 'Orbital mechanics, spacecraft simulation and autonomous-system research.' },
+  { title: 'Government & Industry', desc: 'Mission systems, orbital intelligence, sovereign space capability and autonomous operations.' },
+]
+
+const partners = [
+  {
+    name: 'Kingdom Built Technologies',
+    body: 'Ikirere and Kingdom Built Technologies are jointly advancing IkirereOrbit, combining orbital intelligence with broader mission and operational capabilities.',
   },
   {
-    n: 'LONG TERM', title: 'Owned Orbital Infrastructure', active: false,
-    desc: 'A coordinated fleet of IOLA spacecraft providing communications, observation, mapping and security-related capability as services.',
+    name: 'Tirion Industries',
+    body: "Ikirere works with U.S. defense technology company Tirion Industries to extend satellite and space-domain capabilities into multi-domain defense and security intelligence. Tirion’s Archangel platform brings together air, maritime, ground, space and sensor intelligence into a unified operational picture.",
   },
 ]
 
-const traction = [
-  { icon: <img src="/deep-learning-indaba.png" alt="Deep Learning Indaba" style={logoStyle} />, desc: 'Deep Learning Indaba' },
-  { icon: <img src="/google-1-1.svg"           alt="Google"              style={logoStyle} />, desc: 'Google' },
-  { icon: <img src="/nvidia.svg"               alt="NVIDIA"              style={logoStyle} />, desc: 'NVIDIA' },
-  { icon: <img src="/station-f.jpg"            alt="Station F"           style={logoStyle} />, desc: 'Station F' },
-]
-
-const engagements = [
-  { title: 'Customer & Pilot Projects', desc: 'Real spacecraft or mission problems.' },
-  { title: 'Research Collaborations', desc: 'Scoped technical work with concrete outputs.' },
-  { title: 'Industry & Government Partnerships', desc: 'Mission software, orbital intelligence and autonomous systems.' },
-  { title: 'Strategic Capital', desc: 'Long-term partners aligned with the progression from software to flight infrastructure.' },
+const capabilities = [
+  { title: 'Telecommunications', desc: 'Voice and data connectivity.' },
+  { title: 'Earth Observation', desc: 'Agriculture, environmental monitoring, mapping and infrastructure intelligence.' },
+  { title: 'Security & Defense', desc: 'Persistent monitoring, situational awareness and sovereign space capability.' },
 ]
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default function Home() {
-  const productsRef  = useReveal()
-  const progressRef  = useReveal()
-  const stageRef     = useReveal()
-  const tractRef     = useReveal()
-  const engageRef    = useReveal()
+  const systemsRef    = useReveal()
+  const archRef       = useReveal()
+  const customersRef  = useReveal()
+  const partnersRef   = useReveal()
+  const directionRef  = useReveal()
+  const ctaRef        = useReveal()
 
   return (
     <>
@@ -181,7 +173,6 @@ export default function Home() {
         }}
       >
         <OrbitalArc />
-
         <div
           className="absolute pointer-events-none"
           style={{
@@ -194,12 +185,11 @@ export default function Home() {
         />
 
         <div className="max-w-[1100px] mx-auto px-8 relative z-10 flex flex-col md:flex-row items-center gap-10">
-
           <div style={{ flex: '0 0 auto', width: '100%', maxWidth: '460px' }}>
             <div className="flex items-center gap-3 mb-8">
               <div className="w-6 h-px" style={{ background: 'linear-gradient(to right, transparent, #1E5FA8)' }} />
               <p style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#1E5FA8' }}>
-                Ikirere Orbital Labs
+                Ikirere
               </p>
             </div>
 
@@ -213,12 +203,12 @@ export default function Home() {
                 color: '#111827',
               }}
             >
-              Building Autonomous Multipurpose<br />
-              <span style={{ color: '#0A2463' }}>Orbital Infrastructure</span>
+              Autonomous Infrastructure<br />
+              <span style={{ color: '#0A2463' }}>for Space Operations</span>
             </h1>
 
             <p className="mb-10" style={{ fontSize: '1.05rem', color: '#64748b', lineHeight: '1.65' }}>
-              Ikirere Orbital Labs is building the software and spacecraft infrastructure required to design, validate and eventually operate autonomous multipurpose satellite fleets.
+              Ikirere builds mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.
             </p>
 
             <div className="flex gap-3 flex-wrap">
@@ -235,7 +225,7 @@ export default function Home() {
                 onMouseEnter={e => (e.currentTarget.style.background = '#0d2d7a')}
                 onMouseLeave={e => (e.currentTarget.style.background = '#0A2463')}
               >
-                Explore Our Products
+                Explore Our Systems
                 <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 7h9M7.5 3l4 4-4 4"/></svg>
               </Link>
               <Link
@@ -251,7 +241,7 @@ export default function Home() {
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = '#0A2463'; (e.currentTarget as HTMLElement).style.background = '#f0f4f9' }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(10,36,99,0.25)'; (e.currentTarget as HTMLElement).style.background = 'transparent' }}
               >
-                Work With Us
+                Work With Ikirere
               </Link>
             </div>
           </div>
@@ -261,125 +251,61 @@ export default function Home() {
               <SatelliteViewer transparent />
             </Suspense>
           </div>
-
         </div>
       </section>
 
-      {/* ── Products ─────────────────────────────────── */}
+      {/* ── What We Build ────────────────────────────── */}
       <section className="py-24 max-w-[1100px] mx-auto px-8">
-        <div ref={productsRef} className="reveal">
-          <Label>Products</Label>
+        <div ref={systemsRef} className="reveal">
+          <Label>Systems</Label>
           <h2 className="text-3xl mb-3" style={h2Style}>
-            Useful Space Infrastructure Starts Before Flight
+            Built for Spacecraft From Design to Operations
           </h2>
           <p style={{ color: '#64748b', maxWidth: '620px', fontSize: '0.95rem', marginBottom: '40px', lineHeight: '1.7' }}>
-            Spacecraft become expensive long before they reach orbit. Mission assumptions, hardware choices, orbital conditions and operational decisions interact across an entire system. We build the tools required to understand those interactions before flight, operate safely once missions are live, and progressively move toward autonomous fleet operations.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden"
-            style={{ border: '1px solid #e2e8f0', borderRadius: '10px', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
-            {products.map((p, i) => (
-              <div key={p.name}
-                style={{
-                  padding: '36px 40px',
-                  background: i === 0 ? '#f0f4f9' : '#fff',
-                  borderLeft: i === 0 ? '3px solid #0A2463' : '3px solid transparent',
-                  borderRight: i === 0 ? '1px solid #e2e8f0' : 'none',
-                }}>
-                <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#1E5FA8', marginBottom: '16px' }}>
-                  {p.name}
-                </p>
-                <p style={{ fontSize: '15px', fontWeight: 600, color: '#111827', letterSpacing: '-0.01em', lineHeight: 1.4, marginBottom: '12px' }}>
-                  {p.heading}
-                </p>
-                <p style={{ fontSize: '13.5px', color: '#64748b', lineHeight: '1.65' }}>
-                  {p.body}
-                </p>
-                {p.highlight && (
-                  <p style={{ fontSize: '13.5px', fontWeight: 600, color: '#0A2463', lineHeight: '1.65', marginTop: '14px' }}>
-                    {p.highlight}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div style={{ borderTop: '1px solid #e2e8f0' }} />
-
-      {/* ── Progression ──────────────────────────────── */}
-      <section className="py-24 max-w-[1100px] mx-auto px-8">
-        <div ref={progressRef} className="reveal">
-          <Label>Architecture</Label>
-          <h2 className="text-3xl mb-3" style={h2Style}>
-            From Engineering Software to Autonomous Flight
-          </h2>
-          <p style={{ color: '#64748b', maxWidth: '580px', fontSize: '0.95rem', marginBottom: '40px', lineHeight: '1.7' }}>
-            The software is not the destination. It is the operating foundation required to make the spacecraft and fleet possible.
-          </p>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 overflow-hidden"
-            style={{ border: '1px solid #e2e8f0', borderRadius: '10px', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
-            {progression.map((p, i) => (
-              <div key={p.label}
-                style={{
-                  padding: '32px 24px',
-                  background: i === 0 ? '#f0f4f9' : '#fff',
-                  borderLeft: i === 0 ? '3px solid #0A2463' : 'none',
-                  borderRight: i < 3 ? '1px solid #e2e8f0' : 'none',
-                }}>
-                <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: i === 0 ? '#0A2463' : '#94a3b8', marginBottom: '10px' }}>
-                  {p.label}
-                </p>
-                <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.65' }}>{p.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div style={{ borderTop: '1px solid #e2e8f0' }} />
-
-      {/* ── Building In Sequence ──────────────────────── */}
-      <section className="py-24 max-w-[1100px] mx-auto px-8">
-        <div ref={stageRef} className="reveal">
-          <Label>Our Approach</Label>
-          <h2 className="text-3xl mb-3" style={h2Style}>Building In Sequence</h2>
-          <p style={{ color: '#64748b', maxWidth: '580px', fontSize: '0.95rem', marginBottom: '40px', lineHeight: '1.7' }}>
-            Each stage builds on validated work from the one before it. The objective is steady, evidence-based progression from engineering software to operational spacecraft.
+            Modern spacecraft require more than isolated engineering tools. Ikirere brings mission simulation, orbital intelligence and autonomous operations into a common technical foundation built for spacecraft teams, operators and future fleets.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 overflow-hidden"
             style={{ border: '1px solid #e2e8f0', borderRadius: '10px', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
-            {stages.map((s, i) => (
-              <div key={s.n}
+            {systems.map((s, i) => (
+              <div key={s.name}
                 style={{
-                  padding: '36px 32px',
-                  background: s.active ? '#f0f4f9' : '#fff',
-                  borderLeft: s.active ? '3px solid #0A2463' : '3px solid transparent',
+                  padding: '32px 28px',
+                  background: i === 0 ? '#f0f4f9' : '#fff',
+                  borderLeft: i === 0 ? '3px solid #0A2463' : '3px solid transparent',
                   borderRight: i < 2 ? '1px solid #e2e8f0' : 'none',
-                  transition: 'background 0.2s',
+                  display: 'flex', flexDirection: 'column',
                 }}>
-                <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: s.active ? '#0A2463' : '#94a3b8', marginBottom: '16px' }}>
-                  {s.n}
+                <p style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#1E5FA8', marginBottom: '14px' }}>
+                  {s.name}
                 </p>
-                <h3 style={{ fontSize: '15px', fontWeight: 600, color: s.active ? '#0A2463' : '#111827', marginBottom: '10px', letterSpacing: '-0.01em' }}>
+                <p style={{ fontSize: '15px', fontWeight: 600, color: '#111827', letterSpacing: '-0.01em', lineHeight: 1.4, marginBottom: '12px' }}>
                   {s.title}
-                </h3>
-                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7' }}>{s.desc}</p>
-                {s.active && (
-                  <div className="flex items-center gap-2 mt-5"
-                    style={{
-                      display: 'inline-flex', alignItems: 'center', gap: '7px',
-                      fontSize: '10px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase',
-                      color: '#0A2463', background: 'rgba(10,36,99,0.07)',
-                      padding: '4px 12px', borderRadius: '100px',
-                    }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#22c55e', display: 'inline-block', animation: 'pulse 2s ease infinite' }} />
-                    Available now
+                </p>
+                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.65', marginBottom: s.lines ? '12px' : 'auto' }}>
+                  {s.body}
+                </p>
+                {s.lines && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', marginBottom: 'auto' }}>
+                    {s.lines.map(l => (
+                      <p key={l} style={{ fontSize: '13px', color: '#475569', fontWeight: 500, lineHeight: '1.6' }}>{l}</p>
+                    ))}
                   </div>
                 )}
+                <div style={{ marginTop: '20px' }}>
+                  {s.href ? (
+                    <a href={s.href} target="_blank" rel="noopener noreferrer"
+                      style={{ fontSize: '12px', fontWeight: 600, color: '#0A2463', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                      {s.cta} <span style={{ fontSize: '10px' }}>↗</span>
+                    </a>
+                  ) : (
+                    <Link to={s.to!}
+                      style={{ fontSize: '12px', fontWeight: 600, color: '#0A2463', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                      {s.cta}
+                      <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 7h9M7.5 3l4 4-4 4"/></svg>
+                    </Link>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -388,72 +314,134 @@ export default function Home() {
 
       <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
-      {/* ── Evidence ──────────────────────────────────── */}
-      <section className="py-24 px-8" style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
-        <div className="max-w-[1100px] mx-auto">
-          <Label>Philosophy</Label>
-          <h2 className="text-3xl mb-3" style={h2Style}>Build. Validate. Strengthen. Launch.</h2>
-          <p style={{ fontSize: '0.95rem', color: '#64748b', maxWidth: '580px', marginBottom: '32px', lineHeight: '1.7' }}>
-            We develop against physics, engineering constraints and real operational problems. Software is tested before it reaches flight systems. Autonomy is evaluated before it is trusted with spacecraft decisions. Hardware assumptions are validated before capital is committed. The objective is not to demonstrate isolated technology. It is to steadily remove the risks between an engineering idea and an operational system.
+      {/* ── Architecture ──────────────────────────────── */}
+      <section className="py-24 max-w-[1100px] mx-auto px-8">
+        <div ref={archRef} className="reveal">
+          <Label>Architecture</Label>
+          <h2 className="text-3xl mb-3" style={h2Style}>One Operating Architecture</h2>
+          <p style={{ color: '#64748b', maxWidth: '580px', fontSize: '0.95rem', marginBottom: '40px', lineHeight: '1.7' }}>
+            Design. Simulate. Understand. Operate. Ikirere is building a unified technical foundation across spacecraft engineering, orbital intelligence and autonomous operations.
           </p>
 
-          <div style={{
-            position: 'relative', borderRadius: '10px', overflow: 'hidden',
-            border: '1px solid #d1d9e6',
-            height: '480px',
-            background: '#0a0e1a',
-            boxShadow: '0 4px 24px rgba(10,36,99,0.12), 0 1px 4px rgba(0,0,0,0.08)',
-          }}>
-            <iframe
-              src="https://orbit.ikirere.com"
-              title="IkirereOrbit — live orbital awareness"
-              loading="lazy"
-              style={{ width: '100%', height: '100%', border: 'none', display: 'block', pointerEvents: 'none' }}
-              sandbox="allow-scripts allow-same-origin"
-            />
-            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(10,14,26,0.6) 0%, transparent 45%)', pointerEvents: 'none' }} />
-            <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '20px 24px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', pointerEvents: 'none' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#22c55e', display: 'inline-block', animation: 'pulse 2s ease infinite' }} />
-                <span style={{ fontSize: '12px', color: 'rgba(255,255,255,0.7)', fontWeight: 500 }}>IkirereOrbit — live</span>
+          <div className="grid grid-cols-1 md:grid-cols-3 overflow-hidden"
+            style={{ border: '1px solid #e2e8f0', borderRadius: '10px', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
+            {architecture.map((a, i) => (
+              <div key={a.label}
+                style={{
+                  padding: '32px 28px',
+                  background: i === 0 ? '#f0f4f9' : '#fff',
+                  borderLeft: i === 0 ? '3px solid #0A2463' : 'none',
+                  borderRight: i < 2 ? '1px solid #e2e8f0' : 'none',
+                }}>
+                <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: i === 0 ? '#0A2463' : '#94a3b8', marginBottom: '10px' }}>
+                  {a.label}
+                </p>
+                <p style={{ fontSize: '13.5px', color: '#475569', lineHeight: '1.65' }}>{a.desc}</p>
               </div>
-              <a href="https://orbit.ikirere.com" target="_blank" rel="noopener noreferrer"
-                style={{ fontSize: '13px', color: '#fff', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '5px', pointerEvents: 'all', transition: 'gap 0.2s' }}
-                onMouseEnter={e => (e.currentTarget.style.gap = '9px')}
-                onMouseLeave={e => (e.currentTarget.style.gap = '5px')}>
-                Explore IkirereOrbit
-                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 7h9M7.5 3l4 4-4 4"/></svg>
-              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div style={{ borderTop: '1px solid #e2e8f0' }} />
+
+      {/* ── Who We Work With ──────────────────────────── */}
+      <section className="py-24 max-w-[1100px] mx-auto px-8">
+        <div ref={customersRef} className="reveal">
+          <Label>Customers</Label>
+          <h2 className="text-3xl mb-3" style={h2Style}>Built for Teams Operating in Space</h2>
+          <p style={{ color: '#64748b', maxWidth: '620px', fontSize: '0.95rem', marginBottom: '40px', lineHeight: '1.7' }}>
+            Ikirere works with organisations designing spacecraft, operating missions, conducting space research and building national or commercial space capability.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden"
+            style={{ border: '1px solid #e2e8f0', borderRadius: '10px', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
+            {customers.map((c, i) => (
+              <div key={c.title}
+                style={{
+                  padding: '28px 32px',
+                  background: '#fff',
+                  borderRight: i % 2 === 0 ? '1px solid #e2e8f0' : 'none',
+                  borderBottom: i < 2 ? '1px solid #e2e8f0' : 'none',
+                  transition: 'background 0.2s',
+                }}
+                onMouseEnter={e => (e.currentTarget.style.background = '#f8fafc')}
+                onMouseLeave={e => (e.currentTarget.style.background = '#fff')}>
+                <p style={{ fontSize: '14px', fontWeight: 600, color: '#111827', marginBottom: '6px', letterSpacing: '-0.01em' }}>{c.title}</p>
+                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.65' }}>{c.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ marginTop: '32px' }}>
+            <Link
+              to="/contact"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '8px',
+                fontSize: '13px', fontWeight: 600, color: '#0A2463',
+                textDecoration: 'none',
+              }}
+            >
+              Bring Us a Mission
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 7h9M7.5 3l4 4-4 4"/></svg>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div style={{ borderTop: '1px solid #e2e8f0' }} />
+
+      {/* ── Partnerships ──────────────────────────────── */}
+      <section className="py-24 px-8" style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+        <div className="max-w-[1100px] mx-auto">
+          <div ref={partnersRef} className="reveal">
+            <Label>Partnerships</Label>
+            <h2 className="text-3xl mb-3" style={h2Style}>Built Across the Space and Deep-Tech Ecosystem</h2>
+            <p style={{ color: '#64748b', maxWidth: '620px', fontSize: '0.95rem', marginBottom: '40px', lineHeight: '1.7' }}>
+              Ikirere works with technology and industry partners to extend space capability into real operational systems.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden"
+              style={{ border: '1px solid #e2e8f0', borderRadius: '10px', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
+              {partners.map((p, i) => (
+                <div key={p.name}
+                  style={{
+                    padding: '32px 28px',
+                    background: '#fff',
+                    borderRight: i === 0 ? '1px solid #e2e8f0' : 'none',
+                  }}>
+                  <p style={{ fontSize: '14px', fontWeight: 600, color: '#111827', marginBottom: '10px', letterSpacing: '-0.01em' }}>{p.name}</p>
+                  <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.7' }}>{p.body}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Ecosystem ────────────────────────────────── */}
+      {/* ── Direction ─────────────────────────────────── */}
       <section className="py-24 max-w-[1100px] mx-auto px-8">
-        <div ref={tractRef} className="reveal">
-          <Label>Partners & Recognition</Label>
-          <h2 className="text-3xl mb-4" style={h2Style}>Built With The Space Ecosystem, Not Apart From It</h2>
-          <p style={{ color: '#64748b', maxWidth: '520px', fontSize: '0.95rem', marginBottom: '40px', lineHeight: '1.7' }}>
-            These organizations represent communities, ecosystems, and networks that have supported various stages of our development journey.
+        <div ref={directionRef} className="reveal">
+          <Label>Orbital Infrastructure</Label>
+          <h2 className="text-3xl mb-3" style={h2Style}>The End State Is Physical</h2>
+          <p style={{ color: '#64748b', maxWidth: '620px', fontSize: '0.95rem', marginBottom: '40px', lineHeight: '1.7' }}>
+            Ikirere is building toward autonomous multipurpose spacecraft operating as shared orbital infrastructure. The objective is a coordinated fleet capable of delivering communications, Earth observation and security capabilities without requiring every customer to build and operate an entire satellite system.
           </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 overflow-hidden"
-            style={{ border: '1px solid #e2e8f0', borderRadius: '10px', boxShadow: '0 1px 3px rgba(10,36,99,0.04)' }}>
-            {traction.map((t, i) => (
-              <div key={i}
+          <div className="grid grid-cols-1 md:grid-cols-3 overflow-hidden"
+            style={{ border: '1px solid #e2e8f0', borderRadius: '10px', boxShadow: '0 1px 3px rgba(10,36,99,0.05)' }}>
+            {capabilities.map((c, i) => (
+              <div key={c.title}
                 style={{
                   padding: '28px 24px',
                   background: '#fff',
-                  borderRight: i < 3 ? '1px solid #e2e8f0' : 'none',
+                  borderRight: i < 2 ? '1px solid #e2e8f0' : 'none',
                   transition: 'background 0.2s',
                 }}
                 onMouseEnter={e => (e.currentTarget.style.background = '#f8fafc')}
                 onMouseLeave={e => (e.currentTarget.style.background = '#fff')}>
-                <div style={{ height: '28px', display: 'flex', alignItems: 'center', color: '#334155', marginBottom: '14px' }}>
-                  {t.icon}
-                </div>
-                <p style={{ fontSize: '12px', color: '#94a3b8', lineHeight: '1.6' }}>{t.desc}</p>
+                <p style={{ fontSize: '14px', fontWeight: 600, color: '#111827', marginBottom: '6px', letterSpacing: '-0.01em' }}>{c.title}</p>
+                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.65' }}>{c.desc}</p>
               </div>
             ))}
           </div>
@@ -462,52 +450,70 @@ export default function Home() {
 
       <div style={{ borderTop: '1px solid #e2e8f0' }} />
 
-      {/* ── Work With IOLA ───────────────────────────── */}
-      <section className="py-24 max-w-[1100px] mx-auto px-8">
-        <div ref={engageRef} className="reveal">
-          <Label>Work With Us</Label>
-          <h2 className="text-3xl mb-4" style={h2Style}>Work With IOLA</h2>
-          <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: '1.7', maxWidth: '620px', marginBottom: '40px' }}>
-            We are working with spacecraft teams, operators, universities, aerospace organisations and government partners on mission engineering, simulation, orbital awareness and future autonomous systems.
+      {/* ── Research teaser ───────────────────────────── */}
+      <section className="py-24 px-8" style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+        <div className="max-w-[1100px] mx-auto">
+          <Label>Research</Label>
+          <h2 className="text-3xl mb-3" style={h2Style}>Research That Moves Systems Forward</h2>
+          <p style={{ color: '#64748b', maxWidth: '580px', fontSize: '0.95rem', marginBottom: '32px', lineHeight: '1.7' }}>
+            Our research focuses on problems directly connected to spacecraft engineering, orbital operations and autonomy. Every research direction must strengthen a system we intend to build, validate or operate.
           </p>
-
-          <div style={{ border: '1px solid #e2e8f0', borderRadius: '10px', overflow: 'hidden', boxShadow: '0 1px 3px rgba(10,36,99,0.05)', marginBottom: '40px' }}>
-            {engagements.map((eng, i) => (
-              <div key={eng.title}
-                style={{
-                  padding: '24px 28px',
-                  background: '#fff',
-                  borderBottom: i < engagements.length - 1 ? '1px solid #e2e8f0' : 'none',
-                  transition: 'background 0.2s',
-                }}
-                onMouseEnter={e => (e.currentTarget.style.background = '#f8fafc')}
-                onMouseLeave={e => (e.currentTarget.style.background = '#fff')}>
-                <p style={{ fontSize: '14px', fontWeight: 600, color: '#111827', marginBottom: '6px', letterSpacing: '-0.01em' }}>
-                  {eng.title}
-                </p>
-                <p style={{ fontSize: '13px', color: '#64748b', lineHeight: '1.65' }}>
-                  {eng.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-
           <Link
-            to="/contact"
+            to="/research"
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '8px',
-              background: '#0A2463', color: '#fff',
-              fontSize: '13px', fontWeight: 500,
-              padding: '10px 22px', borderRadius: '7px',
-              boxShadow: '0 1px 3px rgba(10,36,99,0.3)',
-              transition: 'background 0.2s', whiteSpace: 'nowrap',
+              fontSize: '13px', fontWeight: 600, color: '#0A2463',
+              textDecoration: 'none',
             }}
-            onMouseEnter={e => (e.currentTarget.style.background = '#0d2d7a')}
-            onMouseLeave={e => (e.currentTarget.style.background = '#0A2463')}
           >
-            Start a Conversation
+            Explore Research
             <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 7h9M7.5 3l4 4-4 4"/></svg>
           </Link>
+        </div>
+      </section>
+
+      {/* ── Final CTA ─────────────────────────────────── */}
+      <section className="py-24 max-w-[1100px] mx-auto px-8">
+        <div ref={ctaRef} className="reveal">
+          <Label>Work With Us</Label>
+          <h2 className="text-3xl mb-4" style={h2Style}>Bring Us a Spacecraft, Mission or Operational Problem</h2>
+          <p style={{ fontSize: '0.95rem', color: '#64748b', lineHeight: '1.7', maxWidth: '620px', marginBottom: '32px' }}>
+            We work with spacecraft companies, operators, universities, governments and technology partners. If the problem involves spacecraft simulation, orbital intelligence, autonomous operations or future orbital infrastructure, we should talk.
+          </p>
+
+          <div className="flex gap-3 flex-wrap">
+            <Link
+              to="/contact"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: '8px',
+                background: '#0A2463', color: '#fff',
+                fontSize: '13px', fontWeight: 500,
+                padding: '10px 22px', borderRadius: '7px',
+                boxShadow: '0 1px 3px rgba(10,36,99,0.3)',
+                transition: 'background 0.2s', whiteSpace: 'nowrap',
+              }}
+              onMouseEnter={e => (e.currentTarget.style.background = '#0d2d7a')}
+              onMouseLeave={e => (e.currentTarget.style.background = '#0A2463')}
+            >
+              Start a Conversation
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 7h9M7.5 3l4 4-4 4"/></svg>
+            </Link>
+            <Link
+              to="/about"
+              style={{
+                display: 'inline-flex', alignItems: 'center',
+                background: 'transparent', color: '#0A2463',
+                fontSize: '13px', fontWeight: 500,
+                padding: '10px 22px', borderRadius: '7px',
+                border: '1px solid rgba(10,36,99,0.25)',
+                transition: 'all 0.2s ease',
+              }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = '#0A2463'; (e.currentTarget as HTMLElement).style.background = '#f0f4f9' }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(10,36,99,0.25)'; (e.currentTarget as HTMLElement).style.background = 'transparent' }}
+            >
+              Explore IkirereSim
+            </Link>
+          </div>
         </div>
       </section>
     </>

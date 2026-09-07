@@ -6,10 +6,11 @@ export default function Footer() {
       <div className="max-w-[1100px] mx-auto px-8 py-12">
         <div className="flex flex-wrap gap-10 items-start justify-between mb-10">
           <div className="flex flex-col gap-3 max-w-70">
-            <img src="/iola-logo-light.png" alt="Ikirere Orbital Labs" className="h-14 w-14 object-contain" />
+            <img src="/iola-logo-light.png" alt="Ikirere" className="h-14 w-14 object-contain" />
             <p className="text-xs text-[#94a3b8] leading-relaxed">
-              Building programmable autonomous multipurpose nanosatellites for the next generation of space systems.
+              Mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.
             </p>
+            <p className="text-[10px] text-[#cbd5e1]">Ikirere Orbital Labs, Inc.</p>
           </div>
 
           <div className="flex gap-12 flex-wrap">
@@ -17,12 +18,10 @@ export default function Footer() {
               <p className="text-[10px] font-semibold tracking-[0.12em] uppercase text-[#94a3b8] mb-3">Company</p>
               <div className="flex flex-col gap-2">
                 {[
-                  { label: 'About',    to: '/about' },
-                  { label: 'Research', to: '/research' },
-                  { label: 'Hardware', to: '/hardware' },
-                  { label: 'Careers',  to: '/careers' },
-                  { label: 'Updates',  to: '/updates' },
-                  { label: 'Contact',  to: '/contact' },
+                  { label: 'About',   to: '/about' },
+                  { label: 'Careers', to: '/careers' },
+                  { label: 'Updates', to: '/updates' },
+                  { label: 'Contact', to: '/contact' },
                 ].map(l => (
                   <Link key={l.to} to={l.to}
                     className="text-sm text-muted hover:text-navy transition-colors">
@@ -34,23 +33,28 @@ export default function Footer() {
             <div>
               <p className="text-[10px] font-semibold tracking-[0.12em] uppercase text-[#94a3b8] mb-3">Systems</p>
               <div className="flex flex-col gap-2">
+                <Link to="/about" className="text-sm text-muted hover:text-navy transition-colors">IkirereSim</Link>
                 <a href="https://orbit.ikirere.com" target="_blank" rel="noopener noreferrer"
                   className="text-sm text-muted hover:text-navy transition-colors">
-                  Orbit Simulation ↗
+                  IkirereOrbit ↗
                 </a>
-                <span className="text-sm text-[#94a3b8]">IkirereMesh SDK</span>
-                <span className="text-sm text-[#94a3b8]">Ground Software</span>
+                <Link to="/research" className="text-sm text-muted hover:text-navy transition-colors">IkirereMesh</Link>
+                <Link to="/hardware" className="text-sm text-muted hover:text-navy transition-colors">Spacecraft Systems</Link>
+              </div>
+            </div>
+            <div>
+              <p className="text-[10px] font-semibold tracking-[0.12em] uppercase text-[#94a3b8] mb-3">Work</p>
+              <div className="flex flex-col gap-2">
+                <Link to="/research" className="text-sm text-muted hover:text-navy transition-colors">Research</Link>
+                <Link to="/contact" className="text-sm text-muted hover:text-navy transition-colors">Partnerships</Link>
+                <Link to="/hardware" className="text-sm text-muted hover:text-navy transition-colors">Hardware</Link>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-border pt-6 flex flex-wrap gap-4 items-center justify-between">
-          <p className="text-xs text-[#94a3b8]">© 2026 Ikirere Orbital Labs. Kigali, Rwanda.</p>
-          <div className="flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-            <p className="text-xs text-[#94a3b8]">Research & Development Active</p>
-          </div>
+        <div className="border-t border-border pt-6">
+          <p className="text-xs text-[#94a3b8]">&copy; 2026 Ikirere Orbital Labs, Inc. All rights reserved.</p>
         </div>
       </div>
     </footer>
