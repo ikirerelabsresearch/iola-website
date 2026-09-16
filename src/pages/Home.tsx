@@ -1,5 +1,6 @@
 import { useEffect, useRef, Suspense, lazy } from 'react'
 import { Link } from 'react-router'
+import { usePageSEO } from '../hooks/usePageSEO'
 
 const SatelliteViewer = lazy(() => import('../components/SatelliteViewer'))
 
@@ -152,6 +153,7 @@ const capabilities = [
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 export default function Home() {
+  usePageSEO({ title: '', description: 'Ikirere builds mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.', path: '/' })
   const systemsRef    = useReveal()
   const archRef       = useReveal()
   const customersRef  = useReveal()

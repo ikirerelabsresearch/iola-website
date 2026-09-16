@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { usePageSEO } from '../hooks/usePageSEO'
 
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null)
@@ -52,6 +53,7 @@ const valueLines = [
 ]
 
 export default function Careers() {
+  usePageSEO({ title: 'Careers', description: 'Ikirere works across spacecraft engineering, software, orbital mechanics, autonomy, simulation and mission operations.', path: '/careers' })
   const contextRef  = useReveal()
   const rolesRef    = useReveal()
   const valuesRef   = useReveal()

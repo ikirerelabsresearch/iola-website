@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { usePageSEO } from '../hooks/usePageSEO'
 
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null)
@@ -84,6 +85,7 @@ const capabilities = [
 ]
 
 export default function About() {
+  usePageSEO({ title: 'About', description: 'Ikirere is a research and engineering company building mission software, orbital intelligence, autonomous systems and future spacecraft infrastructure.', path: '/about' })
   const missionRef   = useReveal()
   const buildingRef  = useReveal()
   const directionRef = useReveal()

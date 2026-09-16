@@ -11,6 +11,7 @@ import {
   useState,
 } from 'react'
 import type { ElementRef, MutableRefObject, ReactNode } from 'react'
+import { usePageSEO } from '../hooks/usePageSEO'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import type { ThreeEvent } from '@react-three/fiber'
 import { Environment, Lightformer, OrbitControls, RoundedBox } from '@react-three/drei'
@@ -1240,6 +1241,7 @@ const CSS = `
 `
 
 export default function Hardware() {
+  usePageSEO({ title: 'Horizon-1 Spacecraft Platform', description: "Horizon-1 is Ikirere's spacecraft platform for validating mission software, autonomous operations and integrated spacecraft systems in flight.", path: '/hardware' })
   const [exploded, setExploded] = useState(false)
   const [deployed, setDeployed] = useState(true)
   const [rotating, setRotating] = useState(false)

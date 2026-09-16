@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
+import { usePageSEO } from '../hooks/usePageSEO'
 
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null)
@@ -38,6 +39,7 @@ const updateTypes = [
 ]
 
 export default function Updates() {
+  usePageSEO({ title: 'Updates', description: 'Engineering milestones, research progress, partnerships and company developments from Ikirere.', path: '/updates' })
   const progressRef  = useReveal()
   const philosophyRef = useReveal()
   const followRef    = useReveal()

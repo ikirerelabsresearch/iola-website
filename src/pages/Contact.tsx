@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
+import { usePageSEO } from '../hooks/usePageSEO'
 
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null)
@@ -27,6 +28,7 @@ function Label({ children }: { children: React.ReactNode }) {
 const h2Style = { fontVariationSettings: "'wght' 580", letterSpacing: '-0.025em', color: '#111827' }
 
 export default function Contact() {
+  usePageSEO({ title: 'Contact', description: 'Ikirere works with spacecraft companies, operators, universities, government organisations, technology partners and investors.', path: '/contact' })
   const optionsRef      = useReveal()
   const partnershipsRef = useReveal()
   const connectRef      = useReveal()
