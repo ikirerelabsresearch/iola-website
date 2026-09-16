@@ -13,4 +13,7 @@ export default defineConfig({
     exclude: [],
     entries: ['src/**/*.{ts,tsx}'],
   },
+  ssr: {
+    noExternal: ['react-router'],
+  },
 })
