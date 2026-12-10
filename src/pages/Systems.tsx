@@ -77,8 +77,8 @@ export default function Systems() {
             </div>
             <div className="lg:col-span-8 relative min-h-[380px] lg:min-h-[560px] bg-[#05070c]">
               <div className="absolute inset-0">
-                {t.view === 'sim' && <video key="sim" className="absolute inset-0 w-full h-full object-contain" src="/media/ikirere-sim.mp4" poster="/media/ikirere-sim-poster.jpg" autoPlay muted loop playsInline preload="metadata" />}
-                {t.view === 'orbit' && <video key="orbit" className="absolute inset-0 w-full h-full object-contain" src="/media/ikirere-orbit.mp4" poster="/media/ikirere-orbit-poster.jpg" autoPlay muted loop playsInline preload="metadata" />}
+                {t.view === 'sim' && <><video key="sim" className="absolute inset-0 w-full h-full object-contain" src="/media/ikirere-sim.mp4" poster="/media/ikirere-sim-poster.jpg" controls playsInline preload="metadata" /><a href="/media/ikirere-sim.mp4" download="Ikirere-Sim.mp4" className="absolute top-3 right-3 z-10 mono text-[11px] text-white/90 rounded-full bg-black/60 backdrop-blur border border-white/15 px-3 py-1.5 hover:bg-black/80">Download video ↓</a></>}
+                {t.view === 'orbit' && <><video key="orbit" className="absolute inset-0 w-full h-full object-contain" src="/media/ikirere-orbit.mp4" poster="/media/ikirere-orbit-poster.jpg" controls playsInline preload="metadata" /><a href="/media/ikirere-orbit.mp4" download="Ikirere-Orbit.mp4" className="absolute top-3 right-3 z-10 mono text-[11px] text-white/90 rounded-full bg-black/60 backdrop-blur border border-white/15 px-3 py-1.5 hover:bg-black/80">Download video ↓</a></>}
                 {t.view === 'mesh' && <><Globe key="mesh" mode="fleet" /><MeshOps /></>}
               </div>
             </div>
