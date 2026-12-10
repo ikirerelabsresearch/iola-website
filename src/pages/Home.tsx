@@ -124,11 +124,11 @@ export default function Home() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 pt-12 pb-4"><Reveal><Eyebrow>Our partners</Eyebrow></Reveal></div>
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-px bg-line hair-t">
           {[
-            { n: 'Kingdom Built Technologies', d: 'Jointly advancing IkirereOrbit, combining orbital intelligence with broader mission and operational capabilities.' },
-            { n: 'Tirion Industries', d: 'Extending satellite and space-domain capability into multi-domain defense intelligence through Tirion’s Archangel platform.' },
+            { n: 'Kingdom Built Technologies', logo: '', d: 'Jointly advancing IkirereOrbit, combining orbital intelligence with broader mission and operational capabilities.' },
+            { n: 'Tirion Industries', d: 'Extending satellite and space-domain capability into multi-domain defense intelligence through Tirion’s Archangel platform.', logo: '/media/tirion-mark.webp' },
           ].map(p => (
             <Reveal key={p.n} className="group bg-white p-6 md:p-12 min-h-[220px] flex flex-col justify-between hover:bg-mist transition-colors">
-              <p className="text-[clamp(1.6rem,2.4vw,2.2rem)] font-medium tracking-[-0.02em] text-ink/90">{p.n}</p>
+              <div className="flex items-center justify-between gap-6"><p className="text-[clamp(1.6rem,2.4vw,2.2rem)] font-medium tracking-[-0.02em] text-ink/90">{p.n}</p>{p.logo && <img src={p.logo} alt={`${p.n} logo`} loading="lazy" className="h-28 w-28 rounded-xl" />}</div>
               <p className="text-[15.5px] text-ink-2 max-w-[52ch] mt-8">{p.d}</p>
             </Reveal>
           ))}

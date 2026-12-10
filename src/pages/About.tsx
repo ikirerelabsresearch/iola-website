@@ -3,11 +3,11 @@ import { Hero, Statement, Split, Button, SectionHead, CellGrid, Cell, Reveal } f
 
 const team = [
   {
-    name: 'Jason Quist', role: 'Founder & CEO', photo: '/jason-ggle.jpg',
+    name: 'Jason Quist', role: 'Founder & CEO', photo: '/jason-quist.jpg',
     bio: 'Software engineer and applied AI and autonomous-systems builder with experience across reinforcement learning, multi-agent systems, simulation and orbital intelligence. Jason leads Ikirere’s software architecture, autonomous systems and product engineering.',
   },
   {
-    name: 'Mayank Jain Banda Mutha', role: 'Co-Founder & CTO', photo: '/mayank.jpeg',
+    name: 'Mayank Jain Banda Mutha', role: 'Co-Founder & CTO', photo: '/mayank-jain.jpg',
     bio: 'Aerospace engineer with industry experience at Dhruva Space and Cosmoserve Space across spacecraft engineering, mission systems and hardware development. Mayank leads spacecraft architecture, flight systems and hardware engineering.',
   },
 ]
@@ -52,7 +52,7 @@ export default function About() {
           {team.map(p => (
             <Reveal key={p.name} className="bg-white p-6 md:p-12 flex flex-col sm:flex-row gap-8">
               <div className="media shrink-0 w-full sm:w-[180px] aspect-[4/5] !bg-mist">
-                <img src={p.photo} alt={p.name} loading="lazy" className="grayscale" />
+                <img src={p.photo} alt={p.name} loading="lazy" />
               </div>
               <div>
                 <h3 className="text-[1.75rem] font-medium tracking-[-0.02em] leading-tight">{p.name}</h3>

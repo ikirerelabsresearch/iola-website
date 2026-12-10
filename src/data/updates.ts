@@ -56,7 +56,7 @@ export const updates: Update[] = [
     source: 'Partnership',
     title: 'Ikirere and Tirion Industries extend space-domain capability into multi-domain defense intelligence',
     tags: ['Defense', 'Partnership'],
-    image: '/media/hero-earth-night.webp',
+    image: '/media/tirion.webp',
     body: [
       'Ikirere works with U.S. defense technology company Tirion Industries to extend satellite and space-domain capabilities into multi-domain defense and security intelligence.',
       'Tirion’s Archangel platform brings together air, maritime, ground, space and sensor intelligence into a unified operational picture.',

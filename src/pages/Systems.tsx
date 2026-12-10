@@ -77,8 +77,8 @@ export default function Systems() {
             </div>
             <div className="lg:col-span-8 relative min-h-[380px] lg:min-h-[560px] bg-[#05070c]">
               <div className="absolute inset-0">
-                {t.view === 'sim' && <Horizon key="sim" />}
-                {t.view === 'orbit' && <Globe key="orbit" mode="traffic" />}
+                {t.view === 'sim' && <video key="sim" className="absolute inset-0 w-full h-full object-contain" src="/media/ikirere-sim.mp4" poster="/media/ikirere-sim-poster.jpg" autoPlay muted loop playsInline preload="metadata" />}
+                {t.view === 'orbit' && <video key="orbit" className="absolute inset-0 w-full h-full object-contain" src="/media/ikirere-orbit.mp4" poster="/media/ikirere-orbit-poster.jpg" autoPlay muted loop playsInline preload="metadata" />}
                 {t.view === 'mesh' && <><Globe key="mesh" mode="fleet" /><MeshOps /></>}
               </div>
             </div>
