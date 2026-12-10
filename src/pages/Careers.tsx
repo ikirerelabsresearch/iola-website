@@ -13,7 +13,7 @@ export default function Careers() {
 
   return (
     <>
-      <Hero image="/media/rwasat-1-tall.webp" title="Build Systems That Operate in Space" subtitle="Spacecraft engineering, software, orbital mechanics, autonomy, simulation and mission operations." credit="ISS061-E-52148 · RWASAT-1 deployment · NASA">
+      <Hero image="/media/rwasat-1.webp" title="Build Systems That Operate in Space" subtitle="Spacecraft engineering, software, orbital mechanics, autonomy, simulation and mission operations.">
         <Button href="mailto:research@ikirere.com?subject=Ikirere%20%E2%80%94%20" variant="light">Apply directly</Button>
       </Hero>
 

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { updates } from '../data/updates'
-import { Eyebrow, Chip, Button } from './ui'
+import { Eyebrow, Chip, Button, Img } from './ui'
+import { Horizon } from './Lazy3D'
 
 const filters = ['Featured', 'Engineering', 'Partnership', 'Spacecraft']
 
@@ -26,8 +27,8 @@ export default function News({ limit = 6 }: { limit?: number }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-px bg-line">
           {items.map(u => (
             <Link key={u.slug} to={`/updates#${u.slug}`} className="group bg-white p-6 md:p-6 xl:p-7 flex flex-col">
-              <div className="media aspect-square mb-6">
-                <img src={u.image} alt="" loading="lazy" />
+              <div className="media aspect-square mb-6" onClick={u.slug === 'horizon-1' ? e => e.preventDefault() : undefined}>
+                {u.slug === 'horizon-1' ? <Horizon label={false} zoom={0.95} /> : <Img src={u.image} sizes="(min-width: 1280px) 25vw, (min-width: 640px) 45vw, 100vw" />}
               </div>
               <p className="mono text-[11px] text-ink-2 mb-3">{u.date} • {u.source}</p>
               <h3 className="text-[1.2rem] leading-snug tracking-[-0.01em] mb-5 group-hover:underline decoration-1 underline-offset-4">{u.title}</h3>

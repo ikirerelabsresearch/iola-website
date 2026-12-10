@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import { usePageSEO } from '../hooks/usePageSEO'
-import { Hero, Statement, Split, Button, SectionHead, CellGrid, Cell, Reveal, Chip } from '../components/ui'
+import { Hero, Statement, Split, Button, SectionHead, CellGrid, Cell, Reveal, Chip, MediaBox } from '../components/ui'
+import { Horizon, Globe } from '../components/Lazy3D'
 
 const tabs = [
   {
@@ -9,7 +10,7 @@ const tabs = [
     title: 'Mission Engineering & Digital Twin',
     body: 'A physics-first spacecraft engineering environment for mission design, simulation, system analysis and validation.',
     lines: ['Configure the spacecraft.', 'Run the mission.', 'Change an assumption.', 'See the consequence.'],
-    image: '/media/horizon-1.webp',
+    view: 'sim',
     caps: ['Mission design', 'Subsystem modelling', 'Power & thermal', 'Attitude & comms', 'Validation'],
   },
   {
@@ -17,7 +18,7 @@ const tabs = [
     title: 'Space Domain Awareness & Orbital Intelligence',
     body: 'Operational intelligence for an increasingly crowded orbital environment. Track objects, analyse conjunction risk, understand mission context and maintain awareness around spacecraft operations.',
     lines: ['Where is everything right now?', 'How close will two objects get?', 'What does that mean for the mission?'],
-    image: '/media/orbit-station.webp',
+    view: 'orbit',
     caps: ['Live propagation', 'Conjunction screening', 'Orbital classification', 'Coverage & windows', 'Risk modelling'],
     href: 'https://orbit.ikirere.com',
   },
@@ -26,7 +27,7 @@ const tabs = [
     title: 'Autonomous Spacecraft Operations',
     body: 'The autonomy layer for spacecraft decision-making, coordination and fleet operations. IkirereMesh brings mission context, spacecraft state and operational intelligence together to support increasingly autonomous space systems.',
     lines: ['Plan.', 'Coordinate.', 'Decide within constraints.', 'Prove it was safe.'],
-    image: '/media/fleet-deploy.webp',
+    view: 'mesh',
     caps: ['Multi-satellite scheduling', 'Collision avoidance', 'Fuel-aware manoeuvres', 'Anomaly response', 'RL coordination'],
   },
 ]
@@ -43,7 +44,7 @@ export default function Systems() {
 
   return (
     <>
-      <Hero image="/media/fleet-deploy.webp" title="One Operating Architecture for Space Systems" subtitle="Design. Simulate. Understand. Operate." credit="ISS072-E-352045 · NASA" />
+      <Hero image="/media/fleet-deploy.webp" title="One Operating Architecture for Space Systems" subtitle="Design. Simulate. Understand. Operate." />
 
       <Statement title="Spacecraft Engineering, Orbital Awareness and Operations, on One Foundation.">
         <p>These are often handled across disconnected tools and teams. Ikirere builds them as layers of a single architecture, so what is designed in simulation is what is tracked in orbit and what is ultimately operated autonomously.</p>
@@ -73,8 +74,12 @@ export default function Systems() {
               <div className="flex flex-wrap gap-2 mb-8">{t.caps.map(c => <Chip key={c}>{c}</Chip>)}</div>
               {t.href ? <Button href={t.href}>Open {t.name}</Button> : <Button to="/contact">Request a briefing</Button>}
             </div>
-            <div className="lg:col-span-8 media !rounded-none min-h-[320px]">
-              <img key={t.image} src={t.image} alt="" className="h-full" />
+            <div className="lg:col-span-8 relative min-h-[380px] lg:min-h-[560px] bg-[#05070c]">
+              <div className="absolute inset-0">
+                {t.view === 'sim' && <Horizon key="sim" />}
+                {t.view === 'orbit' && <Globe key="orbit" mode="traffic" />}
+                {t.view === 'mesh' && <Globe key="mesh" mode="fleet" />}
+              </div>
             </div>
           </div>
         </div>
@@ -83,8 +88,7 @@ export default function Systems() {
       <Split
         eyebrow="Spacecraft systems"
         title="Horizon-1"
-        image="/media/horizon-1.webp"
-        imageAlt="Horizon-1 spacecraft concept"
+        media={<MediaBox><Horizon /></MediaBox>}
         cta={<Button to="/hardware" arrow>Explore the spacecraft</Button>}
       >
         <p>A 12U XL flat-sat concept: the physical infrastructure these systems are designed to support and ultimately operate. Seventeen inspectable subsystems, from deployable arrays to propulsion.</p>

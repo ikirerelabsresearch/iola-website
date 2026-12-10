@@ -79,7 +79,7 @@ export const updates: Update[] = [
     source: 'Spacecraft',
     title: 'Horizon-1: a 12U XL flat-sat concept for multipurpose missions',
     tags: ['Hardware', 'Concept'],
-    image: '/media/horizon-1.webp',
+    image: '/media/horizon.webp',
     body: [
       'Horizon-1 is Ikirere’s 12U XL flat-sat concept: the physical platform IkirereSim models, IkirereOrbit tracks and IkirereMesh is designed to operate.',
       'Explore the interactive model, subsystem by subsystem, on the Hardware page.',

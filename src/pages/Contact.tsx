@@ -15,7 +15,7 @@ export default function Contact() {
 
   return (
     <>
-      <Hero image="/media/night-limb.webp" title="Bring Us a Spacecraft or Mission Problem" subtitle="Spacecraft companies, operators, universities, governments, technology partners and investors." credit="ISS072-E-340644 · NASA" />
+      <Hero image="/media/night-limb.webp" title="Bring Us a Spacecraft or Mission Problem" subtitle="Spacecraft companies, operators, universities, governments, technology partners and investors." />
 
       <SectionHead eyebrow="Contact options" title="How We Can Help" />
       <CellGrid cols={3}>

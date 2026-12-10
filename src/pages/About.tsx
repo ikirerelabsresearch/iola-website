@@ -17,7 +17,7 @@ export default function About() {
 
   return (
     <>
-      <Hero image="/media/orbital-sunrise.webp" title="Ikirere" subtitle="Building the infrastructure for autonomous space systems." credit="ISS073-E-1068530 · NASA" />
+      <Hero image="/media/orbital-sunrise.webp" title="Ikirere" subtitle="Building the infrastructure for autonomous space systems." />
 
       <Statement title="Space Operations Are Becoming a Systems Problem.">
         <p>Spacecraft are becoming more capable, fleets are becoming larger and the orbital environment is becoming more complex. Engineering, orbital awareness and mission operations are still handled across disconnected systems. Ikirere is building a common architecture across those layers.</p>

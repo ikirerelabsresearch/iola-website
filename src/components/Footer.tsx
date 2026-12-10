@@ -54,8 +54,7 @@ export default function Footer() {
           <p className="text-[15px] text-white/90">
             <a href="mailto:research@ikirere.com" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">research@ikirere.com</a>
           </p>
-          <p className="text-[14px] text-white/50 mt-auto">© 2026 Ikirere Orbital Labs, Inc. All rights reserved.</p>
-          <p className="mono text-[10px] text-white/35 normal-case">Earth imagery courtesy of NASA. Use does not imply endorsement.</p>
+          <p className="text-[14px] text-white/50 mt-auto">© 2027 Ikirere Orbital Labs, Inc. All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -49,14 +49,22 @@ export function Button({ to, href, children, variant = 'outline', arrow = false 
   return <Link to={to!} className={cls}>{children}{arrow && <Arrow />}</Link>
 }
 
+/* ── Responsive 4K image: /media/x.webp → 1080 / 1920 / 3840 ── */
+export function Img({ src, alt = '', sizes = '100vw', className = '', priority = false }: { src: string; alt?: string; sizes?: string; className?: string; priority?: boolean }) {
+  const b = src.replace(/\.webp$/, '')
+  const set = src.startsWith('/media/') && src.endsWith('.webp') ? `${b}-1080.webp 1080w, ${b}-1920.webp 1920w, ${b}.webp 3840w` : undefined
+  return <img src={set ? `${b}-1920.webp` : src} srcSet={set} sizes={sizes} alt={alt} className={className}
+    loading={priority ? 'eager' : 'lazy'} decoding="async" {...(priority ? { fetchPriority: 'high' as const } : {})} />
+}
+
 /* ── Full-bleed hero ───────────────────────────────────────── */
-export function Hero({ image, title, subtitle, eyebrow, tall = false, align = 'bottom', children, credit }: {
+export function Hero({ image, title, subtitle, eyebrow, tall = false, align = 'bottom', children }: {
   image: string; title: ReactNode; subtitle?: ReactNode; eyebrow?: string; tall?: boolean
-  align?: 'bottom' | 'center'; children?: ReactNode; credit?: string
+  align?: 'bottom' | 'center'; children?: ReactNode
 }) {
   return (
     <section className={`relative overflow-hidden bg-ink text-white ${tall ? 'h-[100svh] min-h-[640px]' : 'h-[72svh] min-h-[520px]'}`}>
-      <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover hero-drift" fetchPriority="high" />
+      <Img src={image} priority className="absolute inset-0 w-full h-full object-cover hero-drift" />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,7,12,.55) 0%, rgba(5,7,12,.05) 30%, rgba(5,7,12,.15) 60%, rgba(5,7,12,.75) 100%)' }} />
       <div className={`relative z-10 h-full max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col ${align === 'center' ? 'items-center justify-center text-center' : 'justify-end pb-14 md:pb-20'}`}>
         {eyebrow && <div className="rise"><Eyebrow light>{eyebrow}</Eyebrow></div>}
@@ -64,7 +72,6 @@ export function Hero({ image, title, subtitle, eyebrow, tall = false, align = 'b
         {subtitle && <p className="rise-2 mt-5 text-[clamp(1.05rem,1.4vw,1.3rem)] text-white/85 max-w-[52ch] leading-relaxed">{subtitle}</p>}
         {children && <div className={`rise-3 mt-9 flex gap-3 flex-wrap ${align === 'center' ? 'justify-center' : ''}`}>{children}</div>}
       </div>
-      {credit && <p className="absolute bottom-3 right-4 z-10 mono text-[10px] text-white/40">{credit}</p>}
     </section>
   )
 }
@@ -89,7 +96,7 @@ export function Split({ eyebrow, title, children, image, imageAlt = '', flip = f
       <Reveal className="h-full">
         {media ?? (
           <div className="media aspect-[16/9] h-full max-h-[560px] w-full">
-            <img src={image} alt={imageAlt} loading="lazy" />
+            <Img src={image!} alt={imageAlt} className="parallax" sizes="(min-width: 768px) 62vw, 100vw" />
           </div>
         )}
       </Reveal>
@@ -102,6 +109,11 @@ export function Split({ eyebrow, title, children, image, imageAlt = '', flip = f
       </div>
     </section>
   )
+}
+
+/* ── Frame for live 3D / video media ───────────────────────── */
+export function MediaBox({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`media relative w-full aspect-[4/3] md:aspect-[16/10] ${className}`}>{children}</div>
 }
 
 /* ── Centered statement band (tinted) ──────────────────────── */

@@ -1,5 +1,6 @@
 import { usePageSEO } from '../hooks/usePageSEO'
-import { Hero, Statement, Split, Button, SectionHead, Reveal, Chip } from '../components/ui'
+import { Hero, Statement, Split, Button, SectionHead, Reveal, Chip, MediaBox } from '../components/ui'
+import { Horizon } from '../components/Lazy3D'
 
 const areas = [
   { t: 'Orbital Dynamics & Mission Simulation', s: 'Active research', d: 'Propagation, manoeuvres, orbital environments, mission geometry and spacecraft behaviour.' },
@@ -16,7 +17,7 @@ export default function Research() {
 
   return (
     <>
-      <Hero image="/media/cubesat-release.webp" title={<>Research at the Frontier<br />of Autonomous Space Systems</>} subtitle="Research before flight." credit="ISS072-E-351732 · NASA" />
+      <Hero image="/media/cubesat-release.webp" title={<>Research at the Frontier<br />of Autonomous Space Systems</>} subtitle="Research before flight." />
 
       <Statement title="Research Must Change What We Can Build.">
         <p>Our research is tied directly to the systems we engineer. We focus on problems where better models, algorithms or architectures materially improve spacecraft design, mission operations or autonomous decision-making.</p>
@@ -39,7 +40,7 @@ export default function Research() {
         </div>
       </section>
 
-      <Split eyebrow="Current work" title="What We Are Working On" image="/media/orbit-station.webp" cta={<Button to="/systems">See the systems</Button>}>
+      <Split eyebrow="Current work" title="What We Are Working On" media={<MediaBox><Horizon /></MediaBox>} cta={<Button to="/systems">See the systems</Button>}>
         <p>Current research supports IkirereSim, IkirereOrbit, IkirereMesh and the spacecraft systems that connect them.</p>
         <ul className="pt-2 space-y-1.5">
           {current.map(c => <li key={c} className="flex gap-3 text-[15.5px]"><span className="mt-[9px] w-[5px] h-[5px] bg-ink shrink-0" />{c}</li>)}

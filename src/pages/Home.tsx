@@ -1,5 +1,6 @@
 import { usePageSEO } from '../hooks/usePageSEO'
-import { Hero, Split, Button, SectionHead, CellGrid, Cell, Reveal, Eyebrow, Statement } from '../components/ui'
+import { Split, Button, SectionHead, CellGrid, Cell, Reveal, Eyebrow, Statement, MediaBox } from '../components/ui'
+import { Horizon, Globe } from '../components/Lazy3D'
 import News from '../components/News'
 
 const stack = [
@@ -15,38 +16,68 @@ const customers = [
   { t: 'Government & Defense', d: 'Mission systems, sovereign space capability and autonomous operations.' },
 ]
 
+const ticker = ['Orbital propagation', 'Conjunction screening', 'Spacecraft digital twins', 'Mission design', 'Autonomous coordination', 'Fleet operations', 'Space domain awareness', 'Simulation to flight', 'Earth observation', 'Telecommunications', 'Sovereign capability']
+
+function VideoHero() {
+  return (
+    <section className="relative overflow-hidden bg-[#03050a] text-white min-h-[100svh]">
+      <video className="absolute inset-0 w-full h-full object-cover opacity-90 md:object-[35%_50%]" autoPlay muted loop playsInline preload="auto" poster="/media/earth-night-poster.jpg" aria-hidden>
+        <source src="/media/earth-night-4k.mp4" type="video/mp4" media="(min-width: 1600px)" />
+        <source src="/media/earth-night-1080.mp4" type="video/mp4" media="(min-width: 700px)" />
+        <source src="/media/earth-night-720.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(3,5,10,.82) 0%, rgba(3,5,10,.45) 42%, rgba(3,5,10,.1) 70%), linear-gradient(180deg, rgba(3,5,10,.5) 0%, transparent 25%, transparent 70%, rgba(3,5,10,.85) 100%)' }} />
+      <div className="scanline" />
+      <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 min-h-[100svh] grid grid-cols-1 lg:grid-cols-12 items-center gap-6 pt-28 pb-16">
+        <div className="lg:col-span-6">
+          <div className="rise"><Eyebrow light>Ikirere Orbital Labs</Eyebrow></div>
+          <h1 className="display rise text-[clamp(2.7rem,5.6vw,5.6rem)]">Autonomous Infrastructure for Space Operations</h1>
+          <p className="rise-2 mt-6 text-[clamp(1.05rem,1.35vw,1.3rem)] text-white/80 max-w-[46ch] leading-relaxed">
+            Mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.
+          </p>
+          <div className="rise-3 mt-10 flex gap-3 flex-wrap">
+            <Button to="/systems" variant="light" arrow>Explore our systems</Button>
+            <Button href="https://orbit.ikirere.com" variant="light">Open IkirereOrbit</Button>
+          </div>
+        </div>
+        <div className="lg:col-span-6 h-[46svh] lg:h-[72svh] rise-3 -mx-6 md:mx-0">
+          <Horizon dark zoom={0.82} />
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function Home() {
   usePageSEO({ title: '', description: 'Ikirere builds mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.', path: '/' })
 
   return (
     <>
-      <Hero
-        tall align="center"
-        image="/media/hero-earth-night.webp"
-        title={<>Autonomous Infrastructure<br />for Space Operations</>}
-        subtitle="Mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets."
-        credit="ISS072-E-922 · NASA"
-      >
-        <Button to="/systems" variant="light" arrow>Explore our systems</Button>
-        <Button href="https://orbit.ikirere.com" variant="light">Open IkirereOrbit</Button>
-      </Hero>
+      <VideoHero />
+
+      <div className="bg-ink text-white/75 overflow-hidden py-4 border-t border-white/10" aria-hidden>
+        <div className="marquee mono text-[12px]">
+          {[...ticker, ...ticker].map((t, i) => (
+            <span key={i} className="flex items-center gap-6 pr-6 whitespace-nowrap"><span className="inline-block w-[6px] h-[6px] bg-solar" />{t}</span>
+          ))}
+        </div>
+      </div>
 
       <Split
         eyebrow="The space operating stack"
         title="Built for Spacecraft, From Design to Operations"
-        image="/media/horizon-1.webp"
-        imageAlt="Horizon-1 spacecraft digital twin"
-        cta={<Button to="/systems">Learn more</Button>}
+        media={<MediaBox><Horizon /></MediaBox>}
+        cta={<><Button to="/systems">Learn more</Button><Button to="/hardware" arrow>Open Horizon-1</Button></>}
       >
         <p>Modern spacecraft need more than isolated engineering tools. Ikirere brings mission simulation, orbital intelligence and autonomous operations onto one technical foundation for spacecraft teams, operators and future fleets.</p>
+        <p className="text-[15px] text-ink-3">This is Horizon-1, our 12U XL flat-sat concept. Drag it. Double-tap to take it apart.</p>
       </Split>
 
       <Split
         flip
         eyebrow="Our vision"
         title="The End State Is Physical"
-        image="/media/earth-observation.webp"
-        imageAlt="Sahara from low Earth orbit"
+        media={<MediaBox><Globe mode="fleet" /></MediaBox>}
         cta={<Button to="/about#vision">Learn more</Button>}
       >
         <p>We are building toward autonomous multipurpose spacecraft operating as shared orbital infrastructure: one coordinated fleet delivering communications, Earth observation and security capability, without every customer building and operating an entire satellite system.</p>
@@ -55,9 +86,8 @@ export default function Home() {
       <Split
         eyebrow="Space domain awareness"
         title="Know What Is Up There. Know What Happens Next."
-        image="/media/orbit-station.webp"
-        imageAlt="Earth's limb at night from the International Space Station"
-        cta={<><Button href="https://orbit.ikirere.com">Open IkirereOrbit</Button></>}
+        media={<MediaBox><Globe mode="traffic" /></MediaBox>}
+        cta={<Button href="https://orbit.ikirere.com">Open IkirereOrbit</Button>}
       >
         <p>IkirereOrbit ingests live orbital data, propagates every tracked object and screens for conjunctions continuously, turning a crowded sky into operational intelligence for spacecraft teams.</p>
       </Split>
@@ -97,7 +127,7 @@ export default function Home() {
             { n: 'Kingdom Built Technologies', d: 'Jointly advancing IkirereOrbit, combining orbital intelligence with broader mission and operational capabilities.' },
             { n: 'Tirion Industries', d: 'Extending satellite and space-domain capability into multi-domain defense intelligence through Tirion’s Archangel platform.' },
           ].map(p => (
-            <Reveal key={p.n} className="bg-white p-6 md:p-12 min-h-[220px] flex flex-col justify-between">
+            <Reveal key={p.n} className="group bg-white p-6 md:p-12 min-h-[220px] flex flex-col justify-between hover:bg-mist transition-colors">
               <p className="text-[clamp(1.6rem,2.4vw,2.2rem)] font-medium tracking-[-0.02em] text-ink/90">{p.n}</p>
               <p className="text-[15.5px] text-ink-2 max-w-[52ch] mt-8">{p.d}</p>
             </Reveal>
@@ -112,7 +142,7 @@ export default function Home() {
         eyebrow="Careers"
         title="Build Systems That Operate in Space."
         image="/media/rwasat-1.webp"
-        imageAlt="RWASAT-1, Rwanda’s first satellite, deployed from the ISS"
+        imageAlt="A CubeSat released into orbit"
         cta={<Button to="/careers" variant="solid">Join us</Button>}
       >
         <p>Small team. Large technical surface. Spacecraft engineering, orbital mechanics, autonomy, simulation and mission operations. Engineers here work close to the actual problem, not several layers removed from it.</p>
