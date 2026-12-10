@@ -1,92 +1,119 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
 
 /* ─────────────────────────────────────────────────────────────
-   IOLA Design System v2
-   Colors extracted from the IOLA logo identity:
-   - Orbital navy  #0A2463  (primary brand, deep orbit)
-   - Aerospace blue #1E5FA8  (secondary, orbit arc highlight)
-   - Solar gold    #C8860A  (accent, sunrise/active state)
-   - Horizon warm  #F5EDD6  (very faint warm surface tint)
-   - Charcoal      #111827  (primary text, heavier than before)
-   - Muted         #64748b  (body text, slightly cooler)
+   Ikirere Design System v3
+   Editorial, hairline-grid layout. Full-bleed imagery.
+   Ink on white; deep-space charcoal footer; orbital blue + solar
+   gold kept from the logo as sparing accents.
 ───────────────────────────────────────────────────────────── */
 
 @theme {
-  --color-navy:         #0A2463;
-  --color-navy-hover:   #0d2d7a;
-  --color-blue:         #1E5FA8;
-  --color-gold:         #C8860A;
-  --color-gold-light:   #F5EDD6;
-  --color-text:         #111827;
-  --color-muted:        #64748b;
-  --color-border:       #e2e8f0;
-  --color-border-faint: #f1f5f9;
-  --color-surface:      #f8fafc;
-  --color-tint:         #f0f4f9;
+  --color-ink:      #0b0d12;
+  --color-ink-2:    #3a3f4b;
+  --color-ink-3:    #6b7280;
+  --color-line:     #d6d8de;
+  --color-mist:     #eceef4;   /* tinted band, cool lavender-grey */
+  --color-chip:     #e4e6ec;
+  --color-space:    #23262d;   /* footer */
+  --color-orbit:    #1f6feb;   /* logo blue */
+  --color-solar:    #f2b51d;   /* logo gold */
+  --color-live:     #22c55e;
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-
-  --shadow-card: 0 1px 3px rgba(10,36,99,0.06), 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-card-hover: 0 4px 12px rgba(10,36,99,0.1), 0 2px 4px rgba(0,0,0,0.05);
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
   }
   body {
     font-family: var(--font-sans);
-    color: #111827;
-    font-feature-settings: 'kern' 1, 'liga' 1;
-    /* Subtle dot grid across all pages */
-    background-color: #ffffff;
-    background-image:
-      radial-gradient(circle, rgba(10,36,99,0.025) 1px, transparent 1px);
-    background-size: 28px 28px;
-    /* Sunset hue — logo gold in bottom-right, fading to white */
-    position: relative;
+    color: var(--color-ink);
+    background: #fff;
+    font-feature-settings: 'kern' 1, 'liga' 1, 'ss01' 1;
   }
-  /* Sunset glow layer — sits behind all content */
-  body::before {
-    content: '';
-    position: fixed;
-    bottom: -120px;
-    right: -120px;
-    width: 700px;
-    height: 700px;
-    background: radial-gradient(circle, rgba(200,134,10,0.055) 0%, rgba(30,95,168,0.03) 45%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-  }
-  /* Ensure all page content sits above the glow */
-  #root { position: relative; z-index: 1; }
-  a { text-decoration: none; }
-
-  /* Smooth fade-in for all page content */
-  main { animation: pageIn 0.4s ease both; }
-  @keyframes pageIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+  a { text-decoration: none; color: inherit; }
+  ::selection { background: #1f6feb; color: #fff; }
 }
 
-/* ── Section reveal animation ─────────────────────────────── */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+/* ── Type ───────────────────────────────────────────────────── */
+.display {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
 }
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+.h-section {
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+}
+.body-lg {
+  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--color-ink-2);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-/* ── Orbital line SVG — animated via rAF in component ────────── */
-.orbital-line {
-  stroke-dasharray: 220 580;
-  stroke-dashoffset: 800;
+/* ── Hairline grid ──────────────────────────────────────────── */
+@utility hair-t { border-top: 1px solid var(--color-line); }
+@utility hair-b { border-bottom: 1px solid var(--color-line); }
+@utility hair-l { border-left: 1px solid var(--color-line); }
+@utility hair-r { border-right: 1px solid var(--color-line); }
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 48px; padding: 0 24px;
+  border-radius: 999px;
+  font-size: 15px; font-weight: 450;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+  white-space: nowrap;
 }
+.btn-outline { border: 1px solid var(--color-ink); color: var(--color-ink); }
+.btn-outline:hover { background: var(--color-ink); color: #fff; }
+.btn-solid { background: var(--color-ink); color: #fff; border: 1px solid var(--color-ink); }
+.btn-solid:hover { background: #2b3040; }
+.btn-light { border: 1px solid rgba(255,255,255,.7); color: #fff; }
+.btn-light:hover { background: #fff; color: var(--color-ink); }
+
+/* ── Imagery ────────────────────────────────────────────────── */
+.media {
+  border-radius: 6px; overflow: hidden; background: #0b0d12;
+}
+.media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.media:hover img { transform: scale(1.025); }
+
+@keyframes drift {
+  from { transform: scale(1.08) translate3d(0,0,0); }
+  to   { transform: scale(1.18) translate3d(-2%, -1.5%, 0); }
+}
+.hero-drift { animation: drift 40s ease-in-out infinite alternate; will-change: transform; }
+
+@keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-live); animation: pulse-dot 1.8s ease-in-out infinite; }
+
+/* ── Reveal ─────────────────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-drift { animation: none; }
+}
+
+/* ── Hero headline entrance ─────────────────────────────────── */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.rise-2 { animation: rise 1.1s .15s cubic-bezier(.2,.7,.2,1) both; }
+.rise-3 { animation: rise 1.1s .3s cubic-bezier(.2,.7,.2,1) both; }

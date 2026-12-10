@@ -1,151 +1,77 @@
-import { useState, useRef, useEffect } from 'react'
-import { NavLink } from 'react-router'
+import { useEffect, useState } from 'react'
+import { NavLink, Link, useLocation } from 'react-router'
+import Logo from './Logo'
 
-const links = [
-  { label: 'About',    to: '/about' },
-  { label: 'Research', to: '/research' },
-  { label: 'Hardware', to: '/hardware' },
-  { label: 'Careers',  to: '/careers' },
-  { label: 'Updates',  to: '/updates' },
+const systems = [
+  { label: 'IkirereSim', to: '/systems#sim' },
+  { label: 'IkirereOrbit', to: '/systems#orbit' },
+  { label: 'IkirereMesh', to: '/systems#mesh' },
+  { label: 'Horizon-1', to: '/hardware' },
 ]
-
-const systemsLinks = [
-  { label: 'IkirereSim',    to: '/about' },
-  { label: 'IkirereOrbit',  href: 'https://orbit.ikirere.com' },
-  { label: 'IkirereMesh',   to: '/research' },
+const company = [
+  { label: 'Research', to: '/research' },
+  { label: 'About', to: '/about' },
+  { label: 'Updates', to: '/updates' },
 ]
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
-  const [systemsOpen, setSystemsOpen] = useState(false)
-  const dropdownRef = useRef<HTMLDivElement>(null)
+  const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
 
+  useEffect(() => { setOpen(false) }, [pathname])
   useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setSystemsOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handler)
-    return () => document.removeEventListener('mousedown', handler)
+    const on = () => setScrolled(window.scrollY > 24)
+    on(); window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
   }, [])
+
+  const item = 'px-3 py-1.5 text-[15px] text-ink/85 hover:text-ink transition-colors'
+  const active = ({ isActive }: { isActive: boolean }) => `${item} ${isActive ? '!text-ink font-medium' : ''}`
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white/97 backdrop-blur-md border-b border-border"
-        style={{ boxShadow: '0 1px 0 rgba(10,36,99,0.06)' }}>
-        <div className="max-w-[1100px] mx-auto px-8 h-16 flex items-center justify-between">
+      <header className="fixed top-3 md:top-5 inset-x-3 md:inset-x-6 z-50">
+        <div
+          className={`mx-auto max-w-[1392px] h-[60px] md:h-[68px] rounded-full flex items-center justify-between pl-5 pr-3 md:pl-7 md:pr-4 transition-all duration-300 ${
+            scrolled || open ? 'bg-white/80 shadow-[0_1px_0_rgba(0,0,0,.06),0_8px_30px_rgba(0,0,0,.06)]' : 'bg-white/55'
+          }`}
+          style={{ backdropFilter: 'blur(18px) saturate(1.4)', WebkitBackdropFilter: 'blur(18px) saturate(1.4)' }}
+        >
+          <Link to="/" aria-label="Ikirere home"><Logo /></Link>
 
-          <NavLink to="/" onClick={() => setOpen(false)} className="flex items-center gap-3 group">
-            <img src="/iola-logo-light.png" alt="Ikirere" className="h-10 w-10 object-contain" />
-            <div className="hidden sm:block">
-              <p className="text-[13px] font-semibold tracking-wide text-text leading-none" style={{ letterSpacing: '0.04em' }}>IKIRERE</p>
-            </div>
-          </NavLink>
+          <nav className="hidden lg:flex items-center">
+            <span className="mono text-[11px] text-ink/55 mr-2">Systems</span>
+            {systems.map(s => <NavLink key={s.label} to={s.to} className={item}>{s.label}</NavLink>)}
+          </nav>
 
-          <nav className="hidden md:flex items-center gap-1">
-            <div ref={dropdownRef} className="relative">
-              <button
-                onClick={() => setSystemsOpen(o => !o)}
-                className={`text-sm px-3 py-1.5 rounded-md transition-all flex items-center gap-1 ${
-                  systemsOpen ? 'text-navy font-medium bg-tint' : 'text-muted hover:text-text hover:bg-surface'
-                }`}
-              >
-                Systems
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
-                  style={{ transform: systemsOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }}>
-                  <path d="M2 3.5L5 6.5L8 3.5"/>
-                </svg>
-              </button>
-              {systemsOpen && (
-                <div className="absolute top-full left-0 mt-1 bg-white border border-border rounded-lg shadow-lg py-1 min-w-[180px] z-50"
-                  style={{ boxShadow: '0 4px 16px rgba(10,36,99,0.10)' }}>
-                  {systemsLinks.map(s => (
-                    'href' in s && s.href ? (
-                      <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
-                        className="block px-4 py-2 text-sm text-muted hover:text-navy hover:bg-surface transition-colors"
-                        onClick={() => setSystemsOpen(false)}>
-                        {s.label} <span className="text-xs opacity-50">↗</span>
-                      </a>
-                    ) : (
-                      <NavLink key={s.label} to={'to' in s ? s.to! : '/'}
-                        className="block px-4 py-2 text-sm text-muted hover:text-navy hover:bg-surface transition-colors"
-                        onClick={() => setSystemsOpen(false)}>
-                        {s.label}
-                      </NavLink>
-                    )
-                  ))}
-                </div>
-              )}
-            </div>
-            {links.map(l => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                className={({ isActive }) =>
-                  `text-sm px-3 py-1.5 rounded-md transition-all ${
-                    isActive
-                      ? 'text-navy font-medium bg-tint'
-                      : 'text-muted hover:text-text hover:bg-surface'
-                  }`
-                }
-              >
-                {l.label}
-              </NavLink>
-            ))}
-            <NavLink
-              to="/contact"
-              className="text-sm font-medium ml-2 px-4 py-1.5 border border-[#0A2463] text-navy rounded-md hover:bg-navy hover:text-white transition-all"
-            >
+          <nav className="hidden lg:flex items-center">
+            {company.map(s => <NavLink key={s.label} to={s.to} className={active}>{s.label}</NavLink>)}
+            <NavLink to="/careers" className={active}>Join us</NavLink>
+            <Link to="/contact" className="ml-2 h-10 px-5 inline-flex items-center rounded-full bg-ink text-white text-[14.5px] hover:bg-[#2b3040] transition-colors">
               Contact
-            </NavLink>
+            </Link>
           </nav>
 
           <button
-            className="md:hidden flex flex-col gap-[5px] w-6 cursor-pointer p-1"
-            onClick={() => setOpen(o => !o)}
-            aria-label="Toggle menu"
-            aria-expanded={open}
+            className="lg:hidden w-11 h-11 flex flex-col items-center justify-center gap-[6px]"
+            onClick={() => setOpen(o => !o)} aria-label="Toggle menu" aria-expanded={open}
           >
-            <span className={`block h-[1.5px] bg-[#111827] transition-all origin-center ${open ? 'rotate-45 translate-y-[6.5px]' : ''}`} />
-            <span className={`block h-[1.5px] bg-[#111827] transition-all ${open ? 'opacity-0 scale-x-0' : ''}`} />
-            <span className={`block h-[1.5px] bg-[#111827] transition-all origin-center ${open ? '-rotate-45 -translate-y-[6.5px]' : ''}`} />
+            <span className={`block h-[1.5px] w-5 bg-ink transition-transform ${open ? 'translate-y-[3.75px] rotate-45' : ''}`} />
+            <span className={`block h-[1.5px] w-5 bg-ink transition-transform ${open ? '-translate-y-[3.75px] -rotate-45' : ''}`} />
           </button>
         </div>
       </header>
 
       {open && (
-        <div className="fixed inset-0 top-16 z-40 bg-white flex flex-col gap-1 p-6 border-t border-border"
-          style={{ boxShadow: '0 8px 24px rgba(10,36,99,0.08)' }}>
-          <p className="text-[10px] font-semibold tracking-[0.12em] uppercase text-[#94a3b8] px-3 pt-2 pb-1">Systems</p>
-          {systemsLinks.map(s => (
-            'href' in s && s.href ? (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
-                className="text-base font-medium text-navy px-3 py-2 pl-6 rounded-lg hover:bg-tint"
-                onClick={() => setOpen(false)}>
-                {s.label} ↗
-              </a>
-            ) : (
-              <NavLink key={s.label} to={'to' in s ? s.to! : '/'}
-                className="text-base font-medium text-text px-3 py-2 pl-6 rounded-lg hover:bg-surface"
-                onClick={() => setOpen(false)}>
-                {s.label}
-              </NavLink>
-            )
-          ))}
-          <div className="h-px bg-border my-1" />
-          {links.map(l => (
-            <NavLink key={l.to} to={l.to}
-              className="text-base font-medium text-text px-3 py-3 rounded-lg hover:bg-surface"
-              onClick={() => setOpen(false)}>
-              {l.label}
-            </NavLink>
-          ))}
-          <NavLink to="/contact"
-            className="text-base font-medium text-text px-3 py-3 rounded-lg hover:bg-surface"
-            onClick={() => setOpen(false)}>
-            Contact
-          </NavLink>
+        <div className="lg:hidden fixed inset-0 z-40 bg-white pt-28 px-6 overflow-y-auto">
+          <p className="mono text-ink-3 mb-3">Systems</p>
+          {systems.map(s => <Link key={s.label} to={s.to} className="block py-2.5 text-2xl tracking-tight">{s.label}</Link>)}
+          <div className="hair-t my-6" />
+          <p className="mono text-ink-3 mb-3">Company</p>
+          {[...company, { label: 'Careers', to: '/careers' }, { label: 'Contact', to: '/contact' }].map(s =>
+            <Link key={s.label} to={s.to} className="block py-2.5 text-2xl tracking-tight">{s.label}</Link>)}
+          <a href="https://orbit.ikirere.com" target="_blank" rel="noopener noreferrer" className="mt-8 btn btn-outline">Open IkirereOrbit ↗</a>
         </div>
       )}
     </>

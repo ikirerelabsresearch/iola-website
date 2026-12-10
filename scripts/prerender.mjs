@@ -9,6 +9,7 @@ const templatePath = resolve(distPath, 'index.html')
 
 const pageMeta = {
   '/':         { title: 'Ikirere — Autonomous Infrastructure for Space Operations', desc: 'Ikirere builds mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.' },
+  '/systems':  { title: 'Systems — Ikirere', desc: 'IkirereSim, IkirereOrbit and IkirereMesh: one operating architecture for engineering, understanding and operating spacecraft.' },
   '/about':    { title: 'About — Ikirere', desc: 'Ikirere is a research and engineering company building mission software, orbital intelligence, autonomous systems and future spacecraft infrastructure.' },
   '/research': { title: 'Research — Ikirere', desc: 'Ikirere investigates the engineering problems that determine how spacecraft are designed, operated and trusted with increasing autonomy.' },
   '/careers':  { title: 'Careers — Ikirere', desc: 'Ikirere works across spacecraft engineering, software, orbital mechanics, autonomy, simulation and mission operations.' },
