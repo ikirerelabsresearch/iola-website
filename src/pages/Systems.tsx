@@ -3,6 +3,7 @@ import { useLocation } from 'react-router'
 import { usePageSEO } from '../hooks/usePageSEO'
 import { Hero, Statement, Split, Button, SectionHead, CellGrid, Cell, Reveal, Chip, MediaBox } from '../components/ui'
 import { Horizon, Globe } from '../components/Lazy3D'
+import MeshOps from '../components/MeshOps'
 
 const tabs = [
   {
@@ -78,7 +79,7 @@ export default function Systems() {
               <div className="absolute inset-0">
                 {t.view === 'sim' && <Horizon key="sim" />}
                 {t.view === 'orbit' && <Globe key="orbit" mode="traffic" />}
-                {t.view === 'mesh' && <Globe key="mesh" mode="fleet" />}
+                {t.view === 'mesh' && <><Globe key="mesh" mode="fleet" /><MeshOps /></>}
               </div>
             </div>
           </div>
