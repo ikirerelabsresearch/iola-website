@@ -31,7 +31,7 @@ function VideoHero() {
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 min-h-[100svh] grid grid-cols-1 lg:grid-cols-12 items-center gap-6 pt-28 pb-16">
         <div className="lg:col-span-6">
           <div className="rise"><Eyebrow light>Ikirere Orbital Labs</Eyebrow></div>
-          <h1 className="display rise text-[clamp(2.7rem,5.6vw,5.6rem)]">Autonomous Infrastructure for Space Operations</h1>
+          <h1 className="display rise text-[clamp(2.7rem,5.6vw,5.6rem)]">Autonomous multipurpose satellites</h1>
           <p className="rise-2 mt-6 text-[clamp(1.05rem,1.35vw,1.3rem)] text-white/80 max-w-[46ch] leading-relaxed">
             Mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.
           </p>
