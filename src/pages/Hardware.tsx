@@ -51,28 +51,28 @@ type PartInfo = {
 }
 
 const PARTS: Record<PartId, PartInfo> = {
-  body: { name: 'Primary structure', category: 'Structure', role: 'A perimeter frame carries the decks, removable cassettes and deployment interfaces.', function: 'Mechanical support', interface: 'Frame / equipment mounts' },
-  lid: { name: 'Zenith deck', category: 'Structure', role: 'A removable equipment deck closes the bus and exposes the modular interior.', function: 'Protection / access', interface: 'Perimeter fasteners' },
-  panelL: { name: 'Port solar wing', category: 'Power', role: 'Three articulated leaves extend 1,000 mm from the root hinge to the tip and fold above the bus.', function: 'Solar energy collection', interface: 'Root hinge / power harness' },
-  panelR: { name: 'Starboard solar wing', category: 'Power', role: 'A mirrored 1,000 mm wing uses a raised root bracket to clear the folded port stack.', function: 'Solar energy collection', interface: 'Root hinge / power harness' },
-  thr0: { name: 'Optical payload cassette', category: 'Payload', role: 'An illustrative optical module occupies the payload-facing bay. Instrument selection remains configurable.', function: 'Observation payload', interface: 'Removable instrument cassette', internal: true },
-  thr1: { name: 'Payload interface', category: 'Payload', role: 'A dedicated interface separates the instrument accommodation from the spacecraft bus.', function: 'Payload power / data', interface: 'Modular accommodation', internal: true },
-  patch: { name: 'Flight computer', category: 'Avionics', role: 'A removable carrier holds separate compute, interface and storage boards beneath a conductive thermal bridge.', function: 'Command / data handling', interface: 'Modular board stack', internal: true },
-  obc_carrier: { name: 'Computer carrier', shortName: 'Carrier', category: 'Avionics', parent: 'patch', role: 'An open machined tray supports the board stack through corner standoffs and edge clamps.', function: 'Retention / thermal coupling', interface: 'Equipment mounts', internal: true },
-  obc_io: { name: 'Interface board', shortName: 'I/O', category: 'Avionics', parent: 'patch', role: 'Connector banks, interface packages and conditioning circuits occupy the lower board.', function: 'Equipment interfaces', interface: 'Backplane / board stack', internal: true },
-  obc_compute: { name: 'Compute board', shortName: 'Compute', category: 'Avionics', parent: 'patch', role: 'A detailed processor footprint, memory packages and local power stages illustrate the compute layout.', function: 'Onboard processing', interface: 'Mezzanine / interface board', internal: true },
-  obc_storage: { name: 'Storage mezzanine', shortName: 'Storage', category: 'Avionics', parent: 'patch', role: 'A small removable daughterboard carries storage-package accommodation and a board-to-board connector.', function: 'Data storage', interface: 'Compute board', internal: true },
-  obc_bridge: { name: 'Thermal bridge', shortName: 'Bridge', category: 'Thermal', parent: 'patch', role: 'A contact plate and flexible conductive straps connect the processor region to the carrier edges.', function: 'Conductive heat transfer', interface: 'Processor pad / carrier', internal: true },
-  core: { name: 'Service backplane', category: 'Avionics', role: 'A narrow board along the central spine organizes equipment connections and service interfaces.', function: 'Power / data interconnection', interface: 'Modular equipment bays', internal: true },
-  harness: { name: 'Harness & mounts', category: 'Structure', role: 'Restrained cable runs, connector brackets and equipment feet remain visible within the open core.', function: 'Routing / equipment support', interface: 'Core channels / mounts', internal: true },
-  thr2: { name: 'Battery module', category: 'Power', role: 'A restrained cell assembly supplies stored energy through the power subsystem.', function: 'Energy storage', interface: 'Protected power connection', internal: true },
-  eps: { name: 'Power electronics', category: 'Power', role: 'Conversion and distribution electronics connect the arrays, battery and spacecraft loads.', function: 'Power conditioning / distribution', interface: 'Power bus', internal: true },
-  dome: { name: 'Attitude control', category: 'ADCS', role: 'Orthogonal wheel housings, sensor heads and magnetic actuators illustrate the attitude-control architecture.', function: 'Orientation sensing / control', interface: 'Sensors / actuators', internal: true },
-  ant0: { name: 'TT&C assembly', category: 'Communications', role: 'A compact radio and external antenna represent the spacecraft command and telemetry link.', function: 'Telemetry / command', interface: 'Radio / antenna feed' },
-  ant1: { name: 'Downlink assembly', category: 'Communications', role: 'A separate radio module and face-mounted aperture provide a configurable payload-data link.', function: 'Payload data transfer', interface: 'Radio / RF aperture' },
-  sep0: { name: 'Array mechanisms', category: 'Mechanisms', role: 'Root brackets, hinge pins and restraint fittings define the wing attachment points.', function: 'Retention / deployment', interface: 'Wing roots / frame' },
-  sep1: { name: 'End-of-life interface', category: 'Avionics', role: 'Reserved accommodation for passivation and disposal provisions. The disposal method remains open.', function: 'End-of-life provisions', interface: 'Reserved service interface', internal: true },
-  thermal: { name: 'Thermal hardware', category: 'Thermal', role: 'Radiator surfaces and conductive paths illustrate heat rejection and equipment coupling.', function: 'Heat transport / rejection', interface: 'Deck / equipment interfaces' },
+  body: { name: 'Primary structure', category: 'Structure', role: 'The frame supports the spacecraft equipment, removable modules and deployment mechanisms.', function: 'Mechanical support', interface: 'Frame / equipment mounts' },
+  lid: { name: 'Zenith deck', category: 'Structure', role: 'The removable top deck protects equipment and allows access to the spacecraft interior.', function: 'Protection / access', interface: 'Perimeter fasteners' },
+  panelL: { name: 'Port solar wing', category: 'Power', role: 'Three folding solar panels extend one metre from the hinge to collect sunlight for power.', function: 'Solar energy collection', interface: 'Root hinge / power harness' },
+  panelR: { name: 'Starboard solar wing', category: 'Power', role: 'The second one-metre solar wing folds above the first using a raised hinge.', function: 'Solar energy collection', interface: 'Root hinge / power harness' },
+  thr0: { name: 'Optical payload cassette', category: 'Payload', role: 'The concept includes an interchangeable optical payload for Earth observation. The final instrument is not selected.', function: 'Observation payload', interface: 'Removable instrument cassette', internal: true },
+  thr1: { name: 'Payload interface', category: 'Payload', role: 'A modular connection supplies the payload with power and data interfaces.', function: 'Payload power / data', interface: 'Modular accommodation', internal: true },
+  patch: { name: 'Flight computer', category: 'Avionics', role: 'The flight computer concept combines processing, equipment interfaces and storage in a removable assembly.', function: 'Command / data handling', interface: 'Modular board stack', internal: true },
+  obc_carrier: { name: 'Computer carrier', shortName: 'Carrier', category: 'Avionics', parent: 'patch', role: 'A removable tray supports the computer boards and provides a path for heat transfer.', function: 'Retention / thermal coupling', interface: 'Equipment mounts', internal: true },
+  obc_io: { name: 'Interface board', shortName: 'I/O', category: 'Avionics', parent: 'patch', role: 'The interface board connects the computer to spacecraft equipment.', function: 'Equipment interfaces', interface: 'Backplane / board stack', internal: true },
+  obc_compute: { name: 'Compute board', shortName: 'Compute', category: 'Avionics', parent: 'patch', role: 'The compute board is the proposed home for onboard processing and mission software.', function: 'Onboard processing', interface: 'Mezzanine / interface board', internal: true },
+  obc_storage: { name: 'Storage mezzanine', shortName: 'Storage', category: 'Avionics', parent: 'patch', role: 'A removable storage board holds mission data and connects to the compute board.', function: 'Data storage', interface: 'Compute board', internal: true },
+  obc_bridge: { name: 'Thermal bridge', shortName: 'Bridge', category: 'Thermal', parent: 'patch', role: 'A conductive bridge transfers heat from the processor to the equipment carrier.', function: 'Conductive heat transfer', interface: 'Processor pad / carrier', internal: true },
+  core: { name: 'Service backplane', category: 'Avionics', role: 'A central backplane connects equipment to spacecraft power and data services.', function: 'Power / data interconnection', interface: 'Modular equipment bays', internal: true },
+  harness: { name: 'Harness & mounts', category: 'Structure', role: 'Cable routing and mounts organise equipment connections inside the spacecraft.', function: 'Routing / equipment support', interface: 'Core channels / mounts', internal: true },
+  thr2: { name: 'Battery module', category: 'Power', role: 'The battery stores energy for spacecraft operations when sunlight is unavailable.', function: 'Energy storage', interface: 'Protected power connection', internal: true },
+  eps: { name: 'Power electronics', category: 'Power', role: 'Power electronics regulate and distribute energy from the solar arrays and battery.', function: 'Power conditioning / distribution', interface: 'Power bus', internal: true },
+  dome: { name: 'Attitude control', category: 'ADCS', role: 'Sensors and actuators represent the proposed system for orienting the spacecraft and pointing its payload.', function: 'Orientation sensing / control', interface: 'Sensors / actuators', internal: true },
+  ant0: { name: 'TT&C assembly', category: 'Communications', role: 'The command and telemetry radio connects the spacecraft to ground control.', function: 'Telemetry / command', interface: 'Radio / antenna feed' },
+  ant1: { name: 'Downlink assembly', category: 'Communications', role: 'The payload downlink concept transfers collected mission data to the ground.', function: 'Payload data transfer', interface: 'Radio / RF aperture' },
+  sep0: { name: 'Array mechanisms', category: 'Mechanisms', role: 'Hinges and restraints support the folding and deployment of the solar wings.', function: 'Retention / deployment', interface: 'Wing roots / frame' },
+  sep1: { name: 'End-of-life interface', category: 'Avionics', role: 'Space is reserved for end-of-life provisions. The disposal method has not been selected.', function: 'End-of-life provisions', interface: 'Reserved service interface', internal: true },
+  thermal: { name: 'Thermal hardware', category: 'Thermal', role: 'The concept uses radiator surfaces and conductive paths to manage equipment heat.', function: 'Heat transport / rejection', interface: 'Deck / equipment interfaces' },
 }
 
 const PART_IDS = Object.keys(PARTS) as PartId[]
@@ -1241,7 +1241,7 @@ const CSS = `
 `
 
 export default function Hardware() {
-  usePageSEO({ title: 'Horizon-1 Spacecraft Platform', description: "Horizon-1 is Ikirere's spacecraft platform for validating mission software, autonomous operations and integrated spacecraft systems in flight.", path: '/hardware' })
+  usePageSEO({ title: 'Horizon-1 Spacecraft Platform', description: "Explore Horizon-1, Ikirere's multipurpose spacecraft design concept for future mission software and autonomy validation.", path: '/hardware' })
   const [exploded, setExploded] = useState(false)
   const [deployed, setDeployed] = useState(true)
   const [rotating, setRotating] = useState(false)

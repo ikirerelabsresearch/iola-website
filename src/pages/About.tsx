@@ -3,50 +3,50 @@ import { Hero, Statement, Split, Button, SectionHead, CellGrid, Cell, Reveal } f
 
 const team = [
   {
-    name: 'Jason Quist', role: 'Founder & CEO', photo: '/jason-quist.jpg',
-    bio: 'Software engineer and applied AI and autonomous-systems builder with experience across reinforcement learning, multi-agent systems, simulation and orbital intelligence. Jason leads Ikirere’s software architecture, autonomous systems and product engineering.',
+    name: 'Jason Quist', role: 'Co-Founder & CEO', photo: '/jason-quist.jpg',
+    bio: 'Software engineer and AI researcher working across reinforcement learning, multi-agent systems and simulation. Jason leads company strategy, product development and autonomy engineering.',
   },
   {
     name: 'Mayank Jain Banda Mutha', role: 'Co-Founder & CTO', photo: '/mayank-jain.jpg',
-    bio: 'Aerospace engineer with industry experience at Dhruva Space and Cosmoserve Space across spacecraft engineering, mission systems and hardware development. Mayank leads spacecraft architecture, flight systems and hardware engineering.',
+    bio: 'Aerospace engineer with spacecraft development experience at Dhruva Space and Cosmoserve Space. Mayank leads spacecraft architecture, flight systems and hardware engineering.',
   },
 ]
 
 export default function About() {
-  usePageSEO({ title: 'About', description: 'Ikirere is a research and engineering company building mission software, orbital intelligence, autonomous systems and future spacecraft infrastructure.', path: '/about' })
+  usePageSEO({ title: 'About', description: 'Ikirere Orbital Labs is building autonomous multipurpose satellites, starting with mission-engineering software and onboard autonomy.', path: '/about' })
 
   return (
     <>
-      <Hero image="/media/orbital-sunrise.webp" title="Ikirere" subtitle="Building the infrastructure for autonomous space systems." />
+      <Hero image="/media/orbital-sunrise.webp" title="Ikirere" subtitle="Building autonomous multipurpose satellites." />
 
-      <Statement title="Space Operations Are Becoming a Systems Problem.">
-        <p>Spacecraft are becoming more capable, fleets are becoming larger and the orbital environment is becoming more complex. Engineering, orbital awareness and mission operations are still handled across disconnected systems. Ikirere is building a common architecture across those layers.</p>
+      <Statement title="Building Satellites That Work Together">
+        <p>We founded Ikirere to make it possible for satellites to serve more than one mission and coordinate their work. We are starting with software that helps teams design and simulate spacecraft, then developing the onboard autonomy needed for future fleets.</p>
       </Statement>
 
       <CellGrid cols={4}>
-        <Cell kicker="Engineer" title="IkirereSim">Mission engineering, digital twin and spacecraft simulation.</Cell>
-        <Cell kicker="Understand" title="IkirereOrbit">Space domain awareness, orbital intelligence and conjunction analysis.</Cell>
-        <Cell kicker="Operate" title="IkirereMesh">Autonomous decision-making, coordination and fleet operations.</Cell>
-        <Cell kicker="Fly" title="Spacecraft Systems">The physical infrastructure these systems are designed to support and ultimately operate.</Cell>
+        <Cell kicker="Engineer" title="IkirereSim">Design spacecraft and simulate mission concepts before flight.</Cell>
+        <Cell kicker="Understand" title="IkirereOrbit">Explore satellite trajectories and orbital traffic.</Cell>
+        <Cell kicker="Operate" title="IkirereMesh">Developing onboard autonomy for coordinated satellite missions.</Cell>
+        <Cell kicker="Fly" title="Spacecraft Systems">Developing multipurpose spacecraft concepts for future flight demonstrations.</Cell>
       </CellGrid>
 
       <div id="vision" className="scroll-mt-24" />
       <Split
         eyebrow="Vision"
-        title="Autonomous Multipurpose Orbital Infrastructure"
+        title="A Shared Fleet for Multiple Missions"
         image="/media/africa-night.webp"
         imageAlt="Africa, Europe and the Middle East at night"
       >
-        <p>A coordinated fleet of multipurpose spacecraft providing telecommunications, Earth observation and security capability. Customers access the capability they need without carrying the full burden of designing, launching and operating dedicated spacecraft.</p>
+        <p>We envision a coordinated fleet providing Earth observation, communications and other space-based services. Organisations could access capabilities as needed instead of developing and operating a separate spacecraft for each application.</p>
       </Split>
 
       <CellGrid cols={3}>
-        <Cell kicker="Connectivity" title="Telecommunications">Voice and data connectivity, with coverage where terrestrial infrastructure is limited or uneconomic.</Cell>
-        <Cell kicker="Intelligence" title="Earth Observation">Agricultural and crop intelligence, environmental and climate monitoring, infrastructure mapping and logistics.</Cell>
-        <Cell kicker="Sovereignty" title="Security & Defense">Persistent monitoring, situational awareness and strategic, sovereign space capability.</Cell>
+        <Cell kicker="Connectivity" title="Telecommunications">Future satellite voice and data services for areas where terrestrial networks are limited.</Cell>
+        <Cell kicker="Intelligence" title="Earth Observation">Future observation services for agriculture, environmental monitoring, mapping and logistics.</Cell>
+        <Cell kicker="Sovereignty" title="Security & Defense">Future space-based services supporting national resilience and situational awareness.</Cell>
       </CellGrid>
 
-      <SectionHead eyebrow="Leadership" title="Founded by Engineers Building for Orbit" />
+      <SectionHead eyebrow="Leadership" title="Our Founders" />
       <section className="hair-b">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-px bg-line">
           {team.map(p => (
@@ -64,18 +64,18 @@ export default function About() {
         </div>
       </section>
 
-      <SectionHead eyebrow="Philosophy" title="Build. Validate. Operate.">
-        <p>We work from physics, engineering constraints and real operational requirements, building systems that can be tested, measured and progressively trusted with more responsibility.</p>
+      <SectionHead eyebrow="Philosophy" title="Our Engineering Approach">
+        <p>We build around mission requirements, test models against references and expand autonomy as the evidence supports it.</p>
       </SectionHead>
       <CellGrid cols={4}>
-        <Cell kicker="01" title="Physics First">Systems must remain grounded in the physical environment in which spacecraft operate.</Cell>
-        <Cell kicker="02" title="Operationally Useful">A technically impressive feature that does not improve a real mission is not enough.</Cell>
-        <Cell kicker="03" title="Autonomy With Control">Autonomous systems must operate within clear safety and mission constraints.</Cell>
-        <Cell kicker="04" title="Long-Term Architecture">Every layer should strengthen the infrastructure needed for larger fleets and more complex missions.</Cell>
+        <Cell kicker="01" title="Physics First">Respect the physical limits of spacecraft and their environment.</Cell>
+        <Cell kicker="02" title="Operationally Useful">Focus on capabilities that help teams make better mission decisions.</Cell>
+        <Cell kicker="03" title="Autonomy With Control">Develop autonomy within explicit safety and mission constraints.</Cell>
+        <Cell kicker="04" title="Long-Term Architecture">Build software and hardware that support our path to coordinated fleets.</Cell>
       </CellGrid>
 
-      <Split tint eyebrow="Long term" title="The Ambition Is Infrastructure." image="/media/night-limb.webp" cta={<Button to="/contact" variant="solid">Contact us</Button>}>
-        <p>Not a single software product. Not a single satellite. The systems required to engineer, understand and operate increasingly autonomous spacecraft.</p>
+      <Split tint eyebrow="Long term" title="From Software to Satellites" image="/media/night-limb.webp" cta={<Button to="/contact" variant="solid">Contact us</Button>}>
+        <p>We begin with mission-engineering software, develop distributed onboard autonomy, and aim to build and operate our own multipurpose satellites.</p>
       </Split>
     </>
   )

@@ -9,19 +9,19 @@ const areas = [
 ]
 
 export default function Careers() {
-  usePageSEO({ title: 'Careers', description: 'Ikirere works across spacecraft engineering, software, orbital mechanics, autonomy, simulation and mission operations.', path: '/careers' })
+  usePageSEO({ title: 'Careers', description: 'Explore opportunities to build spacecraft, mission software and autonomous systems with Ikirere.', path: '/careers' })
 
   return (
     <>
-      <Hero image="/media/rwasat-1.webp" title="Build Systems That Operate in Space" subtitle="Spacecraft engineering, software, orbital mechanics, autonomy, simulation and mission operations.">
-        <Button href="mailto:research@ikirere.com?subject=Ikirere%20%E2%80%94%20" variant="light">Apply directly</Button>
+      <Hero image="/media/rwasat-1.webp" title="Build Spacecraft and the Software Behind Them" subtitle="Join our work in aerospace engineering, simulation and autonomous systems.">
+        <Button href="mailto:research@ikirere.com?subject=Ikirere%20%E2%80%94%20" variant="light">Introduce yourself</Button>
       </Hero>
 
-      <Statement title="Small Team. Large Technical Surface.">
-        <p>We are building across the full stack required for autonomous space systems. Engineers at Ikirere work close to the actual problem, not several layers removed from it.</p>
+      <Statement title="Work Across Software and Aerospace">
+        <p>We develop mission software, onboard autonomy and spacecraft concepts. Engineers work directly on the problems that take these systems from early designs toward flight.</p>
       </Statement>
 
-      <SectionHead eyebrow="Areas we care about" title="Where We Need People" />
+      <SectionHead eyebrow="Engineering disciplines" title="Areas of Interest" />
       <section className="hair-b">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line">
           {areas.map((a, i) => (
@@ -36,18 +36,18 @@ export default function Careers() {
 
       <SectionHead eyebrow="Culture" title="What Matters Here" />
       <CellGrid cols={3}>
-        <Cell title="Technical depth.">And the ability to learn quickly when the problem moves past what you already know.</Cell>
-        <Cell title="Engineering judgment.">Comfort working across disciplines, and willingness to test assumptions against reality.</Cell>
-        <Cell title="Ownership.">Taking difficult problems from first principles all the way through implementation.</Cell>
+        <Cell title="Technical expertise">Understand your discipline and learn quickly across others.</Cell>
+        <Cell title="Engineering judgement">Use evidence to test assumptions and make practical design choices.</Cell>
+        <Cell title="Ownership">Take responsibility for a problem from investigation through implementation.</Cell>
       </CellGrid>
 
-      <Split eyebrow="Long term" title="We Are Building for Flight" image="/media/cubesat-release.webp">
-        <p>Software should reach operators. Autonomous systems should reach spacecraft. Spacecraft should reach orbit. We want people who want to build through that entire journey.</p>
+      <Split eyebrow="Long term" title="Work That Leads to Flight" image="/media/cubesat-release.webp">
+        <p>Our goal is to bring software into mission-engineering teams, validate autonomy on hardware and ultimately fly our own spacecraft.</p>
       </Split>
 
-      <Split tint flip eyebrow="Apply" title="Work on Something That Has to Survive Reality" image="/media/horizon.webp"
+      <Split tint flip eyebrow="Apply" title="Introduce Yourself to Ikirere" image="/media/horizon.webp"
         cta={<Button href="mailto:research@ikirere.com?subject=Ikirere%20%E2%80%94%20" variant="solid">Send a note</Button>}>
-        <p>Send a concise note to <a className="underline underline-offset-4" href="mailto:research@ikirere.com">research@ikirere.com</a> explaining what you have built and what you want to work on. Include links to code, research or projects.</p>
+        <p>Tell us about your work at <a className="underline underline-offset-4" href="mailto:research@ikirere.com">research@ikirere.com</a> Include what you have built, your interests and links to relevant work.</p>
       </Split>
     </>
   )

@@ -13,7 +13,7 @@ const phases = [
 const filters = ['All', 'Engineering', 'Partnership', 'Spacecraft']
 
 export default function Updates() {
-  usePageSEO({ title: 'Updates', description: 'Engineering milestones, research progress, partnerships and company developments from Ikirere.', path: '/updates' })
+  usePageSEO({ title: 'Updates', description: 'Product development, engineering milestones and company news from Ikirere Orbital Labs.', path: '/updates' })
   const [f, setF] = useState('All')
   const rail = useRef<HTMLDivElement>(null)
   const [progress, setProgress] = useState(0)
@@ -104,8 +104,8 @@ export default function Updates() {
 
       <section className="bg-mist hair-b">
         <Reveal className="max-w-[980px] mx-auto px-6 py-20 text-center">
-          <h2 className="h-section mb-6">Progress Should Be Visible.</h2>
-          <p className="body-lg text-ink-3 max-w-[640px] mx-auto mb-9">Deep-tech companies are built through accumulated technical and operational evidence. This page records that evidence as Ikirere develops.</p>
+          <h2 className="h-section mb-6">Follow Our Progress</h2>
+          <p className="body-lg text-ink-3 max-w-[640px] mx-auto mb-9">Follow our product development, engineering results and industry relationships as we work toward autonomous multipurpose satellites.</p>
           <Button to="/contact" variant="solid">Get in touch</Button>
         </Reveal>
       </section>

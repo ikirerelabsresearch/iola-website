@@ -3,24 +3,24 @@ import { Hero, Statement, Split, Button, SectionHead, Reveal, Chip, MediaBox } f
 import { Horizon } from '../components/Lazy3D'
 
 const areas = [
-  { t: 'Orbital Dynamics & Mission Simulation', s: 'Active research', d: 'Propagation, manoeuvres, orbital environments, mission geometry and spacecraft behaviour.' },
-  { t: 'Spacecraft Systems Modelling', s: 'Active research', d: 'Power, thermal, communications, attitude, payload and subsystem interactions.' },
-  { t: 'Autonomous Mission Systems', s: 'Research & development', d: 'Planning, coordination, decision-making, learning and safe autonomous operations.' },
-  { t: 'Space Domain Awareness', s: 'Active research', d: 'Orbital traffic, conjunction risk, object behaviour and operational context.' },
-  { t: 'Simulation-to-Flight Systems', s: 'Research & development', d: 'Keeping simulation, ground software and future flight systems technically coherent.' },
+  { t: 'Orbital Dynamics & Mission Simulation', s: 'Active research', d: 'Predicting spacecraft trajectories and mission access, and checking model accuracy against independent references.' },
+  { t: 'Spacecraft Systems Modelling', s: 'Active research', d: 'Understanding how power, temperature, pointing, payloads and communications affect a mission.' },
+  { t: 'Autonomous Mission Systems', s: 'Research & development', d: 'Developing distributed planning and decision-making under spacecraft resource and safety constraints.' },
+  { t: 'Space Domain Awareness', s: 'Active research', d: 'Modelling orbital traffic and identifying potential close approaches.' },
+  { t: 'Simulation-to-Flight Systems', s: 'Research & development', d: 'Developing repeatable tests and interfaces that support eventual hardware and flight validation.' },
 ]
 
-const current = ['Spacecraft digital twins', 'Orbital propagation and manoeuvre modelling', 'Autonomous spacecraft decision systems', 'Multi-agent coordination', 'Conjunction and orbital-risk analysis', 'Spacecraft subsystem modelling', 'Simulation-to-flight interfaces', 'Mission-control systems']
+const current = ['Spacecraft simulation models', 'Orbital propagation and manoeuvre modelling', 'Autonomous spacecraft decision systems', 'Multi-agent coordination', 'Conjunction and orbital-risk analysis', 'Spacecraft subsystem modelling', 'Hardware validation interfaces', 'Mission-control systems']
 
 export default function Research() {
-  usePageSEO({ title: 'Research', description: 'Ikirere investigates the engineering problems that determine how spacecraft are designed, operated and trusted with increasing autonomy.', path: '/research' })
+  usePageSEO({ title: 'Research', description: 'Research in spacecraft simulation, orbital mechanics and distributed autonomy.', path: '/research' })
 
   return (
     <>
-      <Hero image="/media/cubesat-release.webp" title={<>Research at the Frontier<br />of Autonomous Space Systems</>} subtitle="Research before flight." />
+      <Hero image="/media/cubesat-release.webp" title={<>Research for the Next Generation<br />of Spacecraft</>} subtitle="Better models and a path to flight." />
 
-      <Statement title="Research Must Change What We Can Build.">
-        <p>Our research is tied directly to the systems we engineer. We focus on problems where better models, algorithms or architectures materially improve spacecraft design, mission operations or autonomous decision-making.</p>
+      <Statement title="Research That Improves Our Products">
+        <p>We investigate the physics and algorithms behind IkirereSim, IkirereOrbit and IkirereMesh. Our focus is improving engineering decisions, documenting model limits and developing dependable onboard autonomy.</p>
       </Statement>
 
       <section className="hair-b">
@@ -40,19 +40,19 @@ export default function Research() {
         </div>
       </section>
 
-      <Split eyebrow="Current work" title="What We Are Working On" media={<MediaBox><Horizon /></MediaBox>} cta={<Button to="/systems">See the systems</Button>}>
-        <p>Current research supports IkirereSim, IkirereOrbit, IkirereMesh and the spacecraft systems that connect them.</p>
+      <Split eyebrow="Current work" title="Current Research" media={<MediaBox><Horizon /></MediaBox>} cta={<Button to="/systems">See the systems</Button>}>
+        <p>Our current work supports mission simulation and distributed autonomy, from reference comparisons to future hardware tests.</p>
         <ul className="pt-2 space-y-1.5">
           {current.map(c => <li key={c} className="flex gap-3 text-[15.5px]"><span className="mt-[9px] w-[5px] h-[5px] bg-ink shrink-0" />{c}</li>)}
         </ul>
       </Split>
 
-      <SectionHead eyebrow="Collaboration" title="Research With Us">
-        <p>We collaborate with universities, laboratories, aerospace teams and independent researchers. We are most interested in work that produces validated models, real mission studies, experimental results, publishable technical work, and systems that can move toward operational use.</p>
+      <SectionHead eyebrow="Collaboration" title="Collaborate on Research">
+        <p>We welcome collaborations with universities, laboratories and aerospace teams on reproducible model comparisons, mission studies, experimental research and technologies with a practical path to use.</p>
       </SectionHead>
 
       <Split tint flip eyebrow="Get in touch" title="Discuss a Research Collaboration" image="/media/lake-albert.webp" cta={<Button href="mailto:research@ikirere.com" variant="solid">research@ikirere.com</Button>}>
-        <p>Tell us the problem, the data you have and what a useful result would look like.</p>
+        <p>Share your research question, available data and the outcome you want to achieve.</p>
       </Split>
     </>
   )

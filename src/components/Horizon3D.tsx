@@ -78,7 +78,7 @@ export default function Horizon3D({ dark = false, className = '', label = true, 
       )}
       {label && (
         <div className={`pointer-events-none absolute left-4 right-4 bottom-3 flex items-center justify-between mono text-[10.5px] ${dark ? 'text-white/60' : 'text-ink/50'}`}>
-          <span className="flex items-center gap-2"><span className="live-dot" />Horizon-1 · 12U XL</span>
+          <span className="flex items-center gap-2"><span className="live-dot" />Horizon-1 · concept</span>
           <span>{exploded ? 'Double-tap to reassemble' : 'Drag · double-tap to explode'}</span>
         </div>
       )}

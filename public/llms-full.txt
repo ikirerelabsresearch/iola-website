@@ -1,39 +1,39 @@
 # Ikirere — Full Reference
 
-> Mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.
+> Building autonomous multipurpose satellites.
 
 Legal name: Ikirere Orbital Labs, Inc.
 Website: https://ikirere.com
 Contact: research@ikirere.com
-LinkedIn: https://www.linkedin.com/company/ikirere-orbital-labs-africa
+LinkedIn: https://www.linkedin.com/company/ikirere-orbital-labs
 
 ## Company Summary
 
-Ikirere is a research and engineering company building mission software, orbital intelligence, autonomous systems and future spacecraft infrastructure. The company works with spacecraft companies, satellite operators, universities, government organisations and technology partners.
+Ikirere builds software for spacecraft engineering today and is developing autonomy for future multipurpose satellites. The company works with spacecraft companies, satellite operators, universities, government organisations and technology partners.
 
-Ikirere is building toward a coordinated fleet of autonomous multipurpose spacecraft that can provide capability across telecommunications, Earth observation and security without requiring every customer to build and operate an entire satellite system.
+The long-term goal is a coordinated fleet providing Earth observation, communications and other space-based services without every customer owning a dedicated satellite.
 
 ## Systems
 
-### IkirereSim — Mission Engineering & Digital Twin
-A physics-first spacecraft engineering environment for mission design, simulation, system analysis and validation. Users can configure spacecraft, run missions, change assumptions and see consequences.
+### IkirereSim — Spacecraft Design & Simulation
+Available software for early mission engineering. Configure spacecraft, define mission requirements, run simulations, review results and refine designs. Validation is ongoing; model evidence and limits are documented.
 
 ### IkirereOrbit — Space Domain Awareness & Orbital Intelligence
-Operational intelligence for the orbital environment. Tracks objects, analyses conjunction risk, provides mission context and maintains awareness around spacecraft operations. Available at https://orbit.ikirere.com.
+Interactive orbital tracking and trajectory analysis using live orbital datasets, including conjunction screening. Available at https://orbit.ikirere.com.
 
 ### IkirereMesh — Autonomous Spacecraft Operations
-The autonomy layer for spacecraft decision-making, coordination and fleet operations. Brings mission context, spacecraft state and operational intelligence together to support increasingly autonomous space systems.
+An onboard autonomy runtime in development for shared mission objectives, task allocation and resource-aware coordination within defined constraints. Software testing precedes distributed hardware and flight validation.
 
 ### Horizon-1 — Spacecraft Platform
-Ikirere's spacecraft platform for validating mission software, autonomous operations and integrated spacecraft systems in flight. Supports validation across command and telemetry, mission software, autonomous decision systems, orbital-state estimation, subsystem behaviour, ground-to-space operations and mission-control workflows.
+A 12U XL flat-sat design concept illustrating future multipurpose spacecraft hardware. It is not a flown or flight-qualified spacecraft.
 
 ## Architecture
 
-Ikirere is building a unified technical foundation across spacecraft engineering, orbital intelligence and autonomous operations:
+Ikirere develops distinct products for different stages of a mission:
 
-- Engineer: Mission design, spacecraft modelling, simulation and system validation.
+- Engineer: Mission design, spacecraft configuration, simulation and engineering analysis.
 - Understand: Orbital awareness, conjunction analysis and operational context.
-- Operate: Autonomous decision-making, mission operations and fleet coordination.
+- Operate: Developing onboard decisions and fleet coordination under defined constraints.
 
 ## Research Areas
 
@@ -43,7 +43,7 @@ Ikirere is building a unified technical foundation across spacecraft engineering
 - Space domain awareness
 - Simulation-to-flight systems
 
-Current research supports IkirereSim, IkirereOrbit, IkirereMesh and the spacecraft systems that connect them. Selected work includes spacecraft digital twins, orbital propagation and manoeuvre modelling, autonomous spacecraft decision systems, multi-agent coordination, conjunction and orbital-risk analysis, spacecraft subsystem modelling, simulation-to-flight interfaces and mission-control systems.
+Current research supports IkirereSim, IkirereOrbit, IkirereMesh and the spacecraft systems that connect them. Selected work includes spacecraft simulation models, orbital propagation and manoeuvre modelling, autonomous spacecraft decision systems, multi-agent coordination, conjunction and orbital-risk analysis, spacecraft subsystem modelling, simulation-to-flight interfaces and mission-control systems.
 
 ## Partnerships
 
@@ -52,25 +52,27 @@ Current research supports IkirereSim, IkirereOrbit, IkirereMesh and the spacecra
 
 ## Founding Team
 
-- Jason Quist — Founder & CEO. Software engineer and applied AI/autonomous-systems builder. Leads software architecture, autonomous systems and product engineering.
+- Jason Quist — Co-Founder & CEO. Software engineer and applied AI/autonomous-systems builder. Leads software architecture, autonomous systems and product engineering.
 - Mayank Jain Banda Mutha — Co-Founder & CTO. Aerospace engineer with industry experience at Dhruva Space and Cosmoserve Space. Leads spacecraft architecture, flight systems and hardware engineering.
 
 ## Customer Segments
 
-- Spacecraft companies: Mission design, digital twins, system modelling and engineering workflows.
-- Satellite operators: Orbital intelligence, conjunction analysis and operational awareness.
+- Spacecraft companies: Preliminary mission design, simulation and engineering trade-offs.
+- Satellite operators: Orbital tracking, conjunction screening and mission context.
 - Research and universities: Orbital mechanics, spacecraft simulation and autonomous-system research.
 - Government and industry: Mission systems, orbital intelligence, sovereign space capability and autonomous operations.
 
 ## Long-Term Direction
 
-Ikirere is building toward autonomous multipurpose spacecraft operating as shared orbital infrastructure, providing capability across:
+Ikirere aims to build and operate a multipurpose satellite fleet offering services across:
 
-- Telecommunications: Voice and data connectivity.
+- Telecommunications: Future voice and data connectivity.
 - Earth observation: Agriculture, environmental monitoring, mapping and infrastructure intelligence.
-- Security and defense: Persistent monitoring, situational awareness and sovereign space capability.
+- Security and defense: Future services supporting national resilience and situational awareness.
 
 ## Pages
+
+- Products: https://ikirere.com/systems
 
 - Home: https://ikirere.com/
 - About: https://ikirere.com/about

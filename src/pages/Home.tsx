@@ -4,19 +4,19 @@ import { Horizon, Globe } from '../components/Lazy3D'
 import News from '../components/News'
 
 const stack = [
-  { k: '01 — Engineer', name: 'IkirereSim', title: 'Mission Engineering & Digital Twin', body: 'A physics-first spacecraft engineering environment for mission design, simulation, system analysis and validation.', to: '/systems#sim' },
-  { k: '02 — Understand', name: 'IkirereOrbit', title: 'Space Domain Awareness', body: 'Track objects, analyse conjunction risk and maintain awareness around spacecraft operations in an increasingly crowded orbit.', to: '/systems#orbit' },
-  { k: '03 — Operate', name: 'IkirereMesh', title: 'Autonomous Spacecraft Operations', body: 'The autonomy layer for spacecraft decision-making, coordination and fleet operations.', to: '/systems#mesh' },
+  { k: '01 — Engineer', name: 'IkirereSim', title: 'Spacecraft Design & Simulation', body: 'Design spacecraft, simulate missions and compare engineering choices before building hardware.', to: '/systems#sim' },
+  { k: '02 — Understand', name: 'IkirereOrbit', title: 'Orbital Awareness', body: 'Explore satellite trajectories and screen for close approaches using orbital data.', to: '/systems#orbit' },
+  { k: '03 — Operate', name: 'IkirereMesh', title: 'Onboard Satellite Autonomy', body: 'An onboard runtime in development that enables spacecraft to coordinate tasks within mission constraints.', to: '/systems#mesh' },
 ]
 
 const customers = [
-  { t: 'Spacecraft Companies', d: 'Mission design, digital twins, system modelling and engineering workflows.' },
-  { t: 'Satellite Operators', d: 'Orbital intelligence, conjunction analysis and operational awareness.' },
-  { t: 'Research & Universities', d: 'Orbital mechanics, spacecraft simulation and autonomous-system research.' },
-  { t: 'Government & Defense', d: 'Mission systems, sovereign space capability and autonomous operations.' },
+  { t: 'Spacecraft Companies', d: 'Explore mission concepts and assess spacecraft designs before detailed engineering.' },
+  { t: 'Satellite Operators', d: 'Understand orbital traffic and explore future fleet coordination.' },
+  { t: 'Research & Universities', d: 'Model spacecraft, run experiments and teach mission engineering.' },
+  { t: 'Government & Defense', d: 'Explore national space missions and future satellite services.' },
 ]
 
-const ticker = ['Orbital propagation', 'Conjunction screening', 'Spacecraft digital twins', 'Mission design', 'Autonomous coordination', 'Fleet operations', 'Space domain awareness', 'Simulation to flight', 'Earth observation', 'Telecommunications', 'Sovereign capability']
+const ticker = ['Spacecraft design', 'Mission simulation', 'Orbital awareness', 'Mission planning', 'Onboard autonomy', 'Fleet coordination', 'Engineering trade-offs', 'Flight validation', 'Earth observation', 'Telecommunications', 'Space missions']
 
 function VideoHero() {
   return (
@@ -31,12 +31,12 @@ function VideoHero() {
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 min-h-[100svh] grid grid-cols-1 lg:grid-cols-12 items-center gap-6 pt-28 pb-16">
         <div className="lg:col-span-6">
           <div className="rise"><Eyebrow light>Ikirere Orbital Labs</Eyebrow></div>
-          <h1 className="display rise text-[clamp(2.7rem,5.6vw,5.6rem)]">Autonomous Infrastructure for Space Operations</h1>
+          <h1 className="display rise text-[clamp(2.7rem,5.6vw,5.6rem)]">Building autonomous multipurpose satellites.</h1>
           <p className="rise-2 mt-6 text-[clamp(1.05rem,1.35vw,1.3rem)] text-white/80 max-w-[46ch] leading-relaxed">
-            Mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.
+            We build the software to design and simulate satellites today, and the autonomy to help them work together in orbit tomorrow.
           </p>
           <div className="rise-3 mt-10 flex gap-3 flex-wrap">
-            <Button to="/systems" variant="light" arrow>Explore our systems</Button>
+            <Button to="/systems" variant="light" arrow>Explore our products</Button>
             <Button href="https://orbit.ikirere.com" variant="light">Open IkirereOrbit</Button>
           </div>
         </div>
@@ -49,7 +49,7 @@ function VideoHero() {
 }
 
 export default function Home() {
-  usePageSEO({ title: '', description: 'Ikirere builds mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.', path: '/' })
+  usePageSEO({ title: '', description: 'Ikirere develops spacecraft design and simulation software, onboard autonomy and future multipurpose satellites.', path: '/' })
 
   return (
     <>
@@ -64,46 +64,46 @@ export default function Home() {
       </div>
 
       <Split
-        eyebrow="The space operating stack"
-        title="Built for Spacecraft, From Design to Operations"
+        eyebrow="Our approach"
+        title="From Mission Concept to Spacecraft"
         media={<MediaBox><Horizon /></MediaBox>}
-        cta={<><Button to="/systems">Learn more</Button><Button to="/hardware" arrow>Open Horizon-1</Button></>}
+        cta={<><Button to="/systems">Learn more</Button><Button to="/hardware" arrow>Explore Horizon-1</Button></>}
       >
-        <p>Modern spacecraft need more than isolated engineering tools. Ikirere brings mission simulation, orbital intelligence and autonomous operations onto one technical foundation for spacecraft teams, operators and future fleets.</p>
-        <p className="text-[15px] text-ink-3">This is Horizon-1, our 12U XL flat-sat concept. Drag it. Double-tap to take it apart.</p>
+        <p>Space missions begin long before launch. IkirereSim helps teams explore designs, test mission requirements and identify trade-offs before building hardware. With IkirereMesh, we are developing the autonomy needed for coordinated satellite operations.</p>
+        <p className="text-[15px] text-ink-3">Explore Horizon-1, our multipurpose spacecraft concept. Drag to rotate or double-tap to inspect its assembly.</p>
       </Split>
 
       <Split
         flip
         eyebrow="Our vision"
-        title="The End State Is Physical"
+        title="One Fleet. Multiple Missions."
         media={<MediaBox><Globe mode="fleet" /></MediaBox>}
         cta={<Button to="/about#vision">Learn more</Button>}
       >
-        <p>We are building toward autonomous multipurpose spacecraft operating as shared orbital infrastructure: one coordinated fleet delivering communications, Earth observation and security capability, without every customer building and operating an entire satellite system.</p>
+        <p>Our goal is a fleet of satellites designed to work together and serve multiple applications, from Earth observation to communications. Customers could access the services they need without owning a dedicated satellite for every mission.</p>
       </Split>
 
       <Split
-        eyebrow="Space domain awareness"
-        title="Know What Is Up There. Know What Happens Next."
+        eyebrow="Orbital awareness"
+        title="Understand the Environment Around Your Spacecraft"
         media={<MediaBox><Globe mode="traffic" /></MediaBox>}
         cta={<Button href="https://orbit.ikirere.com">Open IkirereOrbit</Button>}
       >
-        <p>IkirereOrbit ingests live orbital data, propagates every tracked object and screens for conjunctions continuously, turning a crowded sky into operational intelligence for spacecraft teams.</p>
+        <p>IkirereOrbit makes orbital data easier to explore. Follow satellite trajectories, examine predicted close approaches and understand the environment in which missions operate.</p>
       </Split>
 
       <Split
         flip
         eyebrow="Research"
-        title="Research Before Flight"
+        title="Engineering for Flight"
         image="/media/cubesat-release.webp"
         imageAlt="CubeSat deployed into Earth orbit"
         cta={<Button to="/research">Learn more</Button>}
       >
-        <p>We investigate the engineering problems that decide how spacecraft are designed, operated and trusted with increasing autonomy. Every research direction must strengthen a system we intend to build, validate or fly.</p>
+        <p>Our research improves the models behind mission simulation and the algorithms behind spacecraft autonomy. We test against independent references and work toward flight validation.</p>
       </Split>
 
-      <SectionHead eyebrow="One operating architecture" title="Engineer. Understand. Operate." right={<Button to="/systems">All systems</Button>} />
+      <SectionHead eyebrow="Our products" title="Software for Spacecraft Missions" right={<Button to="/systems">Explore products</Button>} />
       <CellGrid cols={3}>
         {stack.map(s => (
           <Cell key={s.name} kicker={s.k} title={<>{s.name}<span className="block text-ink-3 text-[1.05rem] mt-1">{s.title}</span></>}
@@ -113,8 +113,8 @@ export default function Home() {
         ))}
       </CellGrid>
 
-      <Statement title="Built for Teams Operating in Space">
-        <p>Ikirere works with organisations designing spacecraft, operating missions, conducting space research and building national or commercial space capability.</p>
+      <Statement title="Who We Build For">
+        <p>We help satellite teams explore mission concepts and engineering decisions, and work with operators and research organisations on the next generation of spacecraft.</p>
       </Statement>
       <CellGrid cols={4}>
         {customers.map(c => <Cell key={c.t} title={c.t}>{c.d}</Cell>)}
@@ -124,8 +124,8 @@ export default function Home() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 pt-12 pb-4"><Reveal><Eyebrow>Our partners</Eyebrow></Reveal></div>
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-px bg-line hair-t">
           {[
-            { n: 'Kingdom Built Technologies', logo: '', d: 'Jointly advancing IkirereOrbit, combining orbital intelligence with broader mission and operational capabilities.' },
-            { n: 'Tirion Industries', d: 'Extending satellite and space-domain capability into multi-domain defense intelligence through Tirion’s Archangel platform.', logo: '/media/tirion-mark.webp' },
+            { n: 'Kingdom Built Technologies', logo: '', d: 'Collaborating on IkirereOrbit and software for orbital awareness and mission operations.' },
+            { n: 'Tirion Industries', d: 'Exploring applications of space-derived information through Tirion’s Archangel platform.', logo: '/media/tirion-mark.webp' },
           ].map(p => (
             <Reveal key={p.n} className="group bg-white p-6 md:p-12 min-h-[220px] flex flex-col justify-between hover:bg-mist transition-colors">
               <div className="flex items-center justify-between gap-6"><p className="text-[clamp(1.6rem,2.4vw,2.2rem)] font-medium tracking-[-0.02em] text-ink/90">{p.n}</p>{p.logo && <img src={p.logo} alt={`${p.n} logo`} loading="lazy" className="h-28 w-28 rounded-xl" />}</div>
@@ -140,12 +140,12 @@ export default function Home() {
       <Split
         tint
         eyebrow="Careers"
-        title="Build Systems That Operate in Space."
+        title="Build the Next Generation of Spacecraft"
         image="/media/rwasat-1.webp"
         imageAlt="A CubeSat released into orbit"
         cta={<Button to="/careers" variant="solid">Join us</Button>}
       >
-        <p>Small team. Large technical surface. Spacecraft engineering, orbital mechanics, autonomy, simulation and mission operations. Engineers here work close to the actual problem, not several layers removed from it.</p>
+        <p>Join a team working across aerospace engineering, software and AI, from mission simulation to the spacecraft we intend to fly.</p>
       </Split>
     </>
   )

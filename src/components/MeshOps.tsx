@@ -32,20 +32,20 @@ export default function MeshOps() {
     <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-4 pb-12 md:p-6 md:pb-12 mono text-[10px] md:text-[11px] text-white/85">
       <div className="flex flex-wrap gap-2">
         {[
-          ['Human in loop', '0'],
-          ['Mission control', 'none'],
-          ['Autonomous decisions', String(1280 + n * 3)],
-          ['UTC', clock],
+          ['Demo scenario', 'Illustrative'],
+          ['Example ground input', 'none'],
+          ['Example decisions', String(1280 + n * 3)],
+          ['Sim UTC', clock],
         ].map(([k, v]) => (
           <div key={k} className="rounded-full bg-black/55 backdrop-blur px-3 py-1.5 border border-white/10">
             <span className="text-white/50">{k} </span>
-            <span className={k === 'Human in loop' ? 'text-solar' : ''}>{v}</span>
+            <span className={k === 'Demo scenario' ? 'text-solar' : ''}>{v}</span>
           </div>
         ))}
       </div>
       <div className="w-full max-w-[420px] rounded-xl bg-black/60 backdrop-blur border border-white/10 overflow-hidden">
         <div className="flex items-center gap-2 px-3 py-2 border-b border-white/10 text-white/60">
-          <span className="live-dot" /> IkirereMesh · onboard decision log
+          <span className="live-dot" /> IkirereMesh · illustrative decision log
         </div>
         <ul className="px-3 py-2 space-y-1.5">
           {log.map((e, i) => (

@@ -12,7 +12,7 @@ const cols = [
     { l: 'Mission Engineering', to: '/systems#sim' },
     { l: 'Space Domain Awareness', to: '/systems#orbit' },
     { l: 'Autonomous Operations', to: '/systems#mesh' },
-    { l: 'Orbital Infrastructure', to: '/about#vision' },
+    { l: 'Multipurpose Satellites', to: '/about#vision' },
   ]},
   { h: 'Company', links: [
     { l: 'About', to: '/about' },
@@ -31,7 +31,7 @@ export default function Footer() {
           <Logo light />
         </div>
         <div className="px-6 md:px-12 py-8 border-b border-white/15 flex items-center gap-6">
-          <span className="text-[15px] text-white/85">Follow the work</span>
+          <span className="text-[15px] text-white/85">Follow Ikirere</span>
           <a href="https://www.linkedin.com/company/ikirere-orbital-labs" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="opacity-80 hover:opacity-100">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
           </a>
@@ -50,11 +50,11 @@ export default function Footer() {
           ))}
         </div>
         <div className="px-6 md:px-12 py-10 flex flex-col gap-5">
-          <p className="text-[15px] text-white/90 max-w-[46ch]">Mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.</p>
+          <p className="text-[15px] text-white/90 max-w-[46ch]">Building autonomous multipurpose satellites. Starting with mission-engineering software and onboard autonomy.</p>
           <p className="text-[15px] text-white/90">
             <a href="mailto:research@ikirere.com" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">research@ikirere.com</a>
           </p>
-          <p className="text-[14px] text-white/50 mt-auto">© 2027 Ikirere Orbital Labs, Inc. All rights reserved.</p>
+          <p className="text-[14px] text-white/50 mt-auto">© 2026 Ikirere Orbital Labs, Inc. All rights reserved.</p>
         </div>
       </div>
     </footer>

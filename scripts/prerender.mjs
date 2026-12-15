@@ -8,13 +8,13 @@ const serverPath = resolve(distPath, 'server/entry-server.js')
 const templatePath = resolve(distPath, 'index.html')
 
 const pageMeta = {
-  '/':         { title: 'Ikirere — Autonomous Infrastructure for Space Operations', desc: 'Ikirere builds mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.' },
-  '/systems':  { title: 'Systems — Ikirere', desc: 'IkirereSim, IkirereOrbit and IkirereMesh: one operating architecture for engineering, understanding and operating spacecraft.' },
-  '/about':    { title: 'About — Ikirere', desc: 'Ikirere is a research and engineering company building mission software, orbital intelligence, autonomous systems and future spacecraft infrastructure.' },
-  '/research': { title: 'Research — Ikirere', desc: 'Ikirere investigates the engineering problems that determine how spacecraft are designed, operated and trusted with increasing autonomy.' },
-  '/careers':  { title: 'Careers — Ikirere', desc: 'Ikirere works across spacecraft engineering, software, orbital mechanics, autonomy, simulation and mission operations.' },
-  '/updates':  { title: 'Updates — Ikirere', desc: 'Engineering milestones, research progress, partnerships and company developments from Ikirere.' },
-  '/contact':  { title: 'Contact — Ikirere', desc: 'Ikirere works with spacecraft companies, operators, universities, government organisations, technology partners and investors.' },
+  '/':         { title: 'Ikirere — Autonomous Multipurpose Satellites', desc: 'Ikirere develops spacecraft design and simulation software, onboard autonomy and future multipurpose satellites.' },
+  '/systems':  { title: 'Systems — Ikirere', desc: 'Explore IkirereSim for mission design, IkirereOrbit for orbital awareness and IkirereMesh for onboard autonomy.' },
+  '/about':    { title: 'About — Ikirere', desc: 'Ikirere Orbital Labs is building autonomous multipurpose satellites, starting with mission-engineering software and onboard autonomy.' },
+  '/research': { title: 'Research — Ikirere', desc: 'Research in spacecraft simulation, orbital mechanics and distributed autonomy.' },
+  '/careers':  { title: 'Careers — Ikirere', desc: 'Explore opportunities to build spacecraft, mission software and autonomous systems with Ikirere.' },
+  '/updates':  { title: 'Updates — Ikirere', desc: 'Product development, engineering milestones and company news from Ikirere Orbital Labs.' },
+  '/contact':  { title: 'Contact — Ikirere', desc: 'Contact Ikirere for product demonstrations, technical evaluations, research, partnerships or investment enquiries.' },
 }
 
 async function prerender() {
@@ -37,7 +37,7 @@ async function prerender() {
     let page = template
       .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
       .replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
-      .replace(/content="Ikirere — Autonomous Infrastructure for Space Operations"/g, `content="${meta.title}"`)
+      .replace(/content="Ikirere — Autonomous Multipurpose Satellites"/g, `content="${meta.title}"`)
 
     // Update meta description
     page = page.replace(

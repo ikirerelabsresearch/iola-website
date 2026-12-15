@@ -8,33 +8,33 @@ import MeshOps from '../components/MeshOps'
 const tabs = [
   {
     id: 'sim', name: 'IkirereSim', role: 'Engineer',
-    title: 'Mission Engineering & Digital Twin',
-    body: 'A physics-first spacecraft engineering environment for mission design, simulation, system analysis and validation.',
-    lines: ['Configure the spacecraft.', 'Run the mission.', 'Change an assumption.', 'See the consequence.'],
+    title: 'Spacecraft Design & Simulation',
+    body: 'IkirereSim is available for preliminary spacecraft design and mission engineering. Configure spacecraft, simulate mission requirements, compare engineering trade-offs and review results before detailed development.',
+    lines: ['Define your mission.', 'Configure your spacecraft.', 'Run and compare simulations.', 'Refine the design.'],
     view: 'sim',
-    caps: ['Mission design', 'Subsystem modelling', 'Power & thermal', 'Attitude & comms', 'Validation'],
+    caps: ['Mission planning', 'Spacecraft design', 'Power & thermal', 'Payload & communications', 'Engineering analysis'],
   },
   {
     id: 'orbit', name: 'IkirereOrbit', role: 'Understand',
-    title: 'Space Domain Awareness & Orbital Intelligence',
-    body: 'Operational intelligence for an increasingly crowded orbital environment. Track objects, analyse conjunction risk, understand mission context and maintain awareness around spacecraft operations.',
-    lines: ['Where is everything right now?', 'How close will two objects get?', 'What does that mean for the mission?'],
+    title: 'Orbital Awareness & Tracking',
+    body: 'IkirereOrbit provides an interactive view of the orbital environment using live orbital datasets. Explore satellite positions and predicted trajectories, examine potential close approaches and understand mission context.',
+    lines: ['Explore tracked satellites.', 'Screen for close approaches.', 'Understand orbital conditions.'],
     view: 'orbit',
-    caps: ['Live propagation', 'Conjunction screening', 'Orbital classification', 'Coverage & windows', 'Risk modelling'],
+    caps: ['Orbital tracking', 'Conjunction screening', 'Orbit visualisation', 'Contact analysis', 'Risk assessment'],
     href: 'https://orbit.ikirere.com',
   },
   {
     id: 'mesh', name: 'IkirereMesh', role: 'Operate',
-    title: 'Autonomous Spacecraft Operations',
-    body: 'The autonomy layer for spacecraft decision-making, coordination and fleet operations. IkirereMesh brings mission context, spacecraft state and operational intelligence together to support increasingly autonomous space systems.',
-    lines: ['Plan.', 'Coordinate.', 'Decide within constraints.', 'Prove it was safe.'],
+    title: 'Distributed Onboard Autonomy',
+    body: 'IkirereMesh is an onboard autonomy runtime in development. It is designed to let spacecraft share mission objectives, coordinate tasks and allocate resources within defined operational constraints. Software testing is underway, with distributed hardware validation next.',
+    lines: ['Set a shared mission objective.', 'Coordinate tasks across spacecraft.', 'Respect resource and safety limits.', 'Record decisions for review.'],
     view: 'mesh',
-    caps: ['Multi-satellite scheduling', 'Collision avoidance', 'Fuel-aware manoeuvres', 'Anomaly response', 'RL coordination'],
+    caps: ['Fleet task allocation', 'Resource coordination', 'Mission constraints', 'Distributed decisions', 'Software testing'],
   },
 ]
 
 export default function Systems() {
-  usePageSEO({ title: 'Systems', description: 'IkirereSim, IkirereOrbit and IkirereMesh: one operating architecture for engineering, understanding and operating spacecraft.', path: '/systems' })
+  usePageSEO({ title: 'Systems', description: 'Explore IkirereSim for mission design, IkirereOrbit for orbital awareness and IkirereMesh for onboard autonomy.', path: '/systems' })
   const [active, setActive] = useState(0)
   const { hash } = useLocation()
   useEffect(() => {
@@ -45,17 +45,17 @@ export default function Systems() {
 
   return (
     <>
-      <Hero image="/media/fleet-deploy.webp" title="One Operating Architecture for Space Systems" subtitle="Design. Simulate. Understand. Operate." />
+      <Hero image="/media/fleet-deploy.webp" title="Software for Spacecraft Missions" subtitle="Design missions before flight. Develop autonomy for operations in orbit." />
 
-      <Statement title="Spacecraft Engineering, Orbital Awareness and Operations, on One Foundation.">
-        <p>These are often handled across disconnected tools and teams. Ikirere builds them as layers of a single architecture, so what is designed in simulation is what is tracked in orbit and what is ultimately operated autonomously.</p>
+      <Statement title="From Engineering on the Ground to Coordination in Orbit">
+        <p>Our products address different stages of a spacecraft mission. IkirereSim supports early engineering decisions, IkirereOrbit helps teams understand the orbital environment, and IkirereMesh is designed for future onboard coordination.</p>
       </Statement>
 
       {/* Tabbed product explorer */}
       <section className="hair-b">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 pt-16 pb-10"><Reveal>
           <p className="mono flex items-center gap-2 mb-5"><span className="inline-block w-[7px] h-[7px] bg-ink" />Systems</p>
-          <h2 className="h-section">Built for Spacecraft From Design to Operations</h2>
+          <h2 className="h-section">Explore Our Products</h2>
         </Reveal></div>
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 pb-12">
           <div className="grid grid-cols-3 border border-line">
@@ -73,7 +73,7 @@ export default function Systems() {
               <p className="text-[16px] leading-relaxed text-ink-2 mb-5">{t.body}</p>
               <div className="space-y-0.5 mb-6">{t.lines.map(l => <p key={l} className="text-[16px] font-medium">{l}</p>)}</div>
               <div className="flex flex-wrap gap-2 mb-8">{t.caps.map(c => <Chip key={c}>{c}</Chip>)}</div>
-              {t.href ? <Button href={t.href}>Open {t.name}</Button> : <Button to="/contact">Request a briefing</Button>}
+              {t.href ? <Button href={t.href}>Open {t.name}</Button> : <Button to="/contact">Request a demo</Button>}
             </div>
             <div className="lg:col-span-8 relative min-h-[380px] lg:min-h-[560px] bg-[#05070c]">
               <div className="absolute inset-0">
@@ -92,19 +92,19 @@ export default function Systems() {
         media={<MediaBox><Horizon /></MediaBox>}
         cta={<Button to="/hardware" arrow>Explore the spacecraft</Button>}
       >
-        <p>A 12U XL flat-sat concept: the physical infrastructure these systems are designed to support and ultimately operate. Seventeen inspectable subsystems, from deployable arrays to propulsion.</p>
+        <p>Horizon-1 is our 12U XL flat-sat design concept for future multipurpose missions. Explore the modular structure, power, avionics, payload and communications systems.</p>
       </Split>
 
-      <SectionHead eyebrow="Principles" title="Autonomy With Control" />
+      <SectionHead eyebrow="Principles" title="How We Engineer" />
       <CellGrid cols={4}>
-        <Cell kicker="01" title="Physics First">Systems stay grounded in the physical environment spacecraft actually operate in.</Cell>
-        <Cell kicker="02" title="Operationally Useful">A technically impressive feature that does not improve a real mission is not enough.</Cell>
-        <Cell kicker="03" title="Verifiable Safety">Autonomous decisions run inside clear safety and mission constraints, and can be audited.</Cell>
-        <Cell kicker="04" title="Simulation to Flight">What is validated in simulation is what reaches the ground segment and, ultimately, the spacecraft.</Cell>
+        <Cell kicker="01" title="Grounded in Physics">Models account for the physical environment and the limits of spacecraft hardware.</Cell>
+        <Cell kicker="02" title="Mission Value">We focus on decisions that improve mission planning and operations.</Cell>
+        <Cell kicker="03" title="Bounded Autonomy">We design autonomy around explicit mission constraints and reviewable decisions.</Cell>
+        <Cell kicker="04" title="Test Before Flight">We use simulations and reference comparisons to guide development, with hardware and flight validation as subsequent steps.</Cell>
       </CellGrid>
 
-      <Split tint eyebrow="Work with us" title="Bring Us a Spacecraft, Mission or Operational Problem" image="/media/horizon.webp" cta={<Button to="/contact" variant="solid">Start a conversation</Button>}>
-        <p>If the problem involves spacecraft simulation, orbital intelligence, autonomous operations or future orbital infrastructure, we should talk.</p>
+      <Split tint eyebrow="Work with us" title="Let’s Discuss Your Next Mission" image="/media/horizon.webp" cta={<Button to="/contact" variant="solid">Start a conversation</Button>}>
+        <p>Bring us a mission concept or engineering challenge. We can demonstrate the software and explore a focused technical evaluation.</p>
       </Split>
     </>
   )

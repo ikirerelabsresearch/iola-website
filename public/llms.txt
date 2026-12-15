@@ -1,17 +1,19 @@
 # Ikirere
 
-> Mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.
+> Building autonomous multipurpose satellites.
 
-Ikirere Orbital Labs, Inc. is a research and engineering company building mission software, orbital intelligence, autonomous systems and future spacecraft infrastructure. The company is building toward autonomous multipurpose spacecraft operating as shared orbital infrastructure.
+Ikirere Orbital Labs, Inc. is building autonomous multipurpose satellites. It starts with mission-engineering software, develops distributed onboard autonomy, and aims to operate its own multipurpose spacecraft.
 
 ## Systems
 
-- [IkirereSim](https://ikirere.com/about): Mission engineering, digital twin and spacecraft simulation.
-- [IkirereOrbit](https://orbit.ikirere.com): Space domain awareness, orbital intelligence and conjunction analysis.
-- [IkirereMesh](https://ikirere.com/research): Autonomous decision-making, coordination and fleet operations.
-- [Horizon-1](https://ikirere.com/hardware): Ikirere's spacecraft platform for flight validation.
+- [IkirereSim](https://ikirere.com/systems#sim): Available mission-engineering software for spacecraft design, simulation and analysis.
+- [IkirereOrbit](https://orbit.ikirere.com): Orbital tracking, trajectory analysis and conjunction screening.
+- [IkirereMesh](https://ikirere.com/systems#mesh): Onboard autonomy runtime in development for distributed satellite coordination.
+- [Horizon-1](https://ikirere.com/hardware): Ikirere's multipurpose spacecraft design concept.
 
 ## Pages
+
+- [Products](https://ikirere.com/systems)
 
 - [Home](https://ikirere.com/)
 - [About](https://ikirere.com/about)
@@ -28,4 +30,4 @@ Ikirere Orbital Labs, Inc. is a research and engineering company building missio
 ## Contact
 
 - Email: research@ikirere.com
-- LinkedIn: https://www.linkedin.com/company/ikirere-orbital-labs-africa
+- LinkedIn: https://www.linkedin.com/company/ikirere-orbital-labs
