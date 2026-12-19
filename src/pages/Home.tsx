@@ -32,7 +32,7 @@ export default function Home() {
               <Link to="/systems#sim" className="btn btn-outline">Explore IkirereSim</Link>
             </div>
           </div>
-          <div className="rounded-2xl overflow-hidden border border-[#aeb7c0] bg-[#10151c] shadow-[0_18px_60px_rgba(20,30,45,.16)]">
+          <div style={{ position: "relative", top: -8 }} className="rounded-2xl overflow-hidden border border-[#aeb7c0] bg-[#10151c] shadow-[0_18px_60px_rgba(20,30,45,.16)]">
             <div className="flex items-center justify-between bg-[#f8f9fa] border-b border-[#c7cdd4] px-4 py-3">
               <span className="font-medium text-sm">IkirereSim</span><span className="mono !text-[10px] text-ink-3">Product demonstration</span>
             </div>
