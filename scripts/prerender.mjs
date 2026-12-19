@@ -8,13 +8,13 @@ const serverPath = resolve(distPath, 'server/entry-server.js')
 const templatePath = resolve(distPath, 'index.html')
 
 const pageMeta = {
-  '/':         { title: 'Ikirere — Autonomous Infrastructure for Space Operations', desc: 'Ikirere builds mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.' },
-  '/systems':  { title: 'Systems — Ikirere', desc: 'IkirereSim, IkirereOrbit and IkirereMesh: one operating architecture for engineering, understanding and operating spacecraft.' },
-  '/about':    { title: 'About — Ikirere', desc: 'Ikirere is a research and engineering company building mission software, orbital intelligence, autonomous systems and future spacecraft infrastructure.' },
+  '/':         { title: 'Ikirere — Mission Validation for Satellite Builders', desc: 'IkirereSim is the mission validation sandbox for satellite builders. Evaluate spacecraft and mission concepts before detailed engineering and manufacturing.' },
+  '/systems':  { title: 'IkirereSim — Ikirere', desc: 'Explore IkirereSim, the mission validation sandbox for satellite builders, and our longer-term orbital systems research.' },
+  '/about':    { title: 'About — Ikirere', desc: 'Ikirere Orbital Labs builds mission validation software for satellite builders, with long-term research in autonomous spacecraft systems.' },
   '/research': { title: 'Research — Ikirere', desc: 'Ikirere investigates the engineering problems that determine how spacecraft are designed, operated and trusted with increasing autonomy.' },
   '/careers':  { title: 'Careers — Ikirere', desc: 'Ikirere works across spacecraft engineering, software, orbital mechanics, autonomy, simulation and mission operations.' },
   '/updates':  { title: 'Updates — Ikirere', desc: 'Engineering milestones, research progress, partnerships and company developments from Ikirere.' },
-  '/contact':  { title: 'Contact — Ikirere', desc: 'Ikirere works with spacecraft companies, operators, universities, government organisations, technology partners and investors.' },
+  '/contact':  { title: 'Contact — Ikirere', desc: 'Request an IkirereSim evaluation, discuss research collaboration or contact the founding team.' },
 }
 
 async function prerender() {
@@ -37,7 +37,7 @@ async function prerender() {
     let page = template
       .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
       .replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
-      .replace(/content="Ikirere — Autonomous Infrastructure for Space Operations"/g, `content="${meta.title}"`)
+      .replace(/content="Ikirere — Mission Validation for Satellite Builders"/g, `content="${meta.title}"`)
 
     // Update meta description
     page = page.replace(
