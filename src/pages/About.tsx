@@ -1,5 +1,5 @@
 import { usePageSEO } from '../hooks/usePageSEO'
-import { Hero, Statement, Split, Button, SectionHead, CellGrid, Cell, Reveal } from '../components/ui'
+import { Statement, Split, Button, SectionHead, CellGrid, Cell, Reveal } from '../components/ui'
 
 const team = [
   {
@@ -13,31 +13,31 @@ const team = [
 ]
 
 export default function About() {
-  usePageSEO({ title: 'About', description: 'Ikirere is a research and engineering company building mission software, orbital intelligence, autonomous systems and future spacecraft infrastructure.', path: '/about' })
+  usePageSEO({ title: 'About', description: 'Ikirere Orbital Labs builds mission validation software for satellite builders, with long-term research in autonomous spacecraft systems.', path: '/about' })
 
   return (
     <>
-      <Hero image="/media/orbital-sunrise.webp" title="Ikirere" subtitle="Building the infrastructure for autonomous space systems." />
+      <section className="bg-[#e5e8eb] pt-36 pb-16 md:pt-44 md:pb-24 hair-b"><div className="max-w-[1440px] mx-auto px-6 md:px-12"><h1 className="display text-[clamp(2.8rem,5vw,5rem)] max-w-[17ch]">Engineering the future of space, starting with simulation.</h1><p className="body-lg mt-6 max-w-[50ch]">Ikirere Orbital Labs builds mission validation software for satellite builders.</p></div></section>
 
-      <Statement title="Space Operations Are Becoming a Systems Problem.">
-        <p>Spacecraft are becoming more capable, fleets are becoming larger and the orbital environment is becoming more complex. Engineering, orbital awareness and mission operations are still handled across disconnected systems. Ikirere is building a common architecture across those layers.</p>
+      <Statement title="Mission validation comes first.">
+        <p>Our immediate work is IkirereSim: the mission validation sandbox where satellite builders can investigate mission and spacecraft concepts before detailed design. Over time, the same engineering foundation can support multi-spacecraft simulation and autonomous operations.</p>
       </Statement>
 
       <CellGrid cols={4}>
-        <Cell kicker="Engineer" title="IkirereSim">Mission engineering, digital twin and spacecraft simulation.</Cell>
-        <Cell kicker="Understand" title="IkirereOrbit">Space domain awareness, orbital intelligence and conjunction analysis.</Cell>
-        <Cell kicker="Operate" title="IkirereMesh">Autonomous decision-making, coordination and fleet operations.</Cell>
-        <Cell kicker="Fly" title="Spacecraft Systems">The physical infrastructure these systems are designed to support and ultimately operate.</Cell>
+        <Cell kicker="Current product" title="IkirereSim">Early mission validation and spacecraft simulation.</Cell>
+        <Cell kicker="Complementary platform" title="IkirereOrbit">Space domain awareness, orbital intelligence and conjunction analysis.</Cell>
+        <Cell kicker="Future R&D" title="IkirereMesh">Autonomous decision-making, coordination and fleet operations.</Cell>
+        <Cell kicker="Long-term vision" title="Spacecraft Systems">The physical infrastructure these systems are designed to support and ultimately operate.</Cell>
       </CellGrid>
 
       <div id="vision" className="scroll-mt-24" />
       <Split
         eyebrow="Vision"
-        title="Autonomous Multipurpose Orbital Infrastructure"
+        title="Our long-term vision: autonomous orbital infrastructure"
         image="/media/africa-night.webp"
         imageAlt="Africa, Europe and the Middle East at night"
       >
-        <p>A coordinated fleet of multipurpose spacecraft providing telecommunications, Earth observation and security capability. Customers access the capability they need without carrying the full burden of designing, launching and operating dedicated spacecraft.</p>
+        <p>Our long-term ambition is a coordinated fleet of multipurpose spacecraft providing telecommunications, Earth observation and security capability. Customers access the capability they need without carrying the full burden of designing, launching and operating dedicated spacecraft.</p>
       </Split>
 
       <CellGrid cols={3}>
