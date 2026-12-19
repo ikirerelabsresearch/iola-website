@@ -10,6 +10,14 @@ const team = [
     name: 'Mayank Jain Banda Mutha', role: 'Co-Founder & CTO', photo: '/mayank-jain.jpg',
     bio: 'Aerospace engineer with industry experience at Dhruva Space and Cosmoserve Space across spacecraft engineering, mission systems and hardware development. Mayank leads spacecraft architecture, flight systems and hardware engineering.',
   },
+  {
+    name: 'Alph Doamekpor', role: 'Aerospace Engineering & Operations Advisor', photo: '/alph-doamekpor.webp',
+    bio: 'Alph advises Ikirere on spacecraft engineering, mission operations and how to verify simulation results. He brings more than 30 years of experience across NASA, ESA, EUMETSAT, ATG Europe and the UK government.',
+  },
+  {
+    name: 'TJ Yen', role: 'Commercialization & Capital Advisor', photo: '/tj-yen.webp',
+    bio: 'TJ is an angel investor who brings investors together to back early-stage companies. He advises Ikirere on fundraising, customer acquisition and turning technical evaluations into paid pilots.',
+  },
 ]
 
 export default function About() {
@@ -46,13 +54,13 @@ export default function About() {
         <Cell kicker="Sovereignty" title="Security & Defense">Persistent monitoring, situational awareness and strategic, sovereign space capability.</Cell>
       </CellGrid>
 
-      <SectionHead eyebrow="Leadership" title="Founded by Engineers Building for Orbit" />
+      <SectionHead eyebrow="Leadership" title="Founders and Advisors" />
       <section className="hair-b">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-px bg-line">
           {team.map(p => (
             <Reveal key={p.name} className="bg-white p-6 md:p-12 flex flex-col sm:flex-row gap-8">
               <div className="media shrink-0 w-full sm:w-[180px] aspect-[4/5] !bg-mist">
-                <img src={p.photo} alt={p.name} loading="lazy" />
+                <img className={p.role.endsWith('Advisor') ? '!object-contain !bg-white' : undefined} src={p.photo} alt={p.name} loading="lazy" />
               </div>
               <div>
                 <h3 className="text-[1.75rem] font-medium tracking-[-0.02em] leading-tight">{p.name}</h3>
