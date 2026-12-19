@@ -2,15 +2,10 @@ import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router'
 import Logo from './Logo'
 
-const systems = [
-  { label: 'IkirereSim', to: '/systems#sim' },
-  { label: 'IkirereOrbit', to: '/systems#orbit' },
-  { label: 'IkirereMesh', to: '/systems#mesh' },
-  { label: 'Horizon-1', to: '/hardware' },
-]
+const systems = [{ label: 'IkirereSim', to: '/systems#sim' }]
 const company = [
   { label: 'Research', to: '/research' },
-  { label: 'About', to: '/about' },
+  { label: 'Company', to: '/about' },
   { label: 'Updates', to: '/updates' },
 ]
 
@@ -41,15 +36,15 @@ export default function Nav() {
           <Link to="/" aria-label="Ikirere home"><Logo /></Link>
 
           <nav className="hidden lg:flex items-center">
-            <span className="mono text-[11px] text-ink/55 mr-2">Systems</span>
+            
             {systems.map(s => <NavLink key={s.label} to={s.to} className={item}>{s.label}</NavLink>)}
           </nav>
 
           <nav className="hidden lg:flex items-center">
             {company.map(s => <NavLink key={s.label} to={s.to} className={active}>{s.label}</NavLink>)}
-            <NavLink to="/careers" className={active}>Join us</NavLink>
+            
             <Link to="/contact" className="ml-2 h-10 px-5 inline-flex items-center rounded-full bg-ink text-white text-[14.5px] hover:bg-[#2b3040] transition-colors">
-              Contact
+              Request a pilot
             </Link>
           </nav>
 
@@ -65,11 +60,11 @@ export default function Nav() {
 
       {open && (
         <div className="lg:hidden fixed inset-0 z-40 bg-white pt-28 px-6 overflow-y-auto">
-          <p className="mono text-ink-3 mb-3">Systems</p>
+          <p className="mono text-ink-3 mb-3">Product</p>
           {systems.map(s => <Link key={s.label} to={s.to} className="block py-2.5 text-2xl tracking-tight">{s.label}</Link>)}
           <div className="hair-t my-6" />
           <p className="mono text-ink-3 mb-3">Company</p>
-          {[...company, { label: 'Careers', to: '/careers' }, { label: 'Contact', to: '/contact' }].map(s =>
+          {[...company, { label: 'Careers', to: '/careers' }, { label: 'Request a pilot', to: '/contact' }].map(s =>
             <Link key={s.label} to={s.to} className="block py-2.5 text-2xl tracking-tight">{s.label}</Link>)}
           <a href="https://orbit.ikirere.com" target="_blank" rel="noopener noreferrer" className="mt-8 btn btn-outline">Open IkirereOrbit ↗</a>
         </div>

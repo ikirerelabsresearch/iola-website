@@ -2,16 +2,16 @@ import { Link } from 'react-router'
 import Logo from './Logo'
 
 const cols = [
-  { h: 'Systems', links: [
+  { h: 'Product & roadmap', links: [
     { l: 'IkirereSim', to: '/systems#sim' },
     { l: 'IkirereOrbit', to: '/systems#orbit' },
     { l: 'IkirereMesh', to: '/systems#mesh' },
     { l: 'Horizon-1 Spacecraft', to: '/hardware' },
   ]},
   { h: 'Capabilities', links: [
-    { l: 'Mission Engineering', to: '/systems#sim' },
+    { l: 'Mission Validation', to: '/systems#sim' },
     { l: 'Space Domain Awareness', to: '/systems#orbit' },
-    { l: 'Autonomous Operations', to: '/systems#mesh' },
+    { l: 'Autonomy Research', to: '/systems#mesh' },
     { l: 'Orbital Infrastructure', to: '/about#vision' },
   ]},
   { h: 'Company', links: [
@@ -50,9 +50,9 @@ export default function Footer() {
           ))}
         </div>
         <div className="px-6 md:px-12 py-10 flex flex-col gap-5">
-          <p className="text-[15px] text-white/90 max-w-[46ch]">Mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.</p>
+          <p className="text-[15px] text-white/90 max-w-[46ch]">IkirereSim: the mission validation sandbox for satellite builders.</p>
           <p className="text-[15px] text-white/90">
-            <a href="mailto:research@ikirere.com" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">research@ikirere.com</a>
+            <a href="mailto:contact@ikirere.com" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">contact@ikirere.com</a>
           </p>
           <p className="text-[14px] text-white/50 mt-auto">© 2027 Ikirere Orbital Labs, Inc. All rights reserved.</p>
         </div>

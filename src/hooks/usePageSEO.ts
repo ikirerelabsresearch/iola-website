@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 const SITE_NAME = 'Ikirere'
-const DEFAULT_TITLE = 'Ikirere — Autonomous Infrastructure for Space Operations'
+const DEFAULT_TITLE = 'Ikirere — Mission Validation for Satellite Builders'
 const BASE_URL = 'https://ikirere.com'
 
 export function usePageSEO(opts: {
