@@ -1,152 +1,72 @@
+import { Link } from 'react-router'
 import { usePageSEO } from '../hooks/usePageSEO'
-import { Split, Button, SectionHead, CellGrid, Cell, Reveal, Eyebrow, Statement, MediaBox } from '../components/ui'
-import { Horizon, Globe } from '../components/Lazy3D'
 import News from '../components/News'
 
-const stack = [
-  { k: '01 — Engineer', name: 'IkirereSim', title: 'Mission Engineering & Digital Twin', body: 'A physics-first spacecraft engineering environment for mission design, simulation, system analysis and validation.', to: '/systems#sim' },
-  { k: '02 — Understand', name: 'IkirereOrbit', title: 'Space Domain Awareness', body: 'Track objects, analyse conjunction risk and maintain awareness around spacecraft operations in an increasingly crowded orbit.', to: '/systems#orbit' },
-  { k: '03 — Operate', name: 'IkirereMesh', title: 'Autonomous Spacecraft Operations', body: 'The autonomy layer for spacecraft decision-making, coordination and fleet operations.', to: '/systems#mesh' },
+const workflow = [
+  { title: 'Define', body: 'Set the mission objectives, orbit and constraints that matter.' },
+  { title: 'Configure', body: 'Assemble a representative spacecraft and configure its payload and subsystems.' },
+  { title: 'Simulate', body: 'Run physics-first models and examine mission and subsystem behaviour.' },
+  { title: 'Evaluate', body: 'Change assumptions, compare outcomes and identify what needs deeper engineering.' },
 ]
-
-const customers = [
-  { t: 'Spacecraft Companies', d: 'Mission design, digital twins, system modelling and engineering workflows.' },
-  { t: 'Satellite Operators', d: 'Orbital intelligence, conjunction analysis and operational awareness.' },
-  { t: 'Research & Universities', d: 'Orbital mechanics, spacecraft simulation and autonomous-system research.' },
-  { t: 'Government & Defense', d: 'Mission systems, sovereign space capability and autonomous operations.' },
+const audiences = [
+  { title: 'Satellite builders', body: 'Test early mission concepts and spacecraft configurations before detailed design.' },
+  { title: 'Space agencies', body: 'Explore representative mission scenarios and establish technical evaluation criteria.' },
+  { title: 'Research teams', body: 'Investigate spacecraft behaviour and compare model assumptions in a shared environment.' },
 ]
-
-const ticker = ['Orbital propagation', 'Conjunction screening', 'Spacecraft digital twins', 'Mission design', 'Autonomous coordination', 'Fleet operations', 'Space domain awareness', 'Simulation to flight', 'Earth observation', 'Telecommunications', 'Sovereign capability']
-
-function VideoHero() {
-  return (
-    <section className="relative overflow-hidden bg-[#03050a] text-white min-h-[100svh]">
-      <video className="absolute inset-0 w-full h-full object-cover opacity-90 md:object-[35%_50%]" autoPlay muted loop playsInline preload="auto" poster="/media/earth-night-poster.jpg" aria-hidden>
-        <source src="/media/earth-night-4k.mp4" type="video/mp4" media="(min-width: 1600px)" />
-        <source src="/media/earth-night-1080.mp4" type="video/mp4" media="(min-width: 700px)" />
-        <source src="/media/earth-night-720.mp4" type="video/mp4" />
-      </video>
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(3,5,10,.82) 0%, rgba(3,5,10,.45) 42%, rgba(3,5,10,.1) 70%), linear-gradient(180deg, rgba(3,5,10,.5) 0%, transparent 25%, transparent 70%, rgba(3,5,10,.85) 100%)' }} />
-      <div className="scanline" />
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-12 min-h-[100svh] grid grid-cols-1 lg:grid-cols-12 items-center gap-6 pt-28 pb-16">
-        <div className="lg:col-span-6">
-          <div className="rise"><Eyebrow light>Ikirere Orbital Labs</Eyebrow></div>
-          <h1 className="display rise text-[clamp(2.7rem,5.6vw,5.6rem)]">Autonomous multipurpose satellites</h1>
-          <p className="rise-2 mt-6 text-[clamp(1.05rem,1.35vw,1.3rem)] text-white/80 max-w-[46ch] leading-relaxed">
-            Mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.
-          </p>
-          <div className="rise-3 mt-10 flex gap-3 flex-wrap">
-            <Button to="/systems" variant="light" arrow>Explore our systems</Button>
-            <Button href="https://orbit.ikirere.com" variant="light">Open IkirereOrbit</Button>
-          </div>
-        </div>
-        <div className="lg:col-span-6 h-[46svh] lg:h-[72svh] rise-3 -mx-6 md:mx-0">
-          <Horizon dark zoom={0.82} />
-        </div>
-      </div>
-    </section>
-  )
-}
-
 export default function Home() {
-  usePageSEO({ title: '', description: 'Ikirere builds mission engineering, orbital intelligence and autonomous systems for spacecraft and satellite fleets.', path: '/' })
-
+  usePageSEO({ title: 'Mission Validation for Satellite Builders', description: 'IkirereSim is the mission validation sandbox for satellite builders. Evaluate spacecraft and mission concepts before detailed engineering and manufacturing.', path: '/' })
   return (
     <>
-      <VideoHero />
-
-      <div className="bg-ink text-white/75 overflow-hidden py-4 border-t border-white/10" aria-hidden>
-        <div className="marquee mono text-[12px]">
-          {[...ticker, ...ticker].map((t, i) => (
-            <span key={i} className="flex items-center gap-6 pr-6 whitespace-nowrap"><span className="inline-block w-[6px] h-[6px] bg-solar" />{t}</span>
-          ))}
-        </div>
-      </div>
-
-      <Split
-        eyebrow="The space operating stack"
-        title="Built for Spacecraft, From Design to Operations"
-        media={<MediaBox><Horizon /></MediaBox>}
-        cta={<><Button to="/systems">Learn more</Button><Button to="/hardware" arrow>Open Horizon-1</Button></>}
-      >
-        <p>Modern spacecraft need more than isolated engineering tools. Ikirere brings mission simulation, orbital intelligence and autonomous operations onto one technical foundation for spacecraft teams, operators and future fleets.</p>
-        <p className="text-[15px] text-ink-3">This is Horizon-1, our 12U XL flat-sat concept. Drag it. Double-tap to take it apart.</p>
-      </Split>
-
-      <Split
-        flip
-        eyebrow="Our vision"
-        title="The End State Is Physical"
-        media={<MediaBox><Globe mode="fleet" /></MediaBox>}
-        cta={<Button to="/about#vision">Learn more</Button>}
-      >
-        <p>We are building toward autonomous multipurpose spacecraft operating as shared orbital infrastructure: one coordinated fleet delivering communications, Earth observation and security capability, without every customer building and operating an entire satellite system.</p>
-      </Split>
-
-      <Split
-        eyebrow="Space domain awareness"
-        title="Know What Is Up There. Know What Happens Next."
-        media={<MediaBox><Globe mode="traffic" /></MediaBox>}
-        cta={<Button href="https://orbit.ikirere.com">Open IkirereOrbit</Button>}
-      >
-        <p>IkirereOrbit ingests live orbital data, propagates every tracked object and screens for conjunctions continuously, turning a crowded sky into operational intelligence for spacecraft teams.</p>
-      </Split>
-
-      <Split
-        flip
-        eyebrow="Research"
-        title="Research Before Flight"
-        image="/media/cubesat-release.webp"
-        imageAlt="CubeSat deployed into Earth orbit"
-        cta={<Button to="/research">Learn more</Button>}
-      >
-        <p>We investigate the engineering problems that decide how spacecraft are designed, operated and trusted with increasing autonomy. Every research direction must strengthen a system we intend to build, validate or fly.</p>
-      </Split>
-
-      <SectionHead eyebrow="One operating architecture" title="Engineer. Understand. Operate." right={<Button to="/systems">All systems</Button>} />
-      <CellGrid cols={3}>
-        {stack.map(s => (
-          <Cell key={s.name} kicker={s.k} title={<>{s.name}<span className="block text-ink-3 text-[1.05rem] mt-1">{s.title}</span></>}
-            footer={<Button to={s.to} arrow>Explore</Button>}>
-            {s.body}
-          </Cell>
-        ))}
-      </CellGrid>
-
-      <Statement title="Built for Teams Operating in Space">
-        <p>Ikirere works with organisations designing spacecraft, operating missions, conducting space research and building national or commercial space capability.</p>
-      </Statement>
-      <CellGrid cols={4}>
-        {customers.map(c => <Cell key={c.t} title={c.t}>{c.d}</Cell>)}
-      </CellGrid>
-
-      <section className="hair-b">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 pt-12 pb-4"><Reveal><Eyebrow>Our partners</Eyebrow></Reveal></div>
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-px bg-line hair-t">
-          {[
-            { n: 'Kingdom Built Technologies', logo: '', d: 'Jointly advancing IkirereOrbit, combining orbital intelligence with broader mission and operational capabilities.' },
-            { n: 'Tirion Industries', d: 'Extending satellite and space-domain capability into multi-domain defense intelligence through Tirion’s Archangel platform.', logo: '/media/tirion-mark.webp' },
-          ].map(p => (
-            <Reveal key={p.n} className="group bg-white p-6 md:p-12 min-h-[220px] flex flex-col justify-between hover:bg-mist transition-colors">
-              <div className="flex items-center justify-between gap-6"><p className="text-[clamp(1.6rem,2.4vw,2.2rem)] font-medium tracking-[-0.02em] text-ink/90">{p.n}</p>{p.logo && <img src={p.logo} alt={`${p.n} logo`} loading="lazy" className="h-28 w-28 rounded-xl" />}</div>
-              <p className="text-[15.5px] text-ink-2 max-w-[52ch] mt-8">{p.d}</p>
-            </Reveal>
-          ))}
+      <section className="bg-[#e5e8eb] bg-[radial-gradient(ellipse_at_top_right,#ffffff_0%,#e5e8eb_45%,#d3d9df_100%)] pt-32 pb-16 md:pt-40 md:pb-24 border-b border-line">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid lg:grid-cols-[0.95fr_1.05fr] items-center gap-12 lg:gap-16">
+          <div>
+            <p className="mono text-[#34596c] mb-5 font-medium">IkirereSim</p>
+            <h1 className="display text-[clamp(2.9rem,5.1vw,5.4rem)] max-w-[13ch]">The mission validation sandbox for satellite builders.</h1>
+            <div className="mt-8 text-[clamp(1.05rem,1.5vw,1.35rem)] text-ink-2 leading-[1.7] font-medium">
+              <p>Validate before you engineer.</p>
+              <p>Simulate before you manufacture.</p>
+              <p>Reduce mission risk before committing capital.</p>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/contact" className="btn btn-solid">Request a pilot <span aria-hidden>↗</span></Link>
+              <Link to="/systems#sim" className="btn btn-outline">Explore IkirereSim</Link>
+            </div>
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-[#aeb7c0] bg-[#10151c] shadow-[0_18px_60px_rgba(20,30,45,.16)]">
+            <div className="flex items-center justify-between bg-[#f8f9fa] border-b border-[#c7cdd4] px-4 py-3">
+              <span className="font-medium text-sm">IkirereSim</span><span className="mono !text-[10px] text-ink-3">Product demonstration</span>
+            </div>
+            <video className="block w-full aspect-video object-contain" src="/media/ikirere-sim.mp4" poster="/media/ikirere-sim-poster.jpg" controls playsInline preload="metadata" aria-label="IkirereSim product demonstration" />
+            <div className="px-4 py-3 text-[13px] text-white/70">Mission configuration, simulation and analysis</div>
+          </div>
         </div>
       </section>
-
-      <News />
-
-      <Split
-        tint
-        eyebrow="Careers"
-        title="Build Systems That Operate in Space."
-        image="/media/rwasat-1.webp"
-        imageAlt="A CubeSat released into orbit"
-        cta={<Button to="/careers" variant="solid">Join us</Button>}
-      >
-        <p>Small team. Large technical surface. Spacecraft engineering, orbital mechanics, autonomy, simulation and mission operations. Engineers here work close to the actual problem, not several layers removed from it.</p>
-      </Split>
+      <section className="bg-white border-b border-line">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-16 md:py-24">
+          <h2 className="h-section max-w-[20ch]">Make better decisions before the expensive ones.</h2>
+          <p className="body-lg mt-5 max-w-[60ch]">IkirereSim gives mission teams a physics-first environment to test ideas and investigate trade-offs before committing detailed engineering resources. It complements specialist tools and formal verification.</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 border border-line mt-12">
+            {workflow.map((step, i) => <article key={step.title} className="p-6 md:p-8 border-b border-line last:border-b-0 sm:border-r lg:border-b-0 lg:last:border-r-0 min-h-[200px]">
+              <p className="mono text-[#34596c] mb-6">0{i + 1}</p><h3 className="text-2xl font-medium tracking-tight mb-3">{step.title}</h3><p className="text-ink-2 leading-relaxed">{step.body}</p>
+            </article>)}
+          </div>
+        </div>
+      </section>
+      <section className="bg-[#f0f2f4] border-b border-line">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-16 md:py-24 grid lg:grid-cols-[1fr_1.2fr] gap-12 items-center">
+          <div><h2 className="h-section max-w-[19ch]">Built for teams engineering the next mission.</h2><p className="body-lg mt-5 max-w-[45ch]">Bring a representative mission, specific constraints or a configuration you want to evaluate. We'll define the scope and expected outcomes together.</p><Link to="/contact" className="btn btn-solid mt-7">Discuss an evaluation</Link></div>
+          <div className="border-t border-line">{audiences.map(a => <article key={a.title} className="py-6 border-b border-line grid sm:grid-cols-[1fr_1.4fr] gap-2 sm:gap-6"><h3 className="text-xl font-medium">{a.title}</h3><p className="text-ink-2 leading-relaxed">{a.body}</p></article>)}</div>
+        </div>
+      </section>
+      <section className="bg-[#14212b] text-white">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-16 md:py-20 grid lg:grid-cols-2 gap-10">
+          <div><h2 className="h-section">From mission validation to autonomous spacecraft.</h2><p className="mt-4 text-white/75 leading-relaxed max-w-[55ch]">Single-spacecraft simulation is our starting point. Multi-spacecraft modelling, autonomous coordination and future flight systems are longer-term research and development.</p><Link to="/about#vision" className="inline-block mt-6 underline underline-offset-4">Our long-term direction</Link></div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-white/20 border border-white/20 self-center">
+            {['Mission validation', 'Fleet simulation', 'Autonomous operations'].map((x,i)=><div key={x} className={'p-5 ' + (i===0?'bg-[#e9edf0] text-ink':'bg-[#14212b] text-white')}><p className="mono mb-3">{i===0?'Now':i===1?'Next':'Future'}</p><p className="font-medium text-lg">{x}</p></div>)}
+          </div>
+        </div>
+      </section>
+      <News limit={3}/>
     </>
   )
 }
