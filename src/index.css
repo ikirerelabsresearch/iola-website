@@ -1,139 +1,134 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/inter-tight/wght.css";
+@import "@fontsource-variable/eb-garamond/wght.css";
 @import "@fontsource/geist-mono/400.css";
 @import "@fontsource/geist-mono/500.css";
 
+/* EB Garamond italic, cut down to the letters of the motto in the footer. */
+@font-face { font-family: 'Motto'; src: url('./fonts/motto.woff2') format('woff2'); font-style: italic; font-display: swap; }
+
 /* ─────────────────────────────────────────────────────────────
-   Ikirere Design System v3
-   Editorial, hairline-grid layout. Full-bleed imagery.
-   Ink on white; deep-space charcoal footer; orbital blue + solar
-   gold kept from the logo as sparing accents.
+   Ikirere site, version 4. The language is IkirereSim's own.
+
+   Two surfaces: the operations room at night (.night) and the drawing on the bench (.bench). A surface sets the
+   colours, and everything on it reads them, so no component knows which one it stands on.
+   Colour is information: amber for the thing being looked at, green, yellow and red for a verdict, blue for a signal.
+   Sentence case everywhere. Numbers stand in columns. Mono is for figures and evidence marks only.
 ───────────────────────────────────────────────────────────── */
 
-@theme {
-  --color-ink:      #0b0d12;
-  --color-ink-2:    #3a3f4b;
-  --color-ink-3:    #6b7280;
-  --color-line:     #d6d8de;
-  --color-mist:     #eceef4;   /* tinted band, cool lavender-grey */
-  --color-chip:     #e4e6ec;
-  --color-space:    #23262d;   /* footer */
-  --color-orbit:    #1f6feb;   /* logo blue */
-  --color-solar:    #f2b51d;   /* logo gold */
-  --color-live:     #22c55e;
+.night {
+  color-scheme: dark;
+  --bg: #0f0f10; --raised: #161618; --raised-2: #212124;
+  --ink: #ededed; --ink-2: #b7b7bc; --ink-3: #96969c;
+  --line: rgb(237 237 237 / .1); --line-2: rgb(237 237 237 / .22);
+  --accent: #f5a524; --ok: #4cc38a; --caution: #d9b84a; --fail: #f0686d; --signal: #6aa6f0;
+  background: var(--bg); color: var(--ink);
+}
+.bench {
+  color-scheme: light;
+  --bg: #f1f1f2; --raised: #ffffff; --raised-2: #e6e6e9;
+  --ink: #171717; --ink-2: #4a4a4f; --ink-3: #636369;
+  --line: rgb(23 23 23 / .11); --line-2: rgb(23 23 23 / .26);
+  --accent: #b06800; --ok: #13733a; --caution: #8a6500; --fail: #c4262e; --signal: #1f5fbf;
+  background: var(--bg); color: var(--ink);
+}
+.sheet { --bg: #fafafa; }
 
-  --font-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, sans-serif;
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff; --color-black: #000; --color-transparent: transparent; --color-current: currentColor;
+  --color-ground: var(--bg); --color-raised: var(--raised); --color-raised-2: var(--raised-2);
+  --color-ink: var(--ink); --color-ink-2: var(--ink-2); --color-ink-3: var(--ink-3);
+  --color-line: var(--line); --color-line-2: var(--line-2);
+  --color-accent: var(--accent); --color-ok: var(--ok); --color-caution: var(--caution); --color-fail: var(--fail); --color-signal: var(--signal);
+
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'EB Garamond Variable', 'EB Garamond', Garamond, 'Iowan Old Style', Georgia, serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 
 @layer base {
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; background: #0f0f10; }
   body {
-    font-family: var(--font-sans);
-    color: var(--color-ink);
-    background: #fff;
-    font-feature-settings: 'kern' 1, 'liga' 1, 'ss01' 1;
+    font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
   }
-  a { text-decoration: none; color: inherit; }
-  ::selection { background: #1f6feb; color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  img, video, svg, canvas { display: block; }
+  img, video { max-width: 100%; height: auto; }
+  button, select, label, summary, input[type='range'] { cursor: pointer; }
+  button:disabled { cursor: default; }
+  ::selection { background: #f5a524; color: #171717; }
+  :focus-visible { outline: 2px solid var(--accent, #f5a524); outline-offset: 3px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; }
+  th { font-weight: 400; text-align: left; }
 }
 
-/* ── Type ───────────────────────────────────────────────────── */
-.display {
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.06;
-}
-.h-section {
-  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
-  font-weight: 500;
-  letter-spacing: -0.022em;
-  line-height: 1.12;
-}
-.body-lg {
-  font-size: clamp(1.02rem, 1.2vw, 1.15rem);
-  line-height: 1.6;
-  color: var(--color-ink-2);
-}
-.mono {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
+@layer components {
+  .wrap { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+  .band { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
+  /* A section that links lead to. It comes to rest behind the bar, which takes on its surface. Less padding needs a little more room. */
+  .landing { scroll-margin-top: calc(clamp(0rem, 7rem - 9vw, 1.5rem) - 5.5rem); }
 
-/* ── Hairline grid ──────────────────────────────────────────── */
-@utility hair-t { border-top: 1px solid var(--color-line); }
-@utility hair-b { border-bottom: 1px solid var(--color-line); }
-@utility hair-l { border-left: 1px solid var(--color-line); }
-@utility hair-r { border-right: 1px solid var(--color-line); }
+  /* Type */
+  .headline { font-size: clamp(2.55rem, 1.35rem + 4.1vw, 4.7rem); font-weight: 500; line-height: 1.02; letter-spacing: -.026em; }
+  .heading { font-size: clamp(1.95rem, 1.3rem + 2.1vw, 3.1rem); font-weight: 500; line-height: 1.08; letter-spacing: -.021em; }
+  .title { font-size: 1.3rem; font-weight: 500; line-height: 1.28; letter-spacing: -.009em; }
+  .lead { font-size: clamp(1.1rem, 1.02rem + .35vw, 1.3rem); line-height: 1.52; color: var(--ink-2); }
+  .small { font-size: .9375rem; line-height: 1.55; }
+  .note { font-size: .8125rem; line-height: 1.5; color: var(--ink-3); }
+  .figure { font-variant-numeric: tabular-nums; }
+  .motto { font-family: 'Motto', var(--font-serif); font-style: italic; font-size: 1.35rem; line-height: 1.35; }
+  .thesis { font-family: var(--font-serif); font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.15rem); line-height: 1.34; letter-spacing: -.004em; }
 
-/* ── Buttons ────────────────────────────────────────────────── */
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  height: 48px; padding: 0 24px;
-  border-radius: 999px;
-  font-size: 15px; font-weight: 450;
-  transition: background .2s ease, color .2s ease, border-color .2s ease;
-  white-space: nowrap;
-}
-.btn-outline { border: 1px solid var(--color-ink); color: var(--color-ink); }
-.btn-outline:hover { background: var(--color-ink); color: #fff; }
-.btn-solid { background: var(--color-ink); color: #fff; border: 1px solid var(--color-ink); }
-.btn-solid:hover { background: #2b3040; }
-.btn-light { border: 1px solid rgba(255,255,255,.7); color: #fff; }
-.btn-light:hover { background: #fff; color: var(--color-ink); }
+  /* The evidence mark: how far a figure can be trusted, or what a verdict was. */
+  .mark { display: inline-flex; align-items: center; gap: .5em; font-family: var(--font-mono); font-size: .78rem; line-height: 1.4; letter-spacing: -.01em; white-space: nowrap; color: var(--ink-2); }
+  .mark::before { content: ''; width: .5em; height: .5em; border-radius: 50%; flex: none; background: var(--tone, var(--ink-3)); }
+  .mark[data-tone='ok'] { --tone: var(--ok); }
+  .mark[data-tone='caution'] { --tone: var(--caution); }
+  .mark[data-tone='fail'] { --tone: var(--fail); color: var(--fail); }
+  .mark[data-tone='accent'] { --tone: var(--accent); }
+  .mark[data-tone='signal'] { --tone: var(--signal); }
+  .mark[data-tone='none']::before { background: none; border: 1.5px solid var(--ink-3); }
 
-/* ── Imagery ────────────────────────────────────────────────── */
-.media {
-  border-radius: 6px; overflow: hidden; background: #0b0d12;
-}
-.media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.media:hover img { transform: scale(1.025); }
+  /* Buttons */
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 2.875rem; padding: .5rem 1.25rem; border-radius: 8px;
+    border: 1px solid var(--line-2); font-size: 1rem; font-weight: 500; line-height: 1.2; text-align: center;
+    transition: background-color .18s, color .18s, border-color .18s;
+  }
+  .button:hover { border-color: var(--ink); }
+  .button.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .button.solid:hover { background: color-mix(in oklab, var(--ink) 84%, var(--bg)); }
+  .button.compact { min-height: 2.375rem; padding: .35rem .9rem; font-size: .9375rem; }
+  .link { text-decoration: underline; text-decoration-color: var(--line-2); text-decoration-thickness: 1px; text-underline-offset: .24em; transition: text-decoration-color .18s; }
+  .link:hover { text-decoration-color: currentColor; }
 
-@keyframes drift {
-  from { transform: scale(1.08) translate3d(0,0,0); }
-  to   { transform: scale(1.18) translate3d(-2%, -1.5%, 0); }
-}
-.hero-drift { animation: drift 40s ease-in-out infinite alternate; will-change: transform; }
+  /* Rules: rows of a table or list parted by one hairline */
+  .rows > * { border-top: 1px solid var(--line); }
+  .rows > :last-child { border-bottom: 1px solid var(--line); }
 
-@keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
-.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-live); animation: pulse-dot 1.8s ease-in-out infinite; }
+  /* A window of the product */
+  .window { border-radius: 12px; overflow: hidden; background: #0f0f10; box-shadow: 0 0 0 1px rgb(0 0 0 / .5), 0 1px 1px rgb(0 0 0 / .1), 0 24px 60px -24px rgb(0 0 0 / .45); }
 
-/* ── Reveal ─────────────────────────────────────────────────── */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-.reveal.visible { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-drift { animation: none; }
+  .field { display: block; width: 100%; min-height: 3rem; padding: .7rem .9rem; border-radius: 8px; border: 1px solid var(--line-2); background: var(--raised); color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.45; transition: border-color .18s; }
+  .field:hover { border-color: var(--ink-3); }
+  .field:focus-visible { outline-offset: 0; }
+  .field[aria-invalid='true'] { border-color: var(--fail); }
+  .field::placeholder { color: var(--ink-3); }
+
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; }
+  .skip:focus { top: .75rem; }
 }
 
-/* ── Hero headline entrance ─────────────────────────────────── */
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) both; }
-.rise-2 { animation: rise 1.1s .15s cubic-bezier(.2,.7,.2,1) both; }
-.rise-3 { animation: rise 1.1s .3s cubic-bezier(.2,.7,.2,1) both; }
-
-/* ── Marquee ────────────────────────────────────────────────── */
-@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
-.marquee { display: flex; width: max-content; animation: marquee 60s linear infinite; }
-.marquee:hover { animation-play-state: paused; }
-
-/* ── Scroll-linked image parallax (progressive enhancement) ── */
-@supports (animation-timeline: view()) {
-  @keyframes settle { from { transform: scale(1.14) translateY(3%); } to { transform: scale(1) translateY(0); } }
-  .media img.parallax { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+/* The page opens once: the headline settles while the Earth comes up behind it. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes settle { from { opacity: 0; transform: translateY(14px); } }
+  .settle { animation: settle .9s var(--ease-out) both; animation-delay: calc(var(--step, 0) * 90ms); }
 }
 
-/* ── Scan line over hero video ─────────────────────────────── */
-@keyframes scan { from { transform: translateY(-100%) } to { transform: translateY(100vh) } }
-.scanline { position:absolute; left:0; right:0; height:30vh; background: linear-gradient(180deg, transparent, rgba(79,140,255,.06), transparent); animation: scan 9s linear infinite; pointer-events:none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee, .scanline { animation: none; }
-}
-@keyframes meshIn { from { opacity: 0; transform: translateY(-6px) } to { opacity: 1; transform: none } }
+/* The Horizon-1 page keeps its own style sheet and reads this height. */
+:root { --ikirere-header-height: 68px; }

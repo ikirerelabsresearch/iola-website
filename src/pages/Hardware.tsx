@@ -11,7 +11,11 @@ import {
   useState,
 } from 'react'
 import type { ElementRef, MutableRefObject, ReactNode } from 'react'
-import { usePageSEO } from '../hooks/usePageSEO'
+import Closing from '../components/Closing'
+import { lessMotion } from '../motion'
+import { asset } from '../site'
+import { drawnInSoftware } from '../webgl'
+import './hardware.css'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import type { ThreeEvent } from '@react-three/fiber'
 import { Environment, Lightformer, OrbitControls, RoundedBox } from '@react-three/drei'
@@ -63,7 +67,7 @@ const PARTS: Record<PartId, PartInfo> = {
   obc_compute: { name: 'Compute board', shortName: 'Compute', category: 'Avionics', parent: 'patch', role: 'A detailed processor footprint, memory packages and local power stages illustrate the compute layout.', function: 'Onboard processing', interface: 'Mezzanine / interface board', internal: true },
   obc_storage: { name: 'Storage mezzanine', shortName: 'Storage', category: 'Avionics', parent: 'patch', role: 'A small removable daughterboard carries storage-package accommodation and a board-to-board connector.', function: 'Data storage', interface: 'Compute board', internal: true },
   obc_bridge: { name: 'Thermal bridge', shortName: 'Bridge', category: 'Thermal', parent: 'patch', role: 'A contact plate and flexible conductive straps connect the processor region to the carrier edges.', function: 'Conductive heat transfer', interface: 'Processor pad / carrier', internal: true },
-  core: { name: 'Service backplane', category: 'Avionics', role: 'A narrow board along the central spine organizes equipment connections and service interfaces.', function: 'Power / data interconnection', interface: 'Modular equipment bays', internal: true },
+  core: { name: 'Service backplane', category: 'Avionics', role: 'A narrow board along the central spine organises equipment connections and service interfaces.', function: 'Power / data interconnection', interface: 'Modular equipment bays', internal: true },
   harness: { name: 'Harness & mounts', category: 'Structure', role: 'Restrained cable runs, connector brackets and equipment feet remain visible within the open core.', function: 'Routing / equipment support', interface: 'Core channels / mounts', internal: true },
   thr2: { name: 'Battery module', category: 'Power', role: 'A restrained cell assembly supplies stored energy through the power subsystem.', function: 'Energy storage', interface: 'Protected power connection', internal: true },
   eps: { name: 'Power electronics', category: 'Power', role: 'Conversion and distribution electronics connect the arrays, battery and spacecraft loads.', function: 'Power conditioning / distribution', interface: 'Power bus', internal: true },
@@ -945,7 +949,6 @@ export type SatelliteProps = {
   resetVersion?: number
 }
 
-/** Named export retained for existing consumers of the original Hardware page. */
 export function Satellite({ exploded, deployed, selected, onSelect, rotating, paused = false, active = true,
   reducedMotion = false, hovered = null, onHover, modelRef, partsRef, poseRef, interactionRef, cameraMovingRef, resetVersion = 0 }: SatelliteProps) {
   const group = useRef<THREE.Group | null>(null)
@@ -1115,9 +1118,23 @@ class ViewportBoundary extends Component<{ children: ReactNode; fallback: ReactN
   render() { return this.state.failed ? this.props.fallback : this.props.children }
 }
 
-function ViewportFallback({ onShown, onRetry }: { onShown: () => void; onRetry: () => void }) {
-  useEffect(onShown, [onShown])
-  return <div className="h1-error" role="status"><span>The 3D viewport is unavailable.</span><button type="button" onClick={onRetry}>Reload viewport</button></div>
+/** How this browser draws in three dimensions: well, slowly for want of a graphics chip, or not at all. Not known until the page is live. */
+function useDrawing() {
+  const [drawing, setDrawing] = useState<'well' | 'slowly' | 'never' | null>(null)
+  useEffect(() => {
+    let context: WebGL2RenderingContext | null = null
+    try { context = document.createElement('canvas').getContext('webgl2') } catch { /* A browser that refuses is one that cannot. */ }
+    setDrawing(!context ? 'never' : drawnInSoftware(context) ? 'slowly' : 'well')
+    context?.getExtension('WEBGL_lose_context')?.loseContext()
+  }, [])
+  return [drawing, setDrawing] as const
+}
+
+const Still = () => <img src={asset('/media/horizon-1.webp')} width={1600} height={900} alt="Horizon-1 with both solar wings deployed." />
+
+/** What stands in for the model where it is not drawn, and why. */
+function StillModel({ children }: { children: ReactNode }) {
+  return <div className="h1-still"><Still /><p className="small" role="status">{children}</p></div>
 }
 
 type IconName = 'explode' | 'arrays' | 'orbit' | 'pause' | 'play' | 'view' | 'reset' | 'parts' | 'close' | 'focus' | 'chevron'
@@ -1159,98 +1176,19 @@ function useMotionPreference() {
   return reduced
 }
 
-const CSS = `
-.h1-playground{--h1-ink:#24333f;--h1-muted:#60717d;--h1-line:rgba(67,96,116,.17);--h1-accent:#256b73;position:relative;isolation:isolate;width:100%;height:calc(100svh - var(--ikirere-header-height,64px));min-height:580px;overflow:hidden;background:#f3f6f8;color:var(--h1-ink);font-family:inherit;-webkit-font-smoothing:antialiased;color-scheme:light}
-.h1-playground *{box-sizing:border-box}
-.h1-playground button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.h1-playground button:focus-visible,.h1-playground a:focus-visible{outline:2px solid var(--h1-accent);outline-offset:4px}
-.h1-playground button:disabled{cursor:default;opacity:.4}
-.h1-playground button{touch-action:manipulation}
-.h1-stage{position:absolute;inset:0;background:radial-gradient(ellipse at 49% 44%,#ffffff 0%,#f7f9fa 45%,#e9eef2 100%)}
-.h1-stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.32),transparent 23%,transparent 76%,rgba(226,233,239,.32))}
-.h1-canvas{position:absolute;inset:0;right:0;bottom:0;transition:right .3s ease,bottom .3s ease;touch-action:none}
-.h1-canvas canvas{display:block;outline:none}
-.h1-playground[data-inspecting=true] .h1-canvas{right:316px}
-.h1-title{position:absolute;top:30px;left:36px;pointer-events:none;z-index:2}
-.h1-title h1{color:var(--h1-ink);font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:500;letter-spacing:-.05em;margin:0 0 11px}
-.h1-designation{display:flex;gap:12px;align-items:center;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#637580}
-.h1-concept{padding:3px 6px;border:1px solid rgba(77,114,127,.25);border-radius:3px;font-size:8px;letter-spacing:.1em;color:#49656d}
-.h1-top-actions{position:absolute;right:30px;top:31px;display:flex;gap:7px;align-items:center;z-index:6}
-.h1-pill{height:36px;display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid var(--h1-line);border-radius:6px;background:rgba(255,255,255,.88);font-size:11px!important;letter-spacing:.01em;transition:background .18s,border-color .18s}
-.h1-pill:hover,.h1-pill[aria-expanded=true]{background:#eaf0f2;border-color:rgba(80,124,137,.35)}
-.h1-count{font-size:9px;color:#667985;border-left:1px solid var(--h1-line);padding-left:8px;font-variant-numeric:tabular-nums}
-.h1-axis{position:absolute;left:36px;bottom:107px;display:flex;align-items:center;gap:9px;z-index:2;pointer-events:none;color:#657884;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
-.h1-axis i{width:5px;height:5px;border-radius:50%;background:#477f83;box-shadow:0 0 12px #477f831c}
-.h1-presets{position:absolute;left:36px;top:124px;z-index:3;display:flex;align-items:center;gap:3px}
-.h1-presets button{border:0;background:transparent;color:#586d7b;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:7px 8px;border-radius:4px;transition:color .18s,background .18s}
-.h1-presets button:hover{color:#213c4b;background:#233e4e07}
-.h1-presets span{width:1px;height:9px;background:var(--h1-line);margin:0 3px}
-.h1-toolbar-wrap{position:absolute;bottom:28px;left:20px;right:20px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:5;pointer-events:none}
-.h1-toolbar{display:flex;align-items:center;gap:4px;border:1px solid rgba(88,117,137,.2);border-top-color:rgba(255,255,255,.95);border-radius:12px;padding:7px;background:rgba(255,255,255,.93);box-shadow:0 14px 45px #18334a12,0 1px 0 #ffffff inset;backdrop-filter:blur(20px);pointer-events:auto}
-.h1-control{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;min-width:44px;padding:0 13px;border:1px solid transparent;border-radius:7px;background:transparent;color:#485f6e!important;font-size:11px!important;font-weight:500!important;white-space:nowrap;transition:background .16s,color .16s,border-color .16s}
-.h1-control:hover{background:#203f5308;color:#182e3b!important}
-.h1-control[aria-pressed=true]{background:#e6f0f0;color:#245e66!important;border-color:#9fbfc46b}
-.h1-control.h1-stop[aria-pressed=true]{color:#856123!important;border-color:#b9995759;background:#f7f0e4}
-.h1-control.h1-icon-only{padding:0 11px}
-.h1-control.h1-icon-only span{display:none}
-.h1-divider{width:1px;height:25px;background:var(--h1-line);margin:0 4px;flex-shrink:0}
-.h1-instruction{font-size:10px;letter-spacing:.03em;color:#617786;margin:0;display:flex;gap:9px;align-items:center}
-.h1-instruction b{font-weight:400;color:#9cabb4}
-.h1-tooltip{position:absolute;top:0;left:0;z-index:9;pointer-events:none;opacity:0;padding:9px 12px;border:1px solid #6f91974a;border-radius:6px;background:#fffffff5;box-shadow:0 8px 24px #18334a12;color:#243d49;font-size:11px;white-space:nowrap;will-change:transform}
-.h1-tooltip[data-visible=true]{opacity:1}
-.h1-tooltip small{display:block;margin-bottom:4px;color:#5d7783;font-size:8px;letter-spacing:.13em;text-transform:uppercase}
-.h1-inspector{max-height:calc(100% - 195px);overflow:auto;scrollbar-width:thin;scrollbar-color:#bbcbd1 transparent;position:absolute;z-index:4;right:30px;top:88px;width:270px;padding:19px;border:1px solid var(--h1-line);border-radius:10px;background:rgba(255,255,255,.95);box-shadow:0 16px 50px #18334a12;backdrop-filter:blur(20px);animation:h1-enter .23s ease both}
-.h1-inspector-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.h1-eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:.13em;color:#3e707b}
-.h1-close{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;border:0;border-radius:5px;background:transparent;color:#5c7180!important}
-.h1-close:hover{background:#29435309;color:#223e4b!important}
-.h1-inspector h2{color:var(--h1-ink);font-size:19px;line-height:1.25;font-weight:500;letter-spacing:-.035em;margin:0 0 12px}
-.h1-inspector p{font-size:12px;line-height:1.65;color:#586b77;margin:0 0 20px}
-.h1-inspector dl{margin:0;border-top:1px solid var(--h1-line);padding-top:14px;display:grid;gap:13px}
-.h1-inspector dt{font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:#667c88;margin-bottom:5px}
-.h1-inspector dd{font-size:11px;line-height:1.5;color:#354e5d;margin:0}
-.h1-focus{margin-top:20px;display:flex;justify-content:center;align-items:center;gap:9px;width:100%;min-height:37px;border:1px solid #65858d4d;border-radius:5px;background:#edf3f3;color:#2a606a!important;font-size:10px!important}
-.h1-focus:hover{background:#e1edee}
-.h1-catalog{position:absolute;top:78px;right:30px;width:290px;max-height:calc(100% - 192px);overflow:auto;z-index:7;padding:8px;background:#fffffff5;border:1px solid #6e89943b;border-radius:9px;box-shadow:0 16px 50px #18334a1c;backdrop-filter:blur(20px);scrollbar-width:thin;scrollbar-color:#b6c4cb transparent;animation:h1-enter .17s ease both}
-.h1-catalog-heading{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 9px 9px;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#526c7a}
-.h1-part-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 10px;border:1px solid transparent;border-radius:5px;background:transparent;text-align:left;font-size:11px!important;color:#3c5564!important}
-.h1-part-option:hover,.h1-part-option[aria-pressed=true]{background:#edf4f4;border-color:#729aa338;color:#245f69!important}
-.h1-part-option span small{display:block;color:#6a7e8a;font-size:8px;letter-spacing:.05em;margin-top:4px}
-.h1-part-option svg{color:#6b8592;flex-shrink:0}
-.h1-error,.h1-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;color:#4c6472;font-size:12px;z-index:3;text-align:center;padding:32px;background:radial-gradient(ellipse at center,#ffffff,#f3f6f8 70%)}
-.h1-loading{background:transparent;pointer-events:none;color:#586f7d;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-.h1-loading:before{content:'';width:25px;height:25px;border:1px solid #82a2aa40;border-top-color:#4b7c87;border-radius:50%;animation:h1-spin 1s linear infinite}
-.h1-error button{border:1px solid var(--h1-line);border-radius:5px;background:#eaf0f3;padding:10px 15px;font-size:11px}
-.h1-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@keyframes h1-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@keyframes h1-spin{to{transform:rotate(360deg)}}
-@media(min-width:1600px){.h1-title{left:48px;top:40px}.h1-top-actions{right:42px;top:41px}.h1-inspector{right:42px;top:100px}.h1-presets{left:48px;top:142px}.h1-axis{left:48px}.h1-catalog{right:42px;top:88px}}
-@media(max-width:1000px){.h1-playground[data-inspecting=true] .h1-canvas{right:272px}.h1-inspector{right:18px;width:245px;padding:17px}.h1-title{left:24px}.h1-top-actions{right:18px}.h1-presets{left:24px}.h1-axis{left:24px}.h1-catalog{right:18px}.h1-control{padding:0 10px;gap:7px}}
-@media(max-width:700px){.h1-playground{height:calc(100svh - var(--ikirere-header-height,64px));min-height:620px}.h1-title{top:24px;left:20px}.h1-title h1{color:var(--h1-ink);font-size:29px;margin-bottom:9px}.h1-designation{font-size:8px;gap:8px}.h1-concept{font-size:7px}.h1-top-actions{top:26px;right:16px}.h1-pill{width:38px;height:36px;padding:0;justify-content:center}.h1-pill>span{display:none}.h1-presets{top:105px;left:17px}.h1-axis{left:22px;bottom:104px;font-size:8px}.h1-toolbar-wrap{bottom:18px;left:10px;right:10px;gap:10px}.h1-toolbar{padding:5px;gap:2px;border-radius:10px;max-width:100%;width:auto}.h1-control{flex-direction:column;gap:5px;min-width:46px;min-height:48px;padding:6px 8px;font-size:8px!important;border-radius:6px}.h1-control svg{width:17px;height:17px}.h1-control.h1-icon-only{padding:6px 8px}.h1-control.h1-icon-only span{display:block}.h1-divider{height:30px;margin:0 1px}.h1-instruction{font-size:8px;gap:7px}.h1-playground[data-inspecting=true] .h1-canvas{right:0;bottom:205px}.h1-inspector{top:auto;right:16px;left:16px;bottom:109px;width:auto;padding:14px 16px;border-radius:8px;max-height:195px;overflow:auto}.h1-inspector-head{margin-bottom:7px}.h1-inspector h2{color:var(--h1-ink);font-size:17px;margin-bottom:7px;padding-right:32px}.h1-inspector .h1-close{position:absolute;right:11px;top:11px}.h1-inspector p{font-size:11px;line-height:1.5;margin:0 0 10px;max-width:92%}.h1-inspector dl{grid-template-columns:1fr 1fr;gap:12px;padding-top:10px}.h1-inspector dt{font-size:7px}.h1-inspector dd{font-size:9px}.h1-focus{position:absolute;right:16px;top:44px;width:29px;height:29px;min-height:29px;margin:0}.h1-focus span{display:none}.h1-playground[data-inspecting=true] .h1-axis{display:none}.h1-catalog{top:74px;right:16px;width:min(290px,calc(100% - 32px));max-height:calc(100% - 180px)}}
-@media(max-width:380px){.h1-control{min-width:40px;padding:6px 6px}.h1-control.h1-icon-only{padding:6px}.h1-divider{margin:0}.h1-toolbar{gap:0}.h1-designation{letter-spacing:.08em}}
-@media(max-height:640px) and (min-width:701px){.h1-playground{min-height:490px}.h1-inspector{max-height:calc(100% - 190px);overflow:auto}.h1-title{top:21px}.h1-title h1{color:var(--h1-ink);font-size:30px}.h1-presets{top:105px}.h1-top-actions{top:23px}.h1-toolbar-wrap{bottom:17px}}
-@media(prefers-reduced-motion:reduce){.h1-playground *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-.h1-parent{display:flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;color:#4b7681!important;font-size:10px!important}
-.h1-parent svg{transform:rotate(180deg)}
-.h1-parent:hover{color:#204e5a!important}
-.h1-subparts{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 17px}
-.h1-subparts button{padding:6px 8px;border:1px solid #ccd9de;border-radius:4px;background:#f6f9fa;color:#526d7b!important;font-size:9px!important;line-height:1.2}
-.h1-subparts button:hover,.h1-subparts button[aria-pressed=true]{background:#e6f0f0;border-color:#9bbbc2;color:#245e66!important}
-@media(max-width:700px){.h1-subparts{gap:4px;margin-bottom:11px}.h1-subparts button{padding:5px 7px;font-size:8px!important}}
-`
-
 export default function Hardware() {
-  usePageSEO({ title: 'Horizon-1 Spacecraft Platform', description: "Horizon-1 is Ikirere's spacecraft platform for validating mission software, autonomous operations and integrated spacecraft systems in flight.", path: '/hardware' })
   const [exploded, setExploded] = useState(false)
   const [deployed, setDeployed] = useState(true)
   const [rotating, setRotating] = useState(false)
+  // The wheel scrolls the page until the visitor has taken hold of the model.
+  const [holding, setHolding] = useState(false)
   const [paused, setPaused] = useState(false)
   const [selected, setSelected] = useState<PartId | null>(null)
   const [hovered, setHovered] = useState<PartId | null>(null)
   const [catalogOpen, setCatalogOpen] = useState(false)
   const [active, setActive] = useState(true)
   const [ready, setReady] = useState(false)
+  const [drawing, setDrawing] = useDrawing()
   const [contextLost, setContextLost] = useState(false)
   const [generation, setGeneration] = useState(0)
   const [resetVersion, setResetVersion] = useState(0)
@@ -1272,7 +1210,7 @@ export default function Hardware() {
   const tooltipPoint = useRef({ x: 0, y: 0 })
   const keyboardSelection = useRef(false)
   const invalidateScene = useRef<() => void>(() => undefined)
-  const status = paused ? 'Motion paused' : exploded ? 'Exploded assembly' : 'Assembled'
+  const status = paused ? 'Motion paused' : exploded ? 'Taken apart' : 'Assembled'
 
   const requestCamera = useCallback((mode: CameraCommand['mode'], part?: PartId) => {
     setCommand(current => ({ serial: current.serial + 1, mode, part }))
@@ -1412,33 +1350,36 @@ export default function Hardware() {
     parts.current.clear()
     resetAll()
   }, [resetAll])
-  const fallback = <ViewportFallback onShown={onReady} onRetry={retry} />
+  const lost = <StillModel>The model could not be drawn, so this is a picture of it. <button type="button" className="link" onClick={retry}>Try again</button></StillModel>
+  const still = drawing === 'never' || drawing === 'slowly' || contextLost
 
-  return <section ref={container} className="h1-playground" aria-label="Horizon-1 spacecraft playground"
+  return <><section ref={container} className="h1-playground bench" aria-label="Horizon-1 in three dimensions"
     data-inspecting={Boolean(selected)}>
-    <style>{CSS}</style>
     <div className="h1-stage" aria-hidden="true" />
     <div className="h1-title">
-      <h1>Horizon-1</h1>
-      <div className="h1-designation"><span>12U XL Flat-Sat</span><span className="h1-concept">Concept</span></div>
+      <h1 className="heading">Horizon-1</h1>
+      <p className="text-ink-2">12U XL flat-sat concept</p>
+      {!still && <div className="h1-presets" role="group" aria-label="Camera views">
+        <button type="button" onClick={resetView}>Isometric</button>
+        <button type="button" onClick={() => { setPaused(false); setRotating(false); requestCamera('top') }}>Zenith</button>
+        <button type="button" onClick={() => { setPaused(false); setRotating(false); requestCamera('nadir') }}>Nadir</button>
+      </div>}
     </div>
 
     <div className="h1-top-actions">
-      <button ref={catalogButton} type="button" className="h1-pill" aria-expanded={catalogOpen} aria-controls="h1-component-list"
-        aria-label="Browse spacecraft components" onClick={() => { setCatalogOpen(value => !value); clearHover() }}>
-        <Icon name="parts" size={16} /><span>Components</span><span className="h1-count">{ASSEMBLY_IDS.length.toString().padStart(2, '0')}</span>
+      <button ref={catalogButton} type="button" className="button compact" aria-expanded={catalogOpen} aria-controls="h1-component-list"
+        onClick={() => { setCatalogOpen(value => !value); clearHover() }}>
+        <Icon name="parts" size={17} /><span>{ASSEMBLY_IDS.length} components</span>
       </button>
     </div>
 
-    <div className="h1-presets" role="group" aria-label="Camera views">
-      <button type="button" onClick={resetView} title="Isometric view">ISO</button><span aria-hidden="true" />
-      <button type="button" onClick={() => { setPaused(false); setRotating(false); requestCamera('top') }} title="View zenith deck">Zenith</button>
-      <button type="button" onClick={() => { setPaused(false); setRotating(false); requestCamera('nadir') }} title="View payload-facing side">Nadir</button>
-    </div>
 
-    <div className="h1-canvas" style={{ cursor: hovered ? 'pointer' : 'grab' }} onPointerLeave={clearHover}>
-      <ViewportBoundary key={generation} fallback={fallback}>
-        {contextLost ? fallback : <Canvas shadows frameloop="demand" dpr={[1, 1.75]} fallback={fallback}
+    <div className="h1-canvas" style={{ cursor: hovered ? 'pointer' : 'grab' }} onPointerDown={() => setHolding(true)} onPointerLeave={() => { setHolding(false); clearHover() }}>
+      <ViewportBoundary key={generation} fallback={lost}>
+        {contextLost ? lost
+          : drawing === 'never' ? <StillModel>Your browser cannot draw the model, so this is a picture of it.</StillModel>
+          : drawing === 'slowly' ? <StillModel>This computer would draw the model slowly, so this is a picture of it. <button type="button" className="link" onClick={() => setDrawing('well')}>Draw the model</button></StillModel>
+          : drawing && <Canvas shadows="percentage" frameloop="demand" dpr={[1, 1.75]}
           camera={{ position: [1.03, 0.81, 1.19], fov: 36, near: 0.005, far: 60 }}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false }}
           onCreated={({ gl, invalidate }) => {
@@ -1446,9 +1387,8 @@ export default function Hardware() {
             gl.setClearColor('#f5f7f9', 0)
             gl.toneMapping = THREE.ACESFilmicToneMapping
             gl.toneMappingExposure = 1.05
-            gl.shadowMap.type = THREE.PCFSoftShadowMap
-            gl.domElement.setAttribute('aria-label', 'Interactive Horizon-1 spacecraft. Drag to orbit, scroll to zoom, or use Components to inspect a part.')
-            gl.domElement.setAttribute('tabindex', '0')
+            gl.shadowMap.type = THREE.PCFShadowMap
+            gl.domElement.setAttribute('aria-label', 'The Horizon-1 spacecraft in three dimensions. The buttons on this page turn it, open it and show each part.')
             gl.domElement.setAttribute('role', 'img')
           }}
           onPointerMissed={e => { if (e.button === 0) { selectPart(null); clearHover() } }}>
@@ -1460,7 +1400,7 @@ export default function Hardware() {
               interactionRef={interacting} cameraMovingRef={cameraMoving} resetVersion={resetVersion} />
             <OrbitControls ref={controls} makeDefault enableDamping dampingFactor={0.09} enablePan={false}
               minDistance={0.1} maxDistance={20} minPolarAngle={0.035} maxPolarAngle={Math.PI - 0.035}
-              rotateSpeed={0.62} zoomSpeed={0.75} enableZoom
+              rotateSpeed={0.62} zoomSpeed={0.75} enableZoom={holding}
               onStart={() => { interacting.current = true; cancelCamera.current = true; cameraMoving.current = false; clearHover() }}
               onEnd={() => { interacting.current = false; invalidateScene.current() }} />
             <CameraDirector controls={controls} root={model} parts={parts} pose={pose} command={command}
@@ -1470,53 +1410,75 @@ export default function Hardware() {
           </Suspense>
         </Canvas>}
       </ViewportBoundary>
-      {!ready && !contextLost && <div className="h1-loading" role="status">Preparing spacecraft</div>}
+      {!ready && !still && <div className="h1-loading" role="status">Assembling the spacecraft</div>}
+      <noscript><div className="h1-still"><Still /></div></noscript>
     </div>
 
-    <div className="h1-axis" aria-hidden="true"><i /><span>{status}</span></div>
 
-    {catalogOpen && <div ref={catalog} id="h1-component-list" className="h1-catalog" role="region" aria-label="Spacecraft components">
-      <div className="h1-catalog-heading"><span>Assembly index</span><button type="button" className="h1-close" aria-label="Close component list" onClick={() => { setCatalogOpen(false); catalogButton.current?.focus() }}><Icon name="close" size={14} /></button></div>
+    {catalogOpen && <div ref={catalog} id="h1-component-list" className="h1-catalog h1-panel" role="region" aria-label="Spacecraft components">
+      <div className="h1-catalog-heading"><span>Components</span><button type="button" className="h1-close" aria-label="Close component list" onClick={() => { setCatalogOpen(false); catalogButton.current?.focus() }}><Icon name="close" size={14} /></button></div>
       {ASSEMBLY_IDS.map(id => <button key={id} type="button" data-part-option className="h1-part-option" aria-pressed={selected === id || Boolean(selected && PARTS[selected].parent === id)}
         onClick={e => { keyboardSelection.current = e.detail === 0; selectPart(id) }}>
-        <span>{PARTS[id].name}<small>{PARTS[id].category}</small></span><Icon name="chevron" size={13} />
+        {PARTS[id].name}<small>{PARTS[id].category}</small>
       </button>)}
     </div>}
 
-    {selected && <aside className="h1-inspector" aria-labelledby="h1-part-title" key={selected}>
+    {selected && <aside className="h1-inspector h1-panel" aria-labelledby="h1-part-title" key={selected}>
       <div className="h1-inspector-head">
         {PARTS[selected].parent ? <button type="button" className="h1-parent" onClick={e => { keyboardSelection.current = e.detail === 0; selectPart(PARTS[selected].parent!) }}>
           <Icon name="chevron" size={11} />Flight computer
-        </button> : <span className="h1-eyebrow">{PARTS[selected].category}</span>}
+        </button> : <span>{PARTS[selected].category}</span>}
         <button ref={inspectorClose} type="button" className="h1-close" aria-label="Close component inspector" onClick={() => closeInspector(true)}><Icon name="close" size={16} /></button>
       </div>
-      <h2 id="h1-part-title">{PARTS[selected].name}</h2>
+      <h2 id="h1-part-title" className="title">{PARTS[selected].name}</h2>
       <p>{PARTS[selected].role}</p>
       {(selected === 'patch' || PARTS[selected].parent === 'patch') && <div className="h1-subparts" role="group" aria-label="Flight computer subcomponents">
         {OBC_PARTS.map(id => <button key={id} type="button" aria-pressed={id === selected} title={PARTS[id].name}
           onClick={e => { keyboardSelection.current = e.detail === 0; selectPart(id) }}>{PARTS[id].shortName}</button>)}
       </div>}
       <dl><div><dt>Function</dt><dd>{PARTS[selected].function}</dd></div><div><dt>Interface</dt><dd>{PARTS[selected].interface}</dd></div></dl>
-      <button type="button" className="h1-focus" onClick={focusPart} aria-label={`Focus on ${PARTS[selected].name}`} title="Focus component"><Icon name="focus" size={14} /><span>Focus component</span></button>
+      <button type="button" className="button compact" onClick={focusPart}>Look closer</button>
     </aside>}
 
-    <div className="h1-toolbar-wrap">
-      <div className="h1-toolbar" role="group" aria-label="Spacecraft controls">
-        <ControlButton icon="explode" label={exploded ? 'Assemble' : 'Explode'} title={exploded ? 'Assemble spacecraft' : 'Explode spacecraft'} pressed={exploded} onClick={toggleExplode} />
-        <ControlButton icon="arrays" label={deployed ? 'Stow' : 'Deploy'} title={deployed ? 'Stow solar arrays' : 'Deploy solar arrays'} pressed={!deployed} onClick={toggleArrays} />
+    {!still && <div className="h1-toolbar-wrap">
+      <div className="h1-toolbar h1-panel" role="group" aria-label="Spacecraft controls">
+        <ControlButton icon="explode" label={exploded ? 'Close' : 'Open'} title={exploded ? 'Close the spacecraft' : 'Open the spacecraft and separate its parts'} pressed={exploded} onClick={toggleExplode} />
+        <ControlButton icon="arrays" label={deployed ? 'Stow' : 'Deploy'} title={deployed ? 'Stow the solar arrays' : 'Deploy the solar arrays'} pressed={!deployed} onClick={toggleArrays} />
         <span className="h1-divider" aria-hidden="true" />
-        <ControlButton icon="orbit" label="Orbit" title={rotating ? 'Turn off automatic rotation' : 'Turn on automatic rotation'} pressed={rotating} onClick={() => { setRotating(value => !value); setPaused(false); if (!rotating) requestCamera('fit'); clearHover() }} />
-        <ControlButton icon={paused ? 'play' : 'pause'} label={paused ? 'Resume' : 'Stop'} title={paused ? 'Resume automatic motion' : 'Stop all automatic motion'} pressed={paused} onClick={() => { setPaused(value => !value); clearHover() }} className="h1-stop" />
+        <ControlButton icon="orbit" label="Turn" title={rotating ? 'Turn off automatic rotation' : 'Turn on automatic rotation'} pressed={rotating} onClick={() => { setRotating(value => !value); setPaused(false); if (!rotating) requestCamera('fit'); clearHover() }} />
+        <ControlButton icon={paused ? 'play' : 'pause'} label={paused ? 'Resume' : 'Stop'} title={paused ? 'Resume automatic motion' : 'Stop all automatic motion'} pressed={paused} onClick={() => { setPaused(value => !value); clearHover() }} />
         <span className="h1-divider" aria-hidden="true" />
-        <ControlButton icon="view" label="View" title="Reset camera view" onClick={resetView} className="h1-icon-only" />
-        <ControlButton icon="reset" label="Reset" title="Reset spacecraft and view" onClick={resetAll} className="h1-icon-only" />
+        <ControlButton icon="view" label="Recentre" title="Recentre the view" onClick={resetView} />
+        <ControlButton icon="reset" label="Reset" title="Reset the spacecraft and the view" onClick={resetAll} />
       </div>
-      <p className="h1-instruction"><span>Drag to orbit</span><b aria-hidden="true">·</b><span>Scroll to zoom</span><b aria-hidden="true">·</b><span>Select to inspect</span></p>
-    </div>
+      <p className="note">Drag to turn it. Select a part to see what it does.</p>
+    </div>}
 
-    <div ref={tooltip} className="h1-tooltip" data-visible="false" aria-hidden="true">
+    <div ref={tooltip} className="h1-tooltip h1-panel" data-visible="false" aria-hidden="true">
       {hovered && <><small>{PARTS[hovered].category}</small>{PARTS[hovered].name}</>}
     </div>
-    <span className="h1-sr-only" role="status" aria-live="polite">{selected ? `${PARTS[selected].name} selected. ${PARTS[selected].role}` : `${status}. Solar arrays ${deployed ? 'deploying or deployed' : 'stowing or stowed'}.`}</span>
+    <span className="sr-only" role="status" aria-live="polite">{selected ? `${PARTS[selected].name} selected. ${PARTS[selected].role}` : `${status}. Solar arrays ${deployed ? 'deploying or deployed' : 'stowing or stowed'}.`}</span>
   </section>
+
+  <section className="bench sheet band" aria-labelledby="concept">
+    <div className="wrap grid gap-x-16 gap-y-14 lg:grid-cols-[1fr_1.7fr]">
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <h2 id="concept" className="heading">The hardware this software is for.</h2>
+        <p className="mt-6 max-w-[34em] text-ink-2">Horizon-1 is our concept for a multipurpose spacecraft: the kind of platform IkirereSim models and IkirereMesh is being designed to operate. It is a concept, not released engineering data, so it makes no claim about mass, power or pointing.</p>
+        <dl className="rows mt-9 max-w-[30rem]">
+          <div className="flex justify-between gap-6 py-3"><dt className="text-ink-2">Body</dt><dd className="figure">400 × 400 × 100 mm</dd></div>
+          <div className="flex justify-between gap-4 py-3"><dt className="text-ink-2">Each solar wing</dt><dd className="figure text-right">1,000 mm, in three leaves</dd></div>
+          <div className="flex justify-between gap-6 py-3"><dt className="text-ink-2">Tip to tip, deployed</dt><dd className="figure">2.4 m</dd></div>
+        </dl>
+      </div>
+      <div className="h1-parts rows">
+        {ASSEMBLY_IDS.map(id => <button key={id} type="button" onClick={() => { selectPart(id); container.current?.scrollIntoView({ block: 'start', behavior: lessMotion() ? 'instant' : 'smooth' }) }}>
+          <span><span className="title block">{PARTS[id].name}</span><span className="small text-ink-3">{PARTS[id].category}</span></span>
+          <span className="text-ink-2">{PARTS[id].role}</span>
+        </button>)}
+      </div>
+    </div>
+  </section>
+
+  <Closing title="Simulate before you manufacture." to="/systems" action="Explore IkirereSim">Horizon-1 is where we are going. IkirereSim is what you can work with today.</Closing></>
 }

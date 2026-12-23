@@ -1,61 +1,54 @@
 import { Link } from 'react-router'
+import { COMPANY } from '../site'
 import Logo from './Logo'
 
-const cols = [
-  { h: 'Product & roadmap', links: [
-    { l: 'IkirereSim', to: '/systems#sim' },
-    { l: 'IkirereOrbit', to: '/systems#orbit' },
-    { l: 'IkirereMesh', to: '/systems#mesh' },
-    { l: 'Horizon-1 Spacecraft', to: '/hardware' },
-  ]},
-  { h: 'Capabilities', links: [
-    { l: 'Mission Validation', to: '/systems#sim' },
-    { l: 'Space Domain Awareness', to: '/systems#orbit' },
-    { l: 'Autonomy Research', to: '/systems#mesh' },
-    { l: 'Orbital Infrastructure', to: '/about#vision' },
-  ]},
-  { h: 'Company', links: [
-    { l: 'About', to: '/about' },
-    { l: 'Research', to: '/research' },
-    { l: 'Careers', to: '/careers' },
-    { l: 'Updates', to: '/updates' },
-    { l: 'Contact', to: '/contact' },
-  ]},
+const COLUMNS = [
+  { heading: 'Products', links: [
+    { label: 'IkirereSim', to: '/systems' },
+    { label: 'Model evidence', to: '/evidence' },
+    { label: 'IkirereOrbit', to: '/systems#orbit' },
+    { label: 'IkirereMesh', to: '/systems#mesh' },
+    { label: 'Horizon-1 concept', to: '/hardware' },
+  ] },
+  { heading: 'Company', links: [
+    { label: 'About', to: '/about' },
+    { label: 'Research', to: '/research' },
+    { label: 'Careers', to: '/careers' },
+    { label: 'Updates', to: '/updates' },
+    { label: 'Contact', to: '/contact' },
+  ] },
 ]
+
+const LINK = 'small text-ink-2 transition-colors hover:text-ink'
 
 export default function Footer() {
   return (
-    <footer className="bg-space text-white">
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2">
-        <div className="px-6 md:px-12 py-8 md:border-r border-white/15 border-b">
-          <Logo light />
+    <footer className="night border-t border-line">
+      <div className="wrap grid grid-cols-2 gap-x-8 gap-y-12 py-16 md:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
+        <div className="col-span-2 md:col-span-1">
+          <Logo />
+          <p className="motto mt-6">That all humanity succeeds.</p>
         </div>
-        <div className="px-6 md:px-12 py-8 border-b border-white/15 flex items-center gap-6">
-          <span className="text-[15px] text-white/85">Follow the work</span>
-          <a href="https://www.linkedin.com/company/ikirere-orbital-labs" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="opacity-80 hover:opacity-100">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-          </a>
-          <a href="https://orbit.ikirere.com" target="_blank" rel="noopener noreferrer" className="mono text-[11px] text-white/70 hover:text-white flex items-center gap-2">
-            <span className="live-dot" /> orbit.ikirere.com
-          </a>
+        {COLUMNS.map(({ heading, links }) => (
+          <nav key={heading} aria-label={heading}>
+            <h2 className="small text-ink-3">{heading}</h2>
+            <ul className="mt-3 space-y-2">
+              {links.map(({ label, to }) => <li key={to}><Link to={to} className={LINK}>{label}</Link></li>)}
+            </ul>
+          </nav>
+        ))}
+        <div className="col-span-2 md:col-span-1">
+          <h2 className="small text-ink-3">Reach us</h2>
+          <ul className="mt-3 space-y-2">
+            <li><a className={LINK} href="mailto:contact@ikirere.com">contact@ikirere.com</a></li>
+            <li><a className={LINK} href="https://www.linkedin.com/company/ikirere-orbital-labs" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a className={LINK} href="https://orbit.ikirere.com" target="_blank" rel="noopener noreferrer">orbit.ikirere.com</a></li>
+          </ul>
         </div>
-        <div className="px-6 md:px-12 py-10 md:border-r border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-8">
-          {cols.map(c => (
-            <div key={c.h}>
-              <p className="text-[15px] mb-3">{c.h}</p>
-              <ul className="space-y-1.5">
-                {c.links.map(x => <li key={x.l}><Link to={x.to} className="text-[15px] text-white/55 hover:text-white transition-colors">{x.l}</Link></li>)}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <div className="px-6 md:px-12 py-10 flex flex-col gap-5">
-          <p className="text-[15px] text-white/90 max-w-[46ch]">IkirereSim: the mission validation sandbox for satellite builders.</p>
-          <p className="text-[15px] text-white/90">
-            <a href="mailto:contact@ikirere.com" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">contact@ikirere.com</a>
-          </p>
-          <p className="text-[14px] text-white/50 mt-auto">© 2027 Ikirere Orbital Labs, Inc. All rights reserved.</p>
-        </div>
+      </div>
+      <div className="wrap note flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-line py-6">
+        <p>© {__BUILD_YEAR__} {COMPANY}</p>
+        <p>IkirereSim is engineering software. It supports, and does not replace, verification for flight.</p>
       </div>
     </footer>
   )

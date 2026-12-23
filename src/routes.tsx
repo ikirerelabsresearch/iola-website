@@ -1,19 +1,35 @@
-import Home from './pages/Home'
-import About from './pages/About'
-import Research from './pages/Research'
-import Careers from './pages/Careers'
-import Updates from './pages/Updates'
-import Contact from './pages/Contact'
-import Systems from './pages/Systems'
+/**
+ * The site's pages. Each is its own file in the build, so a visitor to one page does not download the others, and the 3D
+ * library is only fetched by the page that needs it. A page is loaded before it is first rendered, both when the site is
+ * built and when the browser takes it over, so what the server wrote and what React expects are the same.
+ */
+import { use, type ComponentType } from 'react'
 
-export const ssgRoutes = [
-  { path: '/',         element: <Home /> },
-  { path: '/systems',  element: <Systems /> },
-  { path: '/about',    element: <About /> },
-  { path: '/research', element: <Research /> },
-  { path: '/careers',  element: <Careers /> },
-  { path: '/updates',  element: <Updates /> },
-  { path: '/contact',  element: <Contact /> },
+function page(load: () => Promise<{ default: ComponentType }>) {
+  let Ready: ComponentType | null = null
+  let pending: Promise<void> | null = null
+  const preload = () => (pending ??= load().then(module => { Ready = module.default }))
+  const Page = () => {
+    if (!Ready) use(preload())
+    return Ready ? <Ready /> : null
+  }
+  return { preload, Page }
+}
+
+export const routes = [
+  { path: '/', ...page(() => import('./pages/Home')) },
+  { path: '/systems', ...page(() => import('./pages/Systems')) },
+  { path: '/evidence', ...page(() => import('./pages/Evidence')) },
+  { path: '/about', ...page(() => import('./pages/About')) },
+  { path: '/research', ...page(() => import('./pages/Research')) },
+  { path: '/careers', ...page(() => import('./pages/Careers')) },
+  { path: '/updates', ...page(() => import('./pages/Updates')) },
+  { path: '/contact', ...page(() => import('./pages/Contact')) },
+  { path: '/hardware', ...page(() => import('./pages/Hardware')) },
 ]
+export const notFound = page(() => import('./pages/NotFound'))
 
-export const ssgPaths = ssgRoutes.map(r => r.path)
+export const preload = (href: string) => {
+  const path = href.split(/[?#]/)[0]
+  return (routes.find(r => r.path === (path.length > 1 ? path.replace(/\/+$/, '') : path)) ?? notFound).preload()
+}

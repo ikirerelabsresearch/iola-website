@@ -1,0 +1,5 @@
+/* The four steps, one after another down one sheet, parted by a hairline. */
+.step { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
+.step + .step { position: relative; }
+.step + .step::before { content: ''; position: absolute; top: 0; inset-inline: clamp(1.25rem, 4vw, 3.5rem); border-top: 1px solid var(--line); }
+.step .heading { scroll-margin-top: 7rem; }

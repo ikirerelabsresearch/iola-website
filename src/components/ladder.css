@@ -1,0 +1,21 @@
+/* The evidence ladder: five rungs, strongest at the top. */
+.ladder li { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1.25rem; align-items: center; padding-block: .95rem; }
+.ladder .name { font-weight: 500; }
+.ladder .count { grid-row: 1; grid-column: 2; font-size: 1.3rem; font-weight: 500; line-height: 1; text-align: right; }
+.ladder .squares { grid-column: 1 / -1; display: flex; flex-wrap: wrap; min-height: 11px; }
+.ladder .squares a { width: min(14px, 100% / 22); aspect-ratio: 1; padding: 0 3px 3px 0; background: var(--tone) content-box; }
+.ladder .squares a[data-over] { background: var(--ink) content-box; }
+.ladder .means { grid-column: 1 / -1; }
+.ladder [data-level='reference'] { --tone: var(--ok); }
+.ladder [data-level='analytical'] { --tone: var(--signal); }
+.ladder [data-level='unverified'] { --tone: color-mix(in oklab, var(--ink) 38%, transparent); }
+.ladder [data-level='hardware'], .ladder [data-level='flight'] { color: var(--ink-3); }
+.ladder [data-level='hardware'] .squares, .ladder [data-level='flight'] .squares { display: none; }
+
+@media (min-width: 48rem) {
+  .ladder li { grid-template-columns: 11.5rem 1fr 2rem; gap: .35rem 1.25rem; }
+  .ladder .squares { grid-column: 2; grid-row: 1; }
+  .ladder .count { grid-column: 3; }
+  .ladder .squares a { width: min(20px, 100% / 22); padding: 0 4px 4px 0; }
+  .ladder .means { grid-column: 2; }
+}

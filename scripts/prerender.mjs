@@ -1,83 +1,41 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
-import { resolve, dirname } from 'node:path'
+/**
+ * Writes every page out as HTML, so that a visitor, a search engine or a link preview gets the whole page before any script runs.
+ * A page that cannot be rendered stops the build: a site with a hole in it should not go live.
+ */
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-const __dirname = dirname(fileURLToPath(import.meta.url))
-const distPath = resolve(__dirname, '../dist')
-const serverPath = resolve(distPath, 'server/entry-server.js')
-const templatePath = resolve(distPath, 'index.html')
+const dist = resolve(dirname(fileURLToPath(import.meta.url)), '../dist')
+const { ADDRESSES, documents, headFor, PAGES, render } = await import(pathToFileURL(resolve(dist, 'server/entry-server.js')).href)
+const template = readFileSync(resolve(dist, 'index.html'), 'utf-8')
+const manifest = JSON.parse(readFileSync(resolve(dist, '.vite/manifest.json'), 'utf-8'))
 
-const pageMeta = {
-  '/':         { title: 'Ikirere — Mission Validation for Satellite Builders', desc: 'IkirereSim is the mission validation sandbox for satellite builders. Evaluate spacecraft and mission concepts before detailed engineering and manufacturing.' },
-  '/systems':  { title: 'IkirereSim — Ikirere', desc: 'Explore IkirereSim, the mission validation sandbox for satellite builders, and our longer-term orbital systems research.' },
-  '/about':    { title: 'About — Ikirere', desc: 'Ikirere Orbital Labs builds mission validation software for satellite builders, with long-term research in autonomous spacecraft systems.' },
-  '/research': { title: 'Research — Ikirere', desc: 'Ikirere investigates the engineering problems that determine how spacecraft are designed, operated and trusted with increasing autonomy.' },
-  '/careers':  { title: 'Careers — Ikirere', desc: 'Ikirere works across spacecraft engineering, software, orbital mechanics, autonomy, simulation and mission operations.' },
-  '/updates':  { title: 'Updates — Ikirere', desc: 'Engineering milestones, research progress, partnerships and company developments from Ikirere.' },
-  '/contact':  { title: 'Contact — Ikirere', desc: 'Request an IkirereSim evaluation, discuss research collaboration or contact the founding team.' },
+// The text face is asked for at once, not after the style sheet has been read.
+const face = readdirSync(resolve(dist, 'assets')).find(f => /^inter-tight-latin-wght-normal.*\.woff2$/.test(f))
+const base = /(?:src|href)="([^"]*)assets\//.exec(template)[1]
+
+/** Each page's own script, fetched alongside the main one instead of after it. */
+function scriptsFor(path) {
+  const name = path === '/' ? 'Home' : path === '/404' ? 'NotFound' : path[1].toUpperCase() + path.slice(2)
+  const files = new Set(), visit = key => { const chunk = manifest[key]; if (!chunk || chunk.isEntry || files.has(chunk.file)) return; files.add(chunk.file); chunk.imports?.forEach(visit) }
+  visit(`src/pages/${name}.tsx`)
+  if (!files.size) throw new Error(`No script was built for ${path}`)
+  return [...files].map(f => `<link rel="modulepreload" crossorigin href="${base}${f}" />`)
 }
 
-async function prerender() {
-  console.log('[prerender] Loading server bundle…')
-  const { render } = await import(pathToFileURL(serverPath).href)
+const missing = [...ADDRESSES.filter(a => !(a in PAGES)).map(a => `${a} is missing from src/site.ts`), ...Object.keys(PAGES).filter(a => !ADDRESSES.includes(a)).map(a => `${a} is missing from src/routes.tsx`)]
+if (missing.length) throw new Error(missing.join('\n'))
 
-  const template = readFileSync(templatePath, 'utf-8')
-
-  for (const [path, meta] of Object.entries(pageMeta)) {
-    console.log(`[prerender] Rendering ${path}`)
-
-    let html
-    try {
-      html = render(path)
-    } catch (err) {
-      console.warn(`[prerender] Failed to render ${path}, skipping:`, err.message)
-      continue
-    }
-
-    let page = template
-      .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
-      .replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
-      .replace(/content="Ikirere — Mission Validation for Satellite Builders"/g, `content="${meta.title}"`)
-
-    // Update meta description
-    page = page.replace(
-      /(<meta name="description" content=")[^"]*(")/,
-      `$1${meta.desc}$2`
-    )
-    // Update OG description
-    page = page.replace(
-      /(<meta property="og:description" content=")[^"]*(")/,
-      `$1${meta.desc}$2`
-    )
-    // Update Twitter description
-    page = page.replace(
-      /(<meta name="twitter:description" content=")[^"]*(")/,
-      `$1${meta.desc}$2`
-    )
-    // Update canonical URL
-    page = page.replace(
-      /(<link rel="canonical" href=")[^"]*(")/,
-      `$1https://ikirere.com${path === '/' ? '/' : path}$2`
-    )
-    // Update og:url
-    page = page.replace(
-      /(<meta property="og:url" content=")[^"]*(")/,
-      `$1https://ikirere.com${path === '/' ? '/' : path}$2`
-    )
-
-    const outDir = path === '/'
-      ? distPath
-      : resolve(distPath, path.slice(1))
-
-    if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true })
-    writeFileSync(resolve(outDir, 'index.html'), page)
-    console.log(`[prerender] Wrote ${path === '/' ? '/index.html' : `/${path.slice(1)}/index.html`}`)
-  }
-
-  console.log('[prerender] Done — all routes pre-rendered.')
+for (const path of [...Object.keys(PAGES), '/404']) {
+  const html = await render(path)
+  const extra = [`<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/${face}" />`, ...scriptsFor(path)]
+  const page = template
+    .replace('<!--head-->', () => [headFor(path), ...extra].join('\n    '))
+    .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`)
+  const file = path === '/404' ? '404.html' : `${path.slice(1)}/index.html`.replace(/^\//, '')
+  mkdirSync(dirname(resolve(dist, file)), { recursive: true })
+  writeFileSync(resolve(dist, file), page)
 }
-
-prerender().catch(err => {
-  console.error('[prerender] Fatal error:', err)
-  process.exit(1)
-})
+for (const [file, text] of Object.entries(documents)) writeFileSync(resolve(dist, file), text)
+console.log(`[prerender] ${Object.keys(PAGES).length} pages, 404.html and ${Object.keys(documents).join(', ')}`)

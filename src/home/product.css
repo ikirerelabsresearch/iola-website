@@ -1,0 +1,28 @@
+/* Four steps over one window. The chosen step is marked in amber, as the application marks its own tab. */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3.5rem; }
+.steps button { text-align: center; padding: .7rem .25rem; border-top: 2px solid var(--line); color: var(--ink-2); transition: color .18s, border-color .18s; }
+.steps button > span { display: block; }
+.steps button .title { font-size: 1rem; }
+.steps button .ask, .steps button .body { display: none; }
+.steps button:hover { color: var(--ink); border-color: var(--line-2); }
+.steps button[aria-selected='true'] { color: var(--ink); border-color: var(--accent); }
+.body-below { margin: .75rem 0 1.5rem; min-height: 7.8em; color: var(--ink-2); font-size: 1rem; line-height: 1.55; }
+
+.windows { position: relative; display: grid; }
+.windows > [role='tabpanel'] { grid-area: 1 / 1; visibility: hidden; }
+.windows > [data-on] { visibility: visible; }
+.windows img { width: 100%; }
+.in-app { display: none; }
+
+@media (min-width: 40rem) {
+  .in-app { display: block; position: absolute; inset: 0 0 auto; height: 5.8%; }
+  .in-app span { position: absolute; inset-block: 0; cursor: pointer; }
+}
+@media (min-width: 60rem) {
+  .steps { gap: 0 1.5rem; margin-bottom: 2.5rem; }
+  .steps button { text-align: left; padding: 1.1rem 0 0; display: flex; flex-direction: column; justify-content: flex-start; }
+  .steps button .title { font-size: 1.3rem; }
+  .steps button .ask { display: block; color: var(--ink-3); font-size: .9375rem; line-height: 1.5; }
+  .steps button .body { display: block; margin-top: .75rem; font-size: .9375rem; line-height: 1.55; }
+  .body-below { display: none; }
+}

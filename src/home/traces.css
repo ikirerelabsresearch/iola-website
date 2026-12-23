@@ -1,0 +1,60 @@
+/* The strip chart of the recorded run: three plots over one clock, with one crosshair through all of them. */
+.traces figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem 3rem; }
+.traces dl { display: grid; grid-template-columns: repeat(5, auto); gap: 0 clamp(1rem, 2.4vw, 2.25rem); }
+.traces dt { font-size: .8125rem; line-height: 1.4; color: var(--ink-3); }
+.traces dd { font-size: 1.0625rem; line-height: 1.4; font-weight: 500; min-width: 4.4em; }
+.traces dl [data-bad] dd { color: var(--fail); }
+
+.strips { --name: 1.9rem; position: relative; margin-top: 1.75rem; padding-bottom: 1.75rem; }
+.strip + .strip { margin-top: 1.25rem; }
+.strip > p { font-size: .9375rem; line-height: 1.4; margin-bottom: .5rem; }
+.strip > p span { color: var(--ink-3); margin-left: .5em; }
+.plot { position: relative; height: 8.25rem; border-block: 1px solid var(--line); }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot path { vector-effect: non-scaling-stroke; }
+.plot > i { position: absolute; inset-block: 0; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.plot > b { position: absolute; right: calc(100% + .6rem); transform: translateY(-50%); font-size: .75rem; line-height: 1; font-weight: 400; color: var(--ink-3); }
+.plot > em { position: absolute; padding: .3rem .5rem; font-style: normal; font-size: .8125rem; line-height: 1.25; color: var(--ink-2); max-width: 60%; }
+.plot > em[data-tone='fail'] { color: var(--fail); }
+.plot > em[data-tone='signal'] { color: var(--signal); }
+/* On a phone the shadow is too narrow for its name beside the curve, so the empty plot below carries it, on two lines. */
+.plot > em[data-on='phone'] { display: none; padding-right: 0; }
+/* This one lies where the crosshair opens, so the line passes behind it. */
+.plot > em[data-over] { z-index: 1; margin-top: 3px; padding-block: .15rem; background: var(--bg); pointer-events: none; }
+.plot .grid-line, .plot .limit, .plot .trace { fill: none; }
+.plot .grid-line { stroke: var(--line); stroke-width: 1; }
+.plot .limit { stroke-width: 1; stroke-dasharray: 5 4; }
+.plot .trace { stroke-width: 2; stroke-linejoin: round; }
+
+.strips .clock-axis { position: absolute; left: var(--name); right: 0; bottom: 0; height: 1rem; }
+.strips .clock-axis span { position: absolute; transform: translateX(-50%); font-size: .75rem; line-height: 1; color: var(--ink-3); }
+.strips .clock-axis span:first-child { transform: none; }
+.strips .clock-axis span:last-child { transform: translateX(-62%); }
+.strips .cross { position: absolute; left: calc(var(--name) + (100% - var(--name)) * var(--at)); top: 0; bottom: 1.5rem; width: 1px; background: var(--ink); pointer-events: none; }
+.strips .cross::after { content: ''; position: absolute; left: -4px; bottom: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.strips input { position: absolute; left: var(--name); top: 0; width: calc(100% - var(--name)); height: 100%; margin: 0; opacity: 0; cursor: crosshair; touch-action: pan-y; }
+.strips:focus-within .cross { width: 2px; background: var(--accent); }
+.strips:focus-within .cross::after { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent); }
+
+.traces .why { margin-top: 1.25rem; max-width: 52em; }
+.traces details { margin-top: 1rem; }
+.traces .scroller { margin-top: 1rem; max-height: 22rem; overflow: auto; border-block: 1px solid var(--line); }
+.traces table th, .traces table td { padding: .4rem 1rem .4rem 0; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.traces thead th { position: sticky; top: 0; background: var(--bg); color: var(--ink-3); }
+
+@media (min-width: 60rem) {
+  .strips { --name: 13rem; }
+  .traces .why, .traces details { margin-left: 13rem; }
+  .strip { display: grid; grid-template-columns: var(--name) 1fr; }
+  .strip > p { padding-top: .75rem; margin: 0; }
+  .strip > p span { display: block; margin: 0; }
+  .plot { height: 9.5rem; }
+}
+@media (max-width: 36rem) {
+  .plot > em[data-on='wide'] { display: none; }
+  .plot > em[data-on='phone'] { display: block; }
+}
+@media (max-width: 60rem) {
+  .strip .plot { margin-left: var(--name); }
+  .traces dl { grid-template-columns: repeat(3, auto); gap: .75rem 1.5rem; }
+}

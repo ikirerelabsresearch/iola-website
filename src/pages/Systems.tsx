@@ -1,111 +1,170 @@
-import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router'
-import { usePageSEO } from '../hooks/usePageSEO'
-import { Statement, Split, Button, SectionHead, CellGrid, Cell, Reveal, Chip, MediaBox } from '../components/ui'
-import { Horizon, Globe } from '../components/Lazy3D'
-import MeshOps from '../components/MeshOps'
+import { Link } from 'react-router'
+import Closing from '../components/Closing'
+import Film from '../components/Film'
+import Screen, { type ScreenName } from '../components/Screen'
+import { countAt, MODELS } from '../data/models'
+import { asset } from '../site'
+import './systems.css'
 
-const tabs = [
+type Fact = [string, string]
+const STEPS: { id: string; name: string; ask: string; body: string; screen: ScreenName; second?: ScreenName; facts: Fact[] }[] = [
   {
-    id: 'sim', name: 'IkirereSim', role: 'Engineer',
-    title: 'The mission validation sandbox',
-    body: 'Configure a spacecraft, define mission conditions, run deterministic simulations and investigate the consequences of assumptions before detailed engineering.',
-    lines: ['Configure the spacecraft.', 'Run the mission.', 'Change an assumption.', 'See the consequence.'],
-    view: 'sim',
-    caps: ['Mission design', 'Subsystem modelling', 'Power & thermal', 'Attitude & comms', 'Validation'],
+    id: 'mission', name: 'Mission', ask: 'What job, and why', screen: 'requirements',
+    body: 'A mission begins as a sentence: what it must achieve, and over which ground. IkirereSim holds it as numbered requirements that a run can be judged against, and lists every value the calculations will use.',
+    facts: [
+      ['Requirements by number', 'Each states a quantity and a limit. After a run it reads met, not met or not run, with the margin.'],
+      ['An origin for every value', 'Each is marked confirmed, assumed or missing, says where it came from, and names the analyses that use it.'],
+      ['Access before flight', 'See when each target comes into view of the planned orbit before anything is flown.'],
+      ['Templates from published needs', 'Crop monitoring at 70 m, from the GEOGLAM requirements table. Flood mapping at 100 m with a daily revisit, from the CEOS observation strategy.'],
+    ],
   },
   {
-    id: 'orbit', name: 'IkirereOrbit', role: 'Understand',
-    title: 'Space Domain Awareness & Orbital Intelligence',
-    body: 'Operational intelligence for an increasingly crowded orbital environment. Track objects, analyse conjunction risk, understand mission context and maintain awareness around spacecraft operations.',
-    lines: ['Where is everything right now?', 'How close will two objects get?', 'What does that mean for the mission?'],
-    view: 'orbit',
-    caps: ['Live propagation', 'Conjunction screening', 'Orbital classification', 'Coverage & windows', 'Risk modelling'],
-    href: 'https://orbit.ikirere.com',
+    id: 'design', name: 'Design', ask: 'What craft', screen: 'design',
+    body: 'Choose a structure and fill it from a catalogue of components. The budgets follow every change, and the spacecraft is drawn from the stated dimensions of its parts.',
+    facts: [
+      ['A catalogue with sources', 'Every value of every component names where it came from, or says that it was assumed.'],
+      ['Budgets as you build', 'Mass, power, data, thermal and the others are worked out again with each part.'],
+      ['Fit, checked', 'A part that collides with another, protrudes or blocks a view is named, with the reason.'],
+      ['Your own shape', 'Import a glTF model to show the spacecraft as you draw it. It changes the appearance and never the physics.'],
+    ],
   },
   {
-    id: 'mesh', name: 'IkirereMesh', role: 'Future R&D',
-    title: 'Autonomous Spacecraft Operations',
-    body: 'Research and development toward constrained autonomous decision-making, coordination and fleet operations. Multi-spacecraft simulation is the next foundation for this work.',
-    lines: ['Plan.', 'Coordinate.', 'Decide within constraints.', 'Prove it was safe.'],
-    view: 'mesh',
-    caps: ['Multi-satellite scheduling', 'Collision avoidance', 'Fuel-aware manoeuvres', 'Anomaly response', 'RL coordination'],
+    id: 'simulate', name: 'Simulate', ask: 'What happens', screen: 'world', second: 'telemetry',
+    body: 'The spacecraft flies on one clock. Its orbit decides its light and its contacts, its light decides its power and temperature, and together they decide whether it can take the picture and send it down.',
+    facts: [
+      ['Repeatable', 'The mission shown on this site was flown twice. All 633,845 recorded values were the same, and so was every one of the 17.3 million pixels of its picture.'],
+      ['Recorded as it flies', 'This run kept 85 quantities for every second, and each event between them.'],
+      ['Manoeuvres', 'A burn is flown as it was planned, and the propellant it uses is counted.'],
+    ],
+  },
+  {
+    id: 'analyze', name: 'Analyze', ask: 'Did it do the job, and why not', screen: 'analyze', second: 'pictures',
+    body: 'The run is judged one requirement at a time, with the reason beside each verdict. Behind the verdicts is the whole record, so that a signal can be followed back to its cause.',
+    facts: [
+      ['Comparison', 'Set two designs, or two assumptions, side by side and see what moved.'],
+      ['Close approaches', 'The time, distance and relative speed of each nearest pass to a catalogued object.'],
+      ['Simulated pictures', 'Formed over real ground measured by Sentinel-2 or by radar satellites, judged usable or not, and always marked as simulated.'],
+      ['Exports', 'A report in HTML or Markdown, an Excel workbook, telemetry, events and opportunities as CSV, the run as JSON, or one bundle of everything.'],
+    ],
   },
 ]
 
-export default function Systems() {
-  usePageSEO({ title: 'IkirereSim', description: 'Explore IkirereSim, the mission validation sandbox for satellite builders, and our longer-term orbital systems research.', path: '/systems' })
-  const [active, setActive] = useState(0)
-  const { hash } = useLocation()
-  useEffect(() => {
-    const i = tabs.findIndex(x => `#${x.id}` === hash)
-    if (i >= 0) setActive(i)
-  }, [hash])
-  const t = tabs[active]
+const NEEDS: Fact[] = [
+  ['Computer', '64-bit Windows. Built and tested on Windows 11 Pro; Windows 10 has not been tested.'],
+  ['Tested on', 'An Intel Core i7-1185G7 with 32 GB of memory. The largest pictures can use up to 3 GB of it.'],
+  ['Disk', '482 MB for the application. Earth data is extra: a square of 50 km around Kigali takes 201 MB.'],
+  ['Network', 'None to fly a mission. It is used only to download Earth data and to update the catalogue of objects in orbit, when you ask.'],
+  ['Licence', 'A key issued for each computer.'],
+]
+const LIMITS = [
+  'It gives no probability of collision, because the public catalogue does not state the uncertainty that would need.',
+  'It does not model radiation or the temperature of single components.',
+  'It does not read CAD assemblies. Mass and fit come from the dimensions you state.',
+  'It has not been compared with flight, or assessed against any standard.',
+]
 
+function Facts({ facts, stacked }: { facts: Fact[]; stacked?: boolean }) {
+  return (
+    <dl className={stacked ? 'rows' : 'grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4'}>
+      {facts.map(([term, text]) => (
+        <div key={term} className={stacked ? 'py-5' : undefined}>
+          <dt className="font-medium">{term}</dt>
+          <dd className="small mt-1.5 text-ink-2">{text}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+export default function Systems() {
   return (
     <>
-      <section className="bg-[#e5e8eb] pt-36 pb-16 md:pt-44 md:pb-24 hair-b"><div className="max-w-[1440px] mx-auto px-6 md:px-12"><p className="mono text-[#365a6c] mb-5">IkirereSim</p><h1 className="display text-[clamp(2.8rem,5vw,5.4rem)] max-w-[15ch]">Validate your mission before you engineer.</h1><p className="body-lg mt-6 max-w-[48ch]">Configure. Simulate. Examine outcomes. Investigate mission risk before detailed design and manufacturing.</p><div className="mt-8"><Button to="/contact" variant="solid">Request a pilot</Button></div></div></section>
-
-      <Statement title="A practical starting point for mission engineering.">
-        <p>IkirereSim is our current product. It gives teams a sandbox to test initial mission concepts before investing in deeper engineering. IkirereOrbit and IkirereMesh represent complementary tools and a longer-term research direction.</p>
-      </Statement>
-
-      {/* Tabbed product explorer */}
-      <section className="hair-b">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 pt-16 pb-10"><Reveal>
-          <p className="mono flex items-center gap-2 mb-5"><span className="inline-block w-[7px] h-[7px] bg-ink" />Systems</p>
-          <h2 className="h-section">Explore IkirereSim and our research</h2>
-        </Reveal></div>
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 pb-12">
-          <div className="grid grid-cols-3 border border-line">
-            {tabs.map((x, i) => (
-              <button key={x.id} id={x.id} onClick={() => setActive(i)}
-                className={`scroll-mt-28 text-left px-4 md:px-6 py-4 text-[15px] md:text-[17px] transition-colors ${i ? 'hair-l' : ''} ${i === active ? 'bg-chip' : 'hover:bg-mist'}`}>
-                <span className="mono text-[11px] text-ink-3 block mb-1">0{i + 1} — {x.role}</span>
-                {x.name}
-              </button>
-            ))}
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 border border-t-0 border-line">
-            <div className="lg:col-span-4 p-6 md:p-8 lg:hair-r">
-              <h3 className="text-[1.75rem] leading-tight tracking-[-0.02em] font-medium mb-4">{t.title}</h3>
-              <p className="text-[16px] leading-relaxed text-ink-2 mb-5">{t.body}</p>
-              <div className="space-y-0.5 mb-6">{t.lines.map(l => <p key={l} className="text-[16px] font-medium">{l}</p>)}</div>
-              <div className="flex flex-wrap gap-2 mb-8">{t.caps.map(c => <Chip key={c}>{c}</Chip>)}</div>
-              {t.href ? <Button href={t.href}>Open {t.name}</Button> : <Button to="/contact">Request a pilot</Button>}
+      <section className="night" aria-labelledby="page">
+        <div className="wrap pt-[clamp(3.5rem,7vw,6.5rem)] pb-[clamp(4rem,8vw,7rem)]">
+          <div className="grid items-end gap-x-16 gap-y-8 lg:grid-cols-[1.25fr_1fr]">
+            <h1 id="page" className="headline max-w-[13ch]">Validate your mission before you engineer.</h1>
+            <div>
+              <p className="lead max-w-[34em]">IkirereSim is desktop software for mission engineering. State the mission, assemble the spacecraft, fly it, and read a verdict against every requirement, while the design is still cheap to change.</p>
+              <p className="mt-7"><Link to="/contact" className="button solid">Request a pilot</Link></p>
             </div>
-            <div className="lg:col-span-8 relative min-h-[380px] lg:min-h-[560px] bg-[#05070c]">
-              <div className="absolute inset-0">
-                {t.view === 'sim' && <><video key="sim" className="absolute inset-0 w-full h-full object-contain" src="/media/ikirere-sim.mp4" poster="/media/ikirere-sim-poster.jpg" controls playsInline preload="metadata" /><a href="/media/ikirere-sim.mp4" download="Ikirere-Sim.mp4" className="absolute top-3 right-3 z-10 mono text-[11px] text-white/90 rounded-full bg-black/60 backdrop-blur border border-white/15 px-3 py-1.5 hover:bg-black/80">Download video ↓</a></>}
-                {t.view === 'orbit' && <><video key="orbit" className="absolute inset-0 w-full h-full object-contain" src="/media/ikirere-orbit.mp4" poster="/media/ikirere-orbit-poster.jpg" controls playsInline preload="metadata" /><a href="/media/ikirere-orbit.mp4" download="Ikirere-Orbit.mp4" className="absolute top-3 right-3 z-10 mono text-[11px] text-white/90 rounded-full bg-black/60 backdrop-blur border border-white/15 px-3 py-1.5 hover:bg-black/80">Download video ↓</a></>}
-                {t.view === 'mesh' && <><Globe key="mesh" mode="fleet" /><MeshOps /></>}
+          </div>
+          <div id="film" className="mt-[clamp(3rem,5vw,4.5rem)]"><Film name="ikirere-sim" title="IkirereSim: one mission from a sentence to a verdict" length="1:34" /></div>
+        </div>
+      </section>
+
+      <div id="sim" className="bench sheet landing">
+        {STEPS.map(s => (
+          <section key={s.id} className="step wrap" aria-labelledby={s.id}>
+            <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[1fr_1.15fr]">
+              <div>
+                <h2 id={s.id} className="heading">{s.name}</h2>
+                <p className="lead">{s.ask}</p>
               </div>
+              <p className="lead max-w-[38em] text-ink">{s.body}</p>
+            </div>
+            <div className="window mt-10"><Screen name={s.screen} /></div>
+            <div className={s.second ? 'mt-10 grid gap-x-14 gap-y-10 lg:grid-cols-[1.5fr_1fr]' : 'mt-10'}>
+              {s.second && <div className="window self-start"><Screen name={s.second} sizes="(min-width: 90rem) 47rem, (min-width: 64rem) 54vw, 92vw" /></div>}
+              <Facts facts={s.facts} stacked={Boolean(s.second)} />
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <section className="bench band" aria-labelledby="needs">
+        <div className="wrap grid gap-x-16 gap-y-16 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <h2 id="needs" className="heading">What it takes to run it.</h2>
+            <dl className="rows mt-9">
+              {NEEDS.map(([term, text]) => (
+                <div key={term} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[7.5rem_1fr]">
+                  <dt className="font-medium">{term}</dt><dd className="text-ink-2">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h2 className="heading">What it does not do.</h2>
+            <ul className="rows mt-9 text-ink-2">{LIMITS.map(l => <li key={l} className="py-4">{l}</li>)}</ul>
+            <p className="mt-7 max-w-[36em] text-ink-2">
+              It complements specialist tools and formal verification, and replaces neither. Of its {MODELS.length} models, {countAt('reference')} have been measured against an independent
+              reference. <Link to="/evidence" className="link text-ink">Read how each one was checked</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="orbit" className="night band landing" aria-labelledby="orbit-title">
+        <div className="wrap">
+          <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
+            <div>
+              <h2 id="orbit-title" className="heading">IkirereOrbit</h2>
+              <p className="lead mt-1 text-ink">What is already up there</p>
+              <p className="mt-6 max-w-[34em] text-ink-2">Orbital intelligence for an environment that is filling up. Follow catalogued objects as they move, see how close two of them will come, and keep sight of what surrounds a spacecraft.</p>
+              <p className="mt-7"><a href="https://orbit.ikirere.com" target="_blank" rel="noopener" className="button">Open IkirereOrbit</a></p>
+            </div>
+            <Film name="ikirere-orbit" title="IkirereOrbit: following objects in orbit" length="1:00" />
+          </div>
+
+          <div className="mt-[clamp(4rem,8vw,7rem)] grid gap-x-16 gap-y-14 border-t border-line pt-[clamp(3rem,5vw,4.5rem)] lg:grid-cols-2">
+            <div id="mesh" className="scroll-mt-8">
+              <h2 className="heading">IkirereMesh</h2>
+              <p className="lead mt-1 text-ink">Decisions made aboard, inside stated limits</p>
+              <p className="mt-6 max-w-[36em] text-ink-2">Research and development, not a product yet. IkirereMesh studies how spacecraft can plan, coordinate and decide within constraints, and how to prove afterwards that what they did was safe. Simulating several spacecraft together is the next foundation for it.</p>
+              <p className="mt-7"><Link to="/research" className="button">Our research</Link></p>
+            </div>
+            <div>
+              <Link to="/hardware" className="group block">
+                <img src={asset('/media/horizon-1.webp')} width={1600} height={900} loading="lazy" alt="The Horizon-1 concept: a flat spacecraft with its solar arrays deployed." className="w-full rounded-xl" />
+                <h2 className="title mt-6 underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-line-2">Horizon-1, a spacecraft concept</h2>
+                <p className="mt-1 max-w-[36em] text-ink-2">A 12U XL flat-sat that explores the hardware these systems may one day run. Turn it, open it and inspect its seventeen subsystems.</p>
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <Split
-        eyebrow="Long-term spacecraft research"
-        title="Horizon-1 concept"
-        media={<MediaBox><Horizon /></MediaBox>}
-        cta={<Button to="/hardware" arrow>Explore the spacecraft</Button>}
-      >
-        <p>A 12U XL flat-sat concept exploring the longer-term physical infrastructure our systems may support. Seventeen inspectable subsystems, from deployable arrays to propulsion.</p>
-      </Split>
-
-      <SectionHead eyebrow="Principles" title="Engineering Principles" />
-      <CellGrid cols={4}>
-        <Cell kicker="01" title="Physics First">Systems stay grounded in the physical environment spacecraft actually operate in.</Cell>
-        <Cell kicker="02" title="Operationally Useful">A technically impressive feature that does not improve a real mission is not enough.</Cell>
-        <Cell kicker="03" title="Verifiable Safety">Autonomous decisions run inside clear safety and mission constraints, and can be audited.</Cell>
-        <Cell kicker="04" title="Simulation to Flight">Simulation informs subsequent engineering, verification and eventual flight testing.</Cell>
-      </CellGrid>
-
-      <Split tint eyebrow="Work with us" title="Bring us a mission to validate" image="/media/horizon.webp" cta={<Button to="/contact" variant="solid">Start a conversation</Button>}>
-        <p>Tell us your mission objectives, constraints and evaluation needs. We can establish a scoped technical evaluation.</p>
-      </Split>
+      <Closing title="Bring us a mission to validate.">Tell us the objective, the constraints and what you need to find out. We agree the scope of a technical evaluation with you before it starts.</Closing>
     </>
   )
 }

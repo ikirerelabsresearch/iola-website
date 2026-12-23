@@ -1,59 +1,93 @@
-import { usePageSEO } from '../hooks/usePageSEO'
-import { Hero, Statement, Split, Button, SectionHead, Reveal, Chip, MediaBox } from '../components/ui'
-import { Horizon } from '../components/Lazy3D'
+import { Link } from 'react-router'
+import Closing from '../components/Closing'
+import PageHead from '../components/PageHead'
 
-const areas = [
-  { t: 'Orbital Dynamics & Mission Simulation', s: 'Active research', d: 'Propagation, manoeuvres, orbital environments, mission geometry and spacecraft behaviour.' },
-  { t: 'Spacecraft Systems Modelling', s: 'Active research', d: 'Power, thermal, communications, attitude, payload and subsystem interactions.' },
-  { t: 'Autonomous Mission Systems', s: 'Research & development', d: 'Planning, coordination, decision-making, learning and safe autonomous operations.' },
-  { t: 'Space Domain Awareness', s: 'Active research', d: 'Orbital traffic, conjunction risk, object behaviour and operational context.' },
-  { t: 'Simulation-to-Flight Systems', s: 'Research & development', d: 'Keeping simulation, ground software and future flight systems technically coherent.' },
+const AREAS: [string, string, 'accent' | 'none', string][] = [
+  ['Orbital dynamics and mission simulation', 'Active research', 'accent', 'Propagation, manoeuvres, orbital environments, mission geometry and spacecraft behaviour.'],
+  ['Spacecraft systems modelling', 'Active research', 'accent', 'Power, thermal, communications, attitude, payload and the interactions between subsystems.'],
+  ['Space domain awareness', 'Active research', 'accent', 'Orbital traffic, conjunction risk, object behaviour and operational context.'],
+  ['Autonomous mission systems', 'Research and development', 'none', 'Planning, coordination, decision-making, learning and safe autonomous operations.'],
+  ['Simulation-to-flight systems', 'Research and development', 'none', 'Keeping simulation, ground software and future flight systems technically coherent.'],
+]
+const CURRENT = [
+  'Spacecraft digital twins', 'Orbital propagation and manoeuvre modelling', 'Autonomous spacecraft decision systems', 'Multi-agent coordination',
+  'Conjunction and orbital-risk analysis', 'Spacecraft subsystem modelling', 'Simulation-to-flight interfaces', 'Mission-control systems',
+]
+/** Comparisons the register says have not been made, and the data that would make each one. */
+const WANTED: [string, string, string][] = [
+  ['thermal_network', 'Spacecraft temperatures', 'Temperatures a small satellite recorded in flight, with its orbit, attitude and layout.'],
+  ['orbit_propagation', 'Orbit over longer spans, with drag', 'Precise orbits of a satellite in low Earth orbit, with its mass and cross-section.'],
+  ['communications_link', 'Ground contact', 'Recorded passes over a real station, with their times and signal strength.'],
+  ['attitude_dynamics', 'Attitude and control', 'Telemetry of a real slew: wheel speeds, body rates and pointing.'],
+  ['picture_atmosphere', 'Light reaching the camera', 'The same scene computed by an independent radiative transfer code, or measured from above the atmosphere.'],
+  ['picture_formation', 'The picture as a whole', 'A picture taken in orbit by a camera whose optics and detector are documented.'],
+  ['sar_picture_formation', 'The radar picture as a whole', 'A radar scene that includes a calibrated reflector.'],
 ]
 
-const current = ['Spacecraft digital twins', 'Orbital propagation and manoeuvre modelling', 'Autonomous spacecraft decision systems', 'Multi-agent coordination', 'Conjunction and orbital-risk analysis', 'Spacecraft subsystem modelling', 'Simulation-to-flight interfaces', 'Mission-control systems']
-
 export default function Research() {
-  usePageSEO({ title: 'Research', description: 'Ikirere investigates the engineering problems that determine how spacecraft are designed, operated and trusted with increasing autonomy.', path: '/research' })
-
   return (
     <>
-      <Hero image="/media/cubesat-release.webp" title={<>Research at the Frontier<br />of Autonomous Space Systems</>} subtitle="Research before flight." />
-
-      <Statement title="Research Must Change What We Can Build.">
-        <p>Our research is tied directly to the systems we engineer. We focus on problems where better models, algorithms or architectures materially improve spacecraft design, mission operations or autonomous decision-making.</p>
-      </Statement>
-
-      <section className="hair-b">
-        <div className="max-w-[880px] mx-auto px-6 py-16 md:py-24">
-          <Reveal><h2 className="h-section mb-14">Core research areas</h2></Reveal>
-          <div className="space-y-12">
-            {areas.map(a => (
-              <Reveal key={a.t}>
-                <div className="flex flex-wrap items-center gap-3 mb-3">
-                  <h3 className="text-[1.6rem] md:text-[1.85rem] font-medium tracking-[-0.02em] leading-tight">{a.t}</h3>
-                  <Chip>{a.s}</Chip>
-                </div>
-                <p className="body-lg">{a.d}</p>
-              </Reveal>
+      <section className="bench" aria-label="Introduction">
+        <PageHead title="Research must change what we can build.">
+          Our research is tied directly to the systems we engineer. We work on problems where a better model, algorithm or architecture improves how spacecraft are designed, operated or trusted to decide for themselves.
+        </PageHead>
+        <div className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">
+          <h2 className="sr-only">Research areas</h2>
+          <dl className="rows">
+            {AREAS.map(([name, status, tone, text]) => (
+              <div key={name} className="grid gap-x-10 gap-y-2 py-7 lg:grid-cols-[1.15fr_1.35fr_14rem] lg:items-baseline">
+                <dt className="title">{name}</dt>
+                <dd className="text-ink-2">{text}</dd>
+                <dd className="mark lg:justify-self-end" data-tone={tone}>{status}</dd>
+              </div>
             ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="night band" aria-labelledby="wanted">
+        <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.55fr]">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 id="wanted" className="heading max-w-[13ch]">Evidence we are looking for.</h2>
+            <div className="lead mt-6 max-w-[32em] space-y-4">
+              <p>Several of our models have never been compared with a measurement. These are the comparisons that would tell us most.</p>
+              <p>If you hold data that could settle one of them, we would like to make the comparison with you.</p>
+            </div>
+            <a href="mailto:research@ikirere.com?subject=Data%20for%20a%20model%20comparison" className="button solid mt-8">Offer a comparison</a>
+          </div>
+          <ul className="rows">
+            {WANTED.map(([id, name, data]) => (
+              <li key={id}>
+                <Link to={`/evidence#${id}`} className="group block py-5">
+                  <h3 className="title underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-line-2">{name}</h3>
+                  <p className="mt-1 text-ink-2">{data}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bench sheet band" aria-labelledby="current">
+        <div className="wrap grid gap-x-16 gap-y-16 lg:grid-cols-2">
+          <div>
+            <h2 id="current" className="heading">What we are working on</h2>
+            <p className="mt-5 max-w-[34em] text-ink-2">This work supports IkirereSim, IkirereOrbit, IkirereMesh and the spacecraft systems that connect them.</p>
+            <ul className="rows mt-9">{CURRENT.map(c => <li key={c} className="py-3">{c}</li>)}</ul>
+          </div>
+          <div>
+            <h2 className="heading">Research with us</h2>
+            <div className="mt-5 max-w-[34em] space-y-4 text-ink-2">
+              <p>We collaborate with universities, laboratories, aerospace teams and independent researchers.</p>
+              <p>We are most interested in work that produces validated models, real mission studies, experimental results, publishable technical work, and systems that can move toward operational use.</p>
+              <p>Tell us the problem, the data you have and what a useful result would look like.</p>
+            </div>
+            <a href="mailto:research@ikirere.com?subject=Research%20collaboration" className="button mt-8">research@ikirere.com</a>
           </div>
         </div>
       </section>
 
-      <Split eyebrow="Current work" title="What We Are Working On" media={<MediaBox><Horizon /></MediaBox>} cta={<Button to="/systems">See the systems</Button>}>
-        <p>Current research supports IkirereSim, IkirereOrbit, IkirereMesh and the spacecraft systems that connect them.</p>
-        <ul className="pt-2 space-y-1.5">
-          {current.map(c => <li key={c} className="flex gap-3 text-[15.5px]"><span className="mt-[9px] w-[5px] h-[5px] bg-ink shrink-0" />{c}</li>)}
-        </ul>
-      </Split>
-
-      <SectionHead eyebrow="Collaboration" title="Research With Us">
-        <p>We collaborate with universities, laboratories, aerospace teams and independent researchers. We are most interested in work that produces validated models, real mission studies, experimental results, publishable technical work, and systems that can move toward operational use.</p>
-      </SectionHead>
-
-      <Split tint flip eyebrow="Get in touch" title="Discuss a Research Collaboration" image="/media/lake-albert.webp" cta={<Button href="mailto:research@ikirere.com" variant="solid">research@ikirere.com</Button>}>
-        <p>Tell us the problem, the data you have and what a useful result would look like.</p>
-      </Split>
+      <Closing title="Read what we can already show." to="/evidence" action="Open the evidence register">Every model in IkirereSim, what it computes, how it was checked and what it leaves out.</Closing>
     </>
   )
 }
