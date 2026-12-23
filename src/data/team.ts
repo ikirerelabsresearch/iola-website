@@ -8,7 +8,7 @@ export const TEAM: Person[] = [
   },
   {
     name: 'Mayank Jain Banda Mutha', role: 'Co-Founder and CTO', photo: '/mayank-jain.jpg', size: [1122, 1402], crop: 'object-top origin-[50%_24%] scale-[1.75]',
-    bio: 'Aerospace engineer with industry experience at Dhruva Space, XDLINX Space Labs and Cosmoserve Space across spacecraft engineering and mission systems. Mayank leads spacecraft simulation, engineering integration and technical validation.',
+    bio: 'Aerospace engineer with industry experience at Dhruva Space, XDLINX and Cosmoserve across spacecraft engineering and mission systems. Mayank leads spacecraft simulation, engineering integration and technical validation.',
   },
   {
     name: 'Alph Doamekpor', role: 'Aerospace Engineering and Operations Advisor', photo: '/alph-doamekpor.webp', size: [500, 500], crop: '',
