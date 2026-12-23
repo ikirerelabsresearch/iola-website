@@ -17,7 +17,7 @@ const STEPS: { screen: ScreenName; name: string; ask: string; body: string; show
   },
   {
     screen: 'configure', name: 'Configure', ask: 'What will do it?', tab: [638, 74],
-    body: 'Put the satellite together from a catalogue of parts. Its mass, power and data are worked out again after every change.',
+    body: 'Put the satellite together from a catalogue of typical parts, choosing the ones nearest to yours. Its mass, power and data are worked out again after every change.',
     shown: 'The Design page: a satellite of thirteen parts, drawn from their sizes.',
   },
   {

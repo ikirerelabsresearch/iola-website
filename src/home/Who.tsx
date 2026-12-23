@@ -14,17 +14,25 @@ export default function Who() {
             <ul className="small mt-5 grid gap-x-8 gap-y-1.5 text-ink-2 sm:grid-cols-2">
               <li>Satellite manufacturers</li><li>Mission design teams</li><li>Satellite operators</li><li>Space agencies</li><li>Start-ups with a first satellite</li><li>Universities and research teams</li>
             </ul>
-            <p className="small mt-5 max-w-[36em] text-ink-2">You do not need a finished design, or a simulation engineer. In a pilot, our team builds the model.</p>
-            <p className="mt-6"><Link to="/contact" className="button solid">Request a pilot</Link></p>
+            <div className="small mt-5 max-w-[38em] space-y-2.5 text-ink-2">
+              <p>You do not need a finished design, or a simulation engineer. In a pilot, our team builds the model.</p>
+              <p>Already have simulation tools? IkirereSim works beside them. Bring a mission whose answer you already know, and judge it on that.</p>
+            </div>
+            <p className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link to="/contact" className="button solid">Request a pilot</Link>
+              <span className="small text-ink-2">Planning a national mission? <Link to="/contact#others" className="link text-ink">Talk to us first</Link></span>
+            </p>
           </div>
           <div className="border-t-2 border-line-2 pt-5">
             <h3 className="title">You are a partner</h3>
-            <p className="mt-1.5 text-ink-2">if you work with those same people: you make satellite parts, run ground stations, launch or host satellites, or engineer missions for others.</p>
-            <p className="mt-6"><Link to="/contact#others" className="button">Talk to us about a partnership</Link></p>
+            <p className="mt-1.5 text-ink-2">if you make satellite parts, run ground stations, launch satellites, carry other companies’ payloads, or plan missions for others.</p>
+            <p className="small mt-5 text-ink-2">Satellite designers choose their parts and ground stations inside IkirereSim. Tell us what you make or run.</p>
+            <p className="mt-7"><Link to="/contact#others" className="button">Talk to us about a partnership</Link></p>
           </div>
           <div className="border-t-2 border-line-2 pt-5">
             <h3 className="title">You are neither</h3>
-            <p className="mt-1.5 text-ink-2">if you are looking for satellite pictures or map data, or for someone to build or launch a satellite for you. We do not sell those.</p>
+            <p className="mt-1.5 text-ink-2">if you only want satellite pictures or map data, or a company to build or launch a satellite. We do not sell those.</p>
+            <p className="small mt-5 text-ink-2">If someone is building a satellite for you, and you want its design checked, you are a customer.</p>
           </div>
         </div>
       </div>

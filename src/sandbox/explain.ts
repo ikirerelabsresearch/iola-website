@@ -23,7 +23,10 @@ export function describeChange(from: Design, to: Design): string {
   return `Changed: ${list}.${rare}`
 }
 
-export function explain(result: MissionResult): string {
+/** A number and its unit stay on one line. */
+export const explain = (result: MissionResult) => reasonFor(result).replace(/(\d) (?=[a-zA-Z]{1,3}\b)/g, '$1\u00a0')
+
+function reasonFor(result: MissionResult): string {
   const { mission, requirements, picture, deliveredAt, views, contacts } = result
   const { design, needs, target, station } = mission
   const failed = requirements.find(r => r.verdict !== 'met')
@@ -46,7 +49,7 @@ export function explain(result: MissionResult): string {
     const first = picture ? `Its first chance comes after ${span(picture.best)}.` : 'It gets no chance within two weeks.'
     if (near.daylight <= cameraReachKm(design.altitudeKm)) return `${first} That is later than the ${deadline(needs.deadlineHours)} allowed.`
     if (dark) return `On the first day the satellite passes ${target.name} only in the dark. ${first}`
-    return `On the first day the satellite does not come close enough to ${target.name} in daylight. It passes ${whole(near.daylight)} km away at the nearest, and its camera reaches ${reach} km. ${first}`
+    return `On the first day the satellite does not pass close enough to ${target.name} in daylight. The nearest it comes is ${whole(near.daylight)} km to one side, and its camera reaches only ${reach} km. ${first}`
   }
 
   if (failed.id === 'delivery') {

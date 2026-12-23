@@ -21,8 +21,8 @@ export default function Home() {
           <Link to="/systems" className="button">Explore IkirereSim</Link>
         </p>
         <p className="small settle mt-5 max-w-[38em] text-ink-2" style={{ '--step': 2 } as CSSProperties}>
-          <Link to="/#who" className="link text-ink">Who it is for</Link>: companies, space agencies and universities planning a satellite, and the partners who work with them. A pilot is a trial of
-          IkirereSim on a mission of your own.
+          <Link to="/#who" className="link text-ink">Who it is for</Link>: companies, space agencies and universities planning or buying a satellite. If you make satellite parts, run ground stations or
+          launch satellites, you may be a partner. In a pilot, our team flies your mission in IkirereSim and gives you a written report.
         </p>
       </Sandbox>
       <Who />

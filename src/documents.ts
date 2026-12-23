@@ -31,7 +31,7 @@ const SUMMARY = `# Ikirere
 
 ## Who it is for
 
-- Customers: satellite manufacturers, mission design teams, satellite operators, space agencies, start-ups with a first satellite, universities and research teams. They begin with a pilot, a trial of IkirereSim on a mission of their own, for which the team at Ikirere builds the model.
+- Customers: satellite manufacturers, mission design teams, satellite operators, space agencies, start-ups with a first satellite, universities and research teams. They begin with a pilot: the team at Ikirere builds their mission in IkirereSim, flies it, and gives them a written report.
 - Partners: makers of satellite parts, ground station operators, companies that launch or host satellites, and engineering firms.
 - Not for: anyone looking for satellite pictures or map data, or for a company to build or launch a satellite. Ikirere does not sell those.
 `

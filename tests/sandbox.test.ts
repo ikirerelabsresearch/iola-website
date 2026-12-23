@@ -142,11 +142,12 @@ test('what a search changed is said in words, with a warning where few rockets g
 })
 
 test('every failure is explained with its own figures', () => {
-  assert.match(explain(fly({ inclinationDeg: 97.4 })), /not come close enough to Kigali in daylight\. It passes 835 km away at the nearest, and its camera reaches 293 km\./)
-  assert.match(explain(fly({ inclinationDeg: 30 }, { target: placeAt(51.5, -0.13) })), /has to tilt at least 48\.9°/)
-  assert.match(explain(fly({ inclinationDeg: 3, altitudeKm: 700 })), /has to fly below 600 km/)
-  assert.match(explain(fly({ inclinationDeg: 3, arrayW: 25 })), /so the battery runs down/)
-  assert.match(explain(fly({ inclinationDeg: 3, batteryWh: 12 })), /more than this battery can give/)
+  const why = (result: ReturnType<typeof fly>) => explain(result).replaceAll('\u00a0', ' ')
+  assert.match(why(fly({ inclinationDeg: 97.4 })), /not pass close enough to Kigali in daylight\. The nearest it comes is 835 km to one side, and its camera reaches only 293 km\. Its first chance comes after 4 days 2 h\./)
+  assert.match(why(fly({ inclinationDeg: 30 }, { target: placeAt(51.5, -0.13) })), /has to tilt at least 48\.9°/)
+  assert.match(why(fly({ inclinationDeg: 3, altitudeKm: 700 })), /has to fly below 600 km/)
+  assert.match(why(fly({ inclinationDeg: 3, arrayW: 25 })), /so the battery runs down/)
+  assert.match(why(fly({ inclinationDeg: 3, batteryWh: 12 })), /more than this battery can give/)
 })
 
 test('a mission survives being written as an address, and a bad address is not believed', () => {

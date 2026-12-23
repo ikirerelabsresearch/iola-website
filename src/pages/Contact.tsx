@@ -11,7 +11,7 @@ import './contact.css'
 const EMPTY: PilotRequest = { need: '', when: 'No date yet', name: '', email: '', organisation: '', mission: '' }
 const WHEN = ['No date yet', 'Within a month', 'Within three months', 'Within a year']
 const OTHERS: [string, string, string][] = [
-  ['Partnerships', 'You make satellite parts, run ground stations, launch or host satellites, or would use IkirereSim in your own engineering work.', 'research@ikirere.com'],
+  ['Partnerships', 'You make satellite parts, run ground stations, launch satellites, carry other companies’ payloads, or plan missions for others.', 'research@ikirere.com'],
   ['Governments and space agencies', 'You plan or fund a national mission, and want to talk before you bring one.', 'research@ikirere.com'],
   ['Research', 'You work on orbits, spacecraft systems, simulation or autonomy, and see something to do together.', 'research@ikirere.com'],
   ['Investment', 'You want to know more about the company and where it is going.', 'jason@ikirere.com'],
@@ -88,7 +88,7 @@ function PilotForm() {
           <h2 className="small text-ink-3">The mission you designed</h2>
           <p className="title mt-1.5">{job}</p>
           <p className="figure mt-1 text-ink-2">{design}</p>
-          <p className="small mt-3 flex gap-5">
+          <p className="small mt-3 flex gap-5 leading-7">
             {link && <a href={link.replace(SITE_URL, '')} className="link">Open it</a>}
             <button type="button" className="link" onClick={() => { forgetMission(); setValues({ ...values, mission: '' }) }}>Leave it out</button>
           </p>

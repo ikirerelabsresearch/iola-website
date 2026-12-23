@@ -37,35 +37,3 @@
 .traces .scroller { margin-top: 1rem; max-height: 20rem; overflow: auto; border-block: 1px solid var(--line); }
 .traces table th, .traces table td { padding: .4rem 1rem .4rem 0; white-space: nowrap; border-bottom: 1px solid var(--line); }
 .traces thead th { position: sticky; top: 0; background: var(--bg); color: var(--ink-3); }
-
-/* The three flights: a small card each on a phone, without the mass that the text gives; two lines each on a tablet; one line each of a table on a wide page. */
-.flights { display: block; margin-top: clamp(3rem, 5vw, 4.5rem); border-bottom: 1px solid var(--line-2); text-align: left; }
-.flights caption { display: block; }
-.flights thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.flights tbody { display: block; }
-.flights tr { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1rem; padding-block: 1.1rem 1.3rem; border-top: 1px solid var(--line-2); }
-.flights th { font-weight: 500; }
-.flights tbody th, .flights td:last-child { grid-column: 1 / -1; }
-.flights td:last-child { grid-row: 2; margin-top: -.5rem; }
-.flights td[data-label]::before { content: attr(data-label); display: block; font-size: .8125rem; color: var(--ink-3); }
-.flights td:nth-of-type(5) { display: none; }
-
-@media (min-width: 40rem) {
-  .flights tr { grid-template-columns: repeat(5, auto); justify-content: space-between; }
-  .flights td:last-child { grid-area: 1 / 4 / auto / -1; margin-top: 0; justify-self: end; }
-  .flights tbody th { grid-area: 1 / 1 / auto / 4; }
-  .flights td:nth-of-type(5) { display: revert; }
-}
-
-@media (min-width: 72rem) {
-  .flights { display: table; width: 100%; }
-  .flights caption { display: table-caption; }
-  .flights thead { display: table-header-group; position: static; clip-path: none; font-size: .8125rem; color: var(--ink-3); }
-  .flights tbody { display: table-row-group; }
-  .flights tr { display: table-row; }
-  .flights td, .flights td:nth-of-type(5) { display: table-cell; }
-  .flights :is(th, td) { padding: .85rem 1.5rem .85rem 0; border-top: 1px solid var(--line); white-space: nowrap; }
-  .flights thead th { border-top-color: var(--line-2); font-weight: 400; }
-  .flights :is(th, td):last-child { padding-right: 0; }
-  .flights td[data-label]::before { content: none; }
-}

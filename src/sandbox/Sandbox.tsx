@@ -210,7 +210,7 @@ export default function Sandbox({ children }: { children: ReactNode }) {
         </div>
 
         <div className="console" id="sandbox">
-          <p className="note legend"><span>Try it: design a satellite that can take this picture.</span> <span>The light bands are the ground its camera can see in daylight that day.</span></p>
+          <p className="note legend"><span className="text-ink">Try it: design a satellite that can take this picture.</span> <span>The light bands are the ground its camera can see in daylight that day.</span></p>
           <div className="mission">
             <p className="sentence">
               Picture <Pick label="Target" value={mission.target.name} options={targets.map(t => [t.name, t.name])} onChange={name => change({ target: targets.find(t => t.name === name)! })} /> in
@@ -218,7 +218,7 @@ export default function Sandbox({ children }: { children: ReactNode }) {
               <Pick label="Deadline" value={String(mission.needs.deadlineHours)} options={DEADLINES.map(h => [String(h), deadline(h)])} onChange={h => change(withDeadline(mission, Number(h)))} />.
             </p>
             <div className="finding">
-              <span className="mark" data-tone={result.achieved ? 'ok' : 'fail'}>{result.metCount} of 4 met</span>
+              <span className="mark" data-tone={result.achieved ? 'ok' : 'fail'}>{result.metCount} of 4 requirements met</span>
               <p className="reason">
                 {search?.state === 'none'
                   ? `${search.tried} designs tried, and none meets all four. Allow more time, or receive the file at a station nearer to ${mission.target.name}.`
@@ -229,8 +229,8 @@ export default function Sandbox({ children }: { children: ReactNode }) {
               {result.achieved
                 ? <Link to={`/contact?${query}`} className="button solid">Request a pilot with this mission</Link>
                 : <>
-                    {enough && !searching && <button type="button" className="button solid" onClick={wait}>Keep the orbit, allow {deadline(enough)}</button>}
-                    <button type="button" className={`button ${enough && !searching ? '' : 'solid'}`} onClick={redesign} disabled={searching}>{searching ? `Trying design ${search.tried}` : 'Find a design that works'}</button>
+                    {enough && !searching && <button type="button" className="button" onClick={wait}>Give it {deadline(enough)} instead</button>}
+                    <button type="button" className="button" onClick={redesign} disabled={searching}>{searching ? `Trying design ${search.tried}` : 'Find a design that passes'}</button>
                   </>}
               {changed && <button type="button" className="button" onClick={() => change(changed.before)}>Undo the change</button>}
             </div>

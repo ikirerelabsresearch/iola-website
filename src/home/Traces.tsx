@@ -1,6 +1,6 @@
 /**
  * The battery in three flights of one mission, on one clock: the last hours, around the picture. The key gives the lowest charge of each
- * whole flight, as the table below does. A crosshair reads all three at one moment instead. The flight that breaks the limit is drawn in ink.
+ * whole flight. A crosshair reads all three at one moment instead. The flight that breaks the limit is drawn in ink.
  */
 import { useState, type CSSProperties } from 'react'
 import { FLIGHTS, WINDOW } from '../data/flight'
@@ -28,7 +28,7 @@ const readings = (i: number) => {
 }
 /** Where the keyboard takes hold of the chart: the lowest charge of the flight that fails. */
 const OPENS_AT = Math.round((FLIGHTS[0].lowest.at - from) / STEP)
-const spoken = (r: ReturnType<typeof readings>) => `After ${r.time}. ${r.light}. ${FLIGHTS.map((f, i) => `${DESIGNS[f.id].short}: ${r.charge[i]}`).join('. ')}.`
+const spoken = (r: ReturnType<typeof readings>) => `After ${r.time}. ${r.light}. ${FLIGHTS.map((f, i) => `${DESIGNS[f.id]}: ${r.charge[i]}`).join('. ')}.`
 
 export default function Traces() {
   /** The minute the crosshair stands on, or null while nobody is reading the chart. */
@@ -47,7 +47,7 @@ export default function Traces() {
       </figcaption>
       <ul className="legend-of-flights">
         {FLIGHTS.map((f, i) => (
-          <li key={f.id} data-flight={f.id}><i /><span>{DESIGNS[f.id].short}</span><b data-bad={(now ? chargeAt(f.trace, now.s) : f.lowest.percent) < floor || undefined}>{now ? now.charge[i] : `${fixed(f.lowest.percent)} %`}</b></li>
+          <li key={f.id} data-flight={f.id}><i /><span>{DESIGNS[f.id]}</span><b data-bad={(now ? chargeAt(f.trace, now.s) : f.lowest.percent) < floor || undefined}>{now ? now.charge[i] : `${fixed(f.lowest.percent)} %`}</b></li>
         ))}
       </ul>
       <div className="plot" style={{ '--at': (at ?? 0) / moments } as CSSProperties}>
@@ -71,7 +71,7 @@ export default function Traces() {
         <summary className="link w-fit">Show the figures as a table</summary>
         <div className="scroller" tabIndex={0} role="region" aria-label="How full the battery is with each design">
           <table>
-            <thead><tr><th scope="col">Time</th><th scope="col">Light</th>{FLIGHTS.map(f => <th key={f.id} scope="col">{DESIGNS[f.id].short}</th>)}</tr></thead>
+            <thead><tr><th scope="col">Time</th><th scope="col">Light</th>{FLIGHTS.map(f => <th key={f.id} scope="col">{DESIGNS[f.id]}</th>)}</tr></thead>
             <tbody>
               {Array.from({ length: Math.floor(moments / 10) + 1 }, (_, i) => readings(i * 10)).map(r => (
                 <tr key={r.s}><th scope="row">{r.time}</th><td>{r.light}</td>{r.charge.map((c, i) => <td key={FLIGHTS[i].id}>{c}</td>)}</tr>

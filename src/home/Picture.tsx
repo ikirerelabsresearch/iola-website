@@ -73,10 +73,10 @@ export default function Picture() {
           <h2 id="picture" className="heading max-w-[14ch]">See the picture before you buy the camera.</h2>
           <div className="max-w-[37em]">
             <p className="lead">
-              This is Kigali as the camera on that satellite would see it. IkirereSim works the picture out from where the satellite is, where it points and what its camera can do, over real
-              measurements of the ground. It also judges whether the picture is good enough to use. This one is.
+              This is how IkirereSim expects Kigali to look from that satellite. It works the picture out from where the satellite is, where it points and what its camera can do, over real
+              measurements of the ground. Then it checks the picture: is the city in it, is there enough light, is it blurred, is there cloud in the way? This one passes.
             </p>
-            <p className="mt-4 font-medium">This is a simulated picture, made from satellite measurements of July 2024. It is not a photograph.</p>
+            <p className="mt-4 font-medium">This is a simulated picture, made from satellite measurements of July 2024. It is not a photograph. It shows nothing smaller than 9 metres, because the measurements do not.</p>
           </div>
         </div>
 

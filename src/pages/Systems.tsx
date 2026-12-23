@@ -112,10 +112,10 @@ export default function Systems() {
         ))}
       </div>
 
-      <section className="bench band" aria-labelledby="needs">
+      <section className="bench band landing" id="needs" aria-labelledby="needs-title">
         <div className="wrap grid gap-x-16 gap-y-16 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <h2 id="needs" className="heading">What it takes to run it.</h2>
+            <h2 id="needs-title" className="heading">What it takes to run it.</h2>
             <dl className="rows mt-9">
               {NEEDS.map(([term, text]) => (
                 <div key={term} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[7.5rem_1fr]">
