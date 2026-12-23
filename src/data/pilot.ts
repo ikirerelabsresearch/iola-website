@@ -1,6 +1,6 @@
-/** What a pilot is, as an exchange. The home page and the request form both say it, in the same words. */
+/** How an evaluation of IkirereSim works. The home page and the contact page say it in the same words. */
 export const PILOT: readonly [string, string][] = [
-  ['You bring', 'What the mission has to achieve, its limits, and as much of the satellite as you have decided. One sentence is enough to start.'],
-  ['We do', 'We agree with you which questions the pilot will answer. Then we build your mission in IkirereSim and fly it.'],
-  ['You get', 'A verdict on every requirement with the reason for it, a written report, and a review of the results with our founding team.'],
+  ['Guided evaluation', 'Your engineers use IkirereSim on a representative mission, with our team on hand for setup, modelling questions and review.'],
+  ['Engineer-led evaluation', 'Our engineers configure and simulate your mission in IkirereSim, then walk your team through the model and the results.'],
+  ['What you receive', 'A result and margin for every requirement, a written engineering report, and a clear basis for adopting the software.'],
 ]

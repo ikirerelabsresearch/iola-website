@@ -1,0 +1,43 @@
+  {
+    slug: 'ikireremesh-phase-3',
+    date: '2026.05',
+    source: 'Engineering',
+    title: 'Phase 3 begins: IkirereMesh autonomous coordination',
+    tags: ['IkirereMesh', 'Autonomy'],
+    image: '/media/fleet-deploy-1080.webp',
+    size: [1080, 720],
+    body: [
+      'Phase 3 moves Ikirere from orbital intelligence infrastructure into autonomous constellation coordination.',
+      'The focus shifts from understanding orbital state to coordinating satellite behaviour dynamically across distributed fleets: autonomous scheduling, multi-satellite orchestration, coverage optimisation, anomaly response and reinforcement-learning-driven operational coordination.',
+      'IkirereMesh introduces the coordination layer for programmable orbital infrastructure: a distributed intelligence system that manages satellite relationships, mission priorities, telemetry awareness and operational decisions across an entire constellation.',
+      'The long-term objective is a constellation that behaves autonomously while maintaining deterministic safety constraints and verifiable orbital coordination guarantees.',
+    ],
+  },
+
+  {
+    slug: 'tirion-industries',
+    date: '2026',
+    source: 'Partnership',
+    title: 'Ikirere and Tirion Industries extend space-domain capability into multi-domain defense intelligence',
+    tags: ['Defense', 'Partnership'],
+    image: '/media/tirion-1080.webp',
+    size: [1536, 1024],
+    body: [
+      'Ikirere works with U.S. defense technology company Tirion Industries to extend satellite and space-domain capabilities into multi-domain defense and security intelligence.',
+      'Tirion’s Archangel platform brings together air, maritime, ground, space and sensor intelligence into a unified operational picture.',
+    ],
+  },
+
+  {
+    slug: 'horizon-1',
+    date: '2026',
+    source: 'Spacecraft',
+    title: 'Horizon-1: a flat satellite concept for multipurpose missions',
+    tags: ['Hardware', 'Concept'],
+    image: '/media/horizon-1.webp',
+    size: [1600, 900],
+    body: [
+      'Horizon-1 is Ikirere’s flat satellite concept, 400 × 400 × 100 mm: a platform for IkirereSim to model, IkirereOrbit to follow and IkirereMesh to operate. It has not been built.',
+      'Explore the interactive model, subsystem by subsystem, on its own page.',
+    ],
+  },

@@ -22,9 +22,9 @@ export default function Ladder() {
           </li>
         ))}
       </ul>
-      <p className="small mt-4 text-ink-2">No model has been compared with real hardware, or with a satellite in orbit, yet.</p>
+      <p className="small mt-4 text-ink-2">Two further levels, correlation with hardware tests and with in-orbit data, are defined and hold no models yet.</p>
       <p className="note mt-1.5 min-h-[3em]" aria-hidden>
-        {over ? <><span className="text-ink">{over.name}.</span> {over.computes}</> : 'One square is one model. Select one to read how it was checked.'}
+        {over ? <><span className="text-ink">{over.name}.</span> {over.computes}</> : 'One square is one model. Select one to read its verification record.'}
       </p>
     </div>
   )

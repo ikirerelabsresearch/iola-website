@@ -1,5 +1,5 @@
 /**
- * A pilot request: what it must contain, how it reads, and the function that sends it to the team by email.
+ * A request for a demo, an evaluation, a licence or a partnership: what it must contain, how it reads, and the function that sends it to the team by email.
  * The form on /contact uses the first two, so the page and the server hold a request to the same rules.
  *
  * Sending goes through Resend and is off until the project has a key. Without one the form says plainly that it could not
@@ -12,8 +12,15 @@ declare const process: { env: Record<string, string | undefined> }
 
 export const PILOT_ADDRESS = 'research@ikirere.com'
 
+/** What a visitor can ask for, and the words the page and the email use for it. */
+export const INTERESTS = { demo: 'Product demo', evaluation: 'Technical evaluation', licensing: 'Enterprise licensing', partnership: 'Partnership' } as const
+export type Interest = keyof typeof INTERESTS
+export const isInterest = (text: unknown): text is Interest => typeof text === 'string' && Object.hasOwn(INTERESTS, text)
+
 export interface PilotRequest {
-  /** What the satellite should do, or what the sender needs to know about the mission they brought. */
+  interest: Interest
+
+  /** The mission in a sentence or two, or what the sender needs to know about the one they brought. */
   need: string
   when: string
   name: string
@@ -22,7 +29,8 @@ export interface PilotRequest {
   /** The mission carried over from the sandbox, in words, or nothing. It can stand in for the need. */
   mission: string
 }
-export type Field = keyof PilotRequest
+/** The answers in the sender's own words. */
+export type Field = Exclude<keyof PilotRequest, 'interest'>
 
 export const LONGEST: Record<Field, number> = {
   need: 4000, when: 60, name: 120, email: 200, organisation: 160, mission: 700,
@@ -31,7 +39,7 @@ export const LONGEST: Record<Field, number> = {
 /** What is wrong with a request, field by field, in words for the person who wrote it. Empty when it can be sent. */
 export function problemsWith(r: PilotRequest) {
   const problems: Partial<Record<Field, string>> = {}
-  if (r.need.trim().length < 10 && !r.mission.trim()) problems.need = 'Tell us in a sentence what your satellite should do.'
+  if (r.need.trim().length < 10 && !r.mission.trim()) problems.need = 'Give us a sentence to start from.'
   if (!r.name.trim()) problems.name = 'Enter your name.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email.trim())) problems.email = 'Enter an email address we can answer.'
   if (!r.organisation.trim()) problems.organisation = 'Enter the organisation this is for.'
@@ -44,13 +52,14 @@ export function problemsWith(r: PilotRequest) {
 /** One line, so that nothing typed into a field can pass for a line of its own. */
 const line = (text: string) => text.replace(/\s+/g, ' ').trim()
 
-export const subjectOf = (r: PilotRequest) => `IkirereSim pilot request: ${line(r.organisation) || line(r.name) || 'no name given'}`
+export const subjectOf = (r: PilotRequest) => `${INTERESTS[r.interest]}: ${line(r.organisation) || line(r.name) || 'no name given'}`
 export const briefOf = (r: PilotRequest) => [
+  `Request: ${INTERESTS[r.interest]}`,
   `From: ${line(r.name)}, ${line(r.organisation)}`,
   `Email: ${line(r.email)}`,
-  `Needed: ${line(r.when)}`,
+  `Timeline: ${line(r.when)}`,
   r.mission.trim() && `\nMission from the sandbox\n${line(r.mission)}`,
-  r.need.trim() && `\nWhat they need\n${r.need.trim()}`,
+  r.need.trim() && `\nIn their words\n${r.need.trim()}`,
 ].filter(Boolean).join('\n')
 
 const answer = (status: number, body: object) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -69,7 +78,7 @@ export async function POST(request: Request) {
   // A field no person can see. Only a program fills it in, and it is told that all went well.
   if (values.website) return answer(200, { ok: true })
 
-  const pilot = Object.fromEntries(Object.keys(LONGEST).map(f => [f, typeof values[f] === 'string' ? values[f] : ''])) as unknown as PilotRequest
+  const pilot = { interest: isInterest(values.interest) ? values.interest : 'demo', ...Object.fromEntries(Object.keys(LONGEST).map(f => [f, typeof values[f] === 'string' ? values[f] : ''])) } as PilotRequest
   const problems = problemsWith(pilot)
   if (Object.keys(problems).length) return answer(422, { problems })
 

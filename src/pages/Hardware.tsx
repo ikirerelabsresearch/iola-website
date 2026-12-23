@@ -1463,8 +1463,8 @@ export default function Hardware() {
   <section className="bench sheet band" aria-labelledby="concept">
     <div className="wrap grid gap-x-16 gap-y-14 lg:grid-cols-[1fr_1.7fr]">
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <h2 id="concept" className="heading">The hardware this software is for.</h2>
-        <p className="mt-6 max-w-[34em] text-ink-2">Horizon-1 is our concept for a multipurpose spacecraft: the kind of platform IkirereSim models and IkirereMesh is being designed to operate. It is a concept, not released engineering data, so it makes no claim about mass, power or pointing.</p>
+        <h2 id="concept" className="heading">An archived concept study.</h2>
+        <p className="mt-6 max-w-[34em] text-ink-2">Horizon-1 is an earlier spacecraft concept by Ikirere, kept here for the record. It has not been built, is not offered as a product, and makes no claim about mass, power or pointing.</p>
         <dl className="rows mt-9 max-w-[30rem]">
           <div className="flex justify-between gap-6 py-3"><dt className="text-ink-2">Body</dt><dd className="figure">400 × 400 × 100 mm</dd></div>
           <div className="flex justify-between gap-4 py-3"><dt className="text-ink-2">Each solar wing</dt><dd className="figure text-right">1,000 mm, in three leaves</dd></div>
@@ -1480,5 +1480,5 @@ export default function Hardware() {
     </div>
   </section>
 
-  <Closing title="Simulate before you manufacture." to="/systems" action="Explore IkirereSim">Horizon-1 is where we are going. IkirereSim is what you can work with today.</Closing></>
+  <Closing title="Simulate before you manufacture." to="/systems" action="Explore IkirereSim">IkirereSim is our product: the engineering platform for designing, simulating and validating satellite missions.</Closing></>
 }

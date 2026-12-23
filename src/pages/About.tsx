@@ -6,27 +6,25 @@ import { TEAM } from '../data/team'
 import { asset } from '../site'
 
 const CAPABILITIES = [
-  ['Telecommunications', 'Voice and data connectivity, with coverage where terrestrial infrastructure is limited or uneconomic.'],
-  ['Earth observation', 'Agricultural and crop intelligence, environmental and climate monitoring, infrastructure mapping and logistics.'],
-  ['Security and defense', 'Persistent monitoring, situational awareness and sovereign space capability.'],
+  ['Define requirements', 'Turn mission objectives into numbered, measurable requirements.'],
+  ['Make informed design decisions', 'Compare spacecraft configurations on mass, power, data and thermal performance.'],
+  ['Validate the mission', 'Simulate the complete mission, and see which requirements the design meets and with what margin.'],
+  ['Keep the evidence', 'Export reports and mission data that support your design reviews.'],
 ]
 const PRINCIPLES = [
-  ['Physics first', 'Systems must remain grounded in the physical environment in which spacecraft operate.'],
+  ['Physics first', 'Every result starts from the physical environment in which spacecraft operate.'],
   ['Operationally useful', 'A technically impressive feature that does not improve a real mission is not enough.'],
-  ['Autonomy with control', 'Autonomous systems must operate within clear safety and mission constraints.'],
-  ['Long-term architecture', 'Every layer should strengthen the infrastructure needed for larger fleets and more complex missions.'],
+  ['Traceable by design', 'Engineers can follow a result to its inputs, its model and the evidence behind that model.'],
+  ['Built for engineering teams', 'The software supports the judgement of the engineers who use it, and fits the way they work.'],
 ]
 
 export default function About() {
   return (
     <>
       <section className="bench" aria-label="Introduction">
-        <PageHead title="Engineering the future of space, starting with simulation.">
-          <p>Ikirere Orbital Labs makes <Link to="/systems" className="link text-ink">IkirereSim</Link>, software for designing a satellite and flying its mission on a computer before it is built.</p>
-          <p className="mt-4">
-            <a href="https://orbit.ikirere.com" target="_blank" rel="noopener" className="link">IkirereOrbit</a> follows what is already in orbit. <Link to="/research" className="link">IkirereMesh</Link> and
-            the <Link to="/hardware" className="link">Horizon-1</Link> spacecraft are research.
-          </p>
+        <PageHead title="Building the software infrastructure behind better satellite missions.">
+          <p>We develop engineering software that helps satellite builders make informed design decisions, validate mission requirements and reduce risk before manufacturing.</p>
+          <p className="mt-7"><Link to="/systems" className="button">Explore IkirereSim</Link></p>
         </PageHead>
       </section>
 
@@ -46,15 +44,14 @@ export default function About() {
         </div>
       </section>
 
-      <section id="vision" className="night landing relative isolate overflow-hidden" aria-labelledby="vision-title">
+      <section id="purpose" className="night landing relative isolate overflow-hidden" aria-labelledby="purpose-title">
         {/* The picture is black around the Earth. Screened over the surface, its edges disappear. */}
         <img src={asset('/media/africa-night-1920.webp')} srcSet={`${asset('/media/africa-night-1080.webp')} 1080w, ${asset('/media/africa-night-1920.webp')} 1920w, ${asset('/media/africa-night.webp')} 3840w`} sizes="(min-width: 64rem) 120vw, 200vw"
           width={3840} height={2156} loading="lazy" alt="" className="absolute top-0 left-1/2 -z-10 h-[26rem] w-auto max-w-none -translate-x-[38%] mix-blend-screen sm:h-[34rem] lg:h-full lg:-translate-x-[24%]" />
         <div className="wrap band">
           <div className="pt-[20.5rem] sm:pt-[27rem] lg:w-1/2 lg:pt-0 lg:pr-12">
-            <h2 id="vision-title" className="heading max-w-[15ch]">Our long-term vision: autonomous orbital infrastructure.</h2>
-            <p className="lead mt-7">A coordinated fleet of multipurpose spacecraft that provides telecommunications, Earth observation and security. Customers use the capability they need without carrying the full burden of designing, launching and operating spacecraft of their own.</p>
-            <p className="mt-5 text-ink-2">The ambition is infrastructure: not a single software product, and not a single satellite, but the systems required to engineer, understand and operate increasingly autonomous spacecraft.</p>
+            <h2 id="purpose-title" className="heading max-w-[15ch]">Better decisions, before the expensive ones.</h2>
+            <p className="lead mt-7">The decisions that determine a mission’s outcome are made long before launch. IkirereSim gives engineering teams the means to test them first.</p>
             <dl className="rows mt-12">
               {CAPABILITIES.map(([name, text]) => (
                 <div key={name} className="py-5"><dt className="title">{name}</dt><dd className="mt-1 text-ink-2">{text}</dd></div>
@@ -67,20 +64,16 @@ export default function About() {
       <section className="bench band" aria-labelledby="principles">
         <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.7fr]">
           <div>
-            <h2 id="principles" className="heading">Build. Validate. Operate.</h2>
-            <p className="mt-6 max-w-[34em] text-ink-2">We work from physics, engineering constraints and real operational requirements, building systems that can be tested, measured and progressively trusted with more responsibility.</p>
+            <h2 id="principles" className="heading">Design. Simulate. Validate.</h2>
+            <p className="mt-6 max-w-[34em] text-ink-2">We work from physics, engineering constraints and real operational requirements, and build software that can be tested, measured and trusted.</p>
           </div>
           <dl className="grid gap-x-12 gap-y-9 sm:grid-cols-2">
             {PRINCIPLES.map(([name, text]) => <div key={name} className="border-t border-line pt-5"><dt className="title">{name}</dt><dd className="mt-2 text-ink-2">{text}</dd></div>)}
           </dl>
-          <div className="lg:col-span-2 mt-4 grid gap-x-16 gap-y-5 border-t border-line pt-10 lg:grid-cols-[1fr_1.7fr]">
-            <h2 className="title">Partners</h2>
-            <p className="max-w-[46em] text-ink-2">Ikirere works with technology partners in the United States: Kingdom Built Technologies, on IkirereOrbit and orbital intelligence, and Tirion Industries, bringing satellite and space-domain capability into defense and security intelligence.</p>
-          </div>
         </div>
       </section>
 
-      <Closing title="Planning a satellite mission?">Bring it to us while it is still on paper. We fly it in IkirereSim, and show you whether it does its job.</Closing>
+      <Closing title="Planning a satellite mission?">See how IkirereSim can support your team, from first requirements to a validated design.</Closing>
     </>
   )
 }

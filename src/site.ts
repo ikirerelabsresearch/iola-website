@@ -17,53 +17,55 @@ export interface PageMeta {
   surface: Surface
   /** Share picture in /public/og. */
   image: string
+  /** Company history: still at its address, but no page links to it and search engines are asked to leave it out. */
+  archived?: true
 }
 
 export const PAGES: Record<string, PageMeta> = {
   '/': {
     title: 'The mission validation sandbox for satellite builders | Ikirere',
-    description: 'IkirereSim is software for designing a satellite and flying its mission on a computer before you build it. For satellite makers and operators, space agencies and universities.',
+    description: 'IkirereSim is an engineering platform for designing, simulating and validating satellite missions before committing capital to manufacturing.',
     surface: 'night', image: 'home',
   },
   '/systems': {
     title: 'IkirereSim: validate your mission before you engineer | Ikirere',
-    description: 'Design a satellite, fly its mission on your own computer, and see which requirements it meets, by how much and why, before anything is built.',
+    description: 'Configure a spacecraft, simulate its complete mission and evaluate the design against your requirements before manufacturing.',
     surface: 'night', image: 'systems',
   },
   '/evidence': {
-    title: 'How IkirereSim was checked | Ikirere',
-    description: 'Every model in IkirereSim: what it computes, how it was checked and what it leaves out.',
+    title: 'Verification & validation | IkirereSim',
+    description: 'The model register of IkirereSim: what each engineering model computes, how it was verified and the scope of that verification.',
     surface: 'bench', image: 'evidence',
   },
   '/about': {
     title: 'Company | Ikirere Orbital Labs',
-    description: 'Ikirere Orbital Labs makes IkirereSim, software for designing a satellite and flying its mission before it is built. The founders, the advisors and what the company is working towards.',
+    description: 'Ikirere Orbital Labs develops engineering software that helps satellite builders make informed design decisions, validate mission requirements and reduce risk before manufacturing.',
     surface: 'bench', image: 'about',
   },
   '/research': {
     title: 'Research | Ikirere',
-    description: 'Orbital dynamics, spacecraft systems modelling, space domain awareness and bounded autonomy: the engineering questions Ikirere works on, and how to work on them with us.',
+    description: 'Research in orbital dynamics, spacecraft systems modelling and autonomy, and how to collaborate with Ikirere on independent model validation.',
     surface: 'bench', image: 'research',
   },
   '/careers': {
     title: 'Careers | Ikirere',
-    description: 'Ikirere is a small team working on spacecraft engineering, simulation, orbital mechanics and autonomy. Tell us what you have built and what you want to work on.',
+    description: 'Build the engineering software satellite teams rely on. Work across simulation, orbital mechanics, spacecraft modelling and product engineering at Ikirere.',
     surface: 'bench', image: 'careers',
   },
   '/updates': {
     title: 'Updates | Ikirere',
-    description: 'Releases, engineering milestones and partnerships from Ikirere Orbital Labs.',
+    description: 'IkirereSim releases and engineering milestones from Ikirere Orbital Labs.',
     surface: 'bench', image: 'updates',
   },
   '/contact': {
-    title: 'Request an IkirereSim pilot | Ikirere',
-    description: 'Tell us what your satellite has to do. We fly the mission in IkirereSim, and go through the result with you: which requirements it meets, by how much, and why.',
+    title: 'Let’s discuss your mission | Ikirere',
+    description: 'Request an IkirereSim product demo or technical evaluation, or talk to us about enterprise licensing and partnership.',
     surface: 'bench', image: 'contact',
   },
   '/hardware': {
     title: 'Horizon-1 spacecraft concept | Ikirere',
     description: 'Horizon-1 is a flat satellite concept, 400 × 400 × 100 mm. Turn it, open it up and inspect its subsystems in 3D.',
-    surface: 'bench', image: 'hardware',
+    surface: 'bench', image: 'hardware', archived: true,
   },
 }
 

@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import Closing from '../components/Closing'
+import Film from '../components/Film'
 import PageHead from '../components/PageHead'
 
 const AREAS: [string, string, 'accent' | 'none', string][] = [
@@ -7,9 +8,9 @@ const AREAS: [string, string, 'accent' | 'none', string][] = [
   ['Spacecraft systems modelling', 'Active research', 'accent', 'Power, thermal, communications, attitude, payload and the interactions between subsystems.'],
   ['Space domain awareness', 'Active research', 'accent', 'Orbital traffic, conjunction risk, object behaviour and operational context.'],
   ['Autonomous mission systems', 'Research and development', 'none', 'Planning, coordination, decision-making, learning and safe autonomous operations.'],
-  ['Simulation-to-flight systems', 'Research and development', 'none', 'Keeping simulation, ground software and future flight systems technically coherent.'],
+  ['Simulation-to-flight systems', 'Research and development', 'none', 'Keeping simulation, ground software and flight software technically consistent.'],
 ]
-/** Comparisons the register says have not been made, and the data that would make each one. */
+/** Comparisons the register says have not been made, and the data each one needs. */
 const WANTED: [string, string, string][] = [
   ['thermal_network', 'Spacecraft temperatures', 'Temperatures a small satellite recorded in flight, with its orbit, attitude and layout.'],
   ['orbit_propagation', 'Orbit over longer spans, with drag', 'Precise orbits of a satellite in low Earth orbit, with its mass and cross-section.'],
@@ -25,7 +26,7 @@ export default function Research() {
     <>
       <section className="bench" aria-label="Introduction">
         <PageHead title="Research must change what we can build.">
-          Our research is tied directly to the systems we engineer. We work on problems where a better model, algorithm or architecture improves how spacecraft are designed, operated or trusted to decide for themselves.
+          Our research strengthens the engineering software we build. We focus on problems where a better model, algorithm or architecture improves how satellite missions are designed, analysed and operated.
         </PageHead>
         <div className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">
           <h2 className="sr-only">Research areas</h2>
@@ -44,12 +45,11 @@ export default function Research() {
       <section className="night band" aria-labelledby="wanted">
         <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.55fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 id="wanted" className="heading max-w-[13ch]">Measurements we are looking for.</h2>
+            <h2 id="wanted" className="heading max-w-[15ch]">Collaborate on independent model validation.</h2>
             <div className="lead mt-6 max-w-[32em] space-y-4">
-              <p>IkirereSim gets better with every comparison against a real satellite. These are the ones that would help most.</p>
-              <p>If you hold such data, we would like to make the comparison with you.</p>
+              <p>We invite operators, laboratories and universities to correlate IkirereSim’s models with measured data. These studies are our priorities.</p>
             </div>
-            <a href="mailto:research@ikirere.com?subject=Data%20for%20a%20model%20comparison" className="button solid mt-8">Offer a comparison</a>
+            <a href="mailto:research@ikirere.com?subject=Validation%20study%20proposal" className="button solid mt-8">Propose a validation study</a>
           </div>
           <ul className="rows">
             {WANTED.map(([id, name, data]) => (
@@ -75,7 +75,29 @@ export default function Research() {
         </div>
       </section>
 
-      <Closing title="Read what we can already show." to="/evidence" action="See how it was checked">Every model in IkirereSim, what it computes, how it was checked and what it leaves out.</Closing>
+      <section id="orbit" className="bench band landing" aria-labelledby="orbit-title">
+        <div className="wrap">
+          <p className="lead mb-[clamp(2.5rem,5vw,4rem)] border-b border-line pb-6 text-ink">Research platforms</p>
+          <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
+            <div>
+              <h2 id="orbit-title" className="heading">IkirereOrbit</h2>
+              <p className="lead mt-1 text-ink">Orbital awareness</p>
+              <p className="mt-6 max-w-[34em] text-ink-2">Track satellites and debris, assess close approaches, and maintain a view of the environment around a spacecraft.</p>
+              <p className="mt-7"><a href="https://orbit.ikirere.com" target="_blank" rel="noopener" className="button">Open IkirereOrbit</a></p>
+            </div>
+            <Film name="ikirere-orbit" title="IkirereOrbit: following objects in orbit" length="1:00" />
+          </div>
+          <div id="mesh" className="scroll-mt-8 mt-[clamp(4rem,8vw,7rem)] grid gap-x-16 gap-y-6 border-t border-line pt-[clamp(3rem,5vw,4.5rem)] lg:grid-cols-[1fr_1.35fr]">
+            <div>
+              <h2 className="heading">IkirereMesh</h2>
+              <p className="lead mt-1 text-ink">Bounded autonomy</p>
+            </div>
+            <p className="max-w-[40em] text-ink-2">A research programme on how satellites can plan and coordinate within set safety limits, and how to verify afterwards that every decision stayed inside them.</p>
+          </div>
+        </div>
+      </section>
+
+      <Closing title="See the evidence behind IkirereSim." to="/evidence" action="Verification &amp; validation">Every model in the current release: what it computes, how it was verified and the scope of that verification.</Closing>
     </>
   )
 }

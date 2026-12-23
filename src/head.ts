@@ -15,7 +15,7 @@ const SOFTWARE = {
   screenshot: `${SITE_URL}/sim/requirements-1440.webp`, publisher: organization,
 }
 const FILM = {
-  '@type': 'VideoObject', name: 'IkirereSim: one mission from a sentence to a verdict', description: 'A spacecraft mission over Kigali, stated, designed, flown and judged in IkirereSim.',
+  '@type': 'VideoObject', name: 'IkirereSim: one mission from a sentence to a verdict', description: 'A spacecraft mission over Kigali, defined, designed, simulated and evaluated in IkirereSim.',
   thumbnailUrl: `${SITE_URL}/media/ikirere-sim-poster.jpg`, contentUrl: `${SITE_URL}/media/ikirere-sim.mp4`, uploadDate: '2026-12-10T00:00:00Z', duration: 'PT1M34S', publisher: organization,
 }
 
@@ -31,6 +31,7 @@ export function headFor(path: string) {
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}" />`,
+    ...(meta.archived ? ['<meta name="robots" content="noindex" />'] : []),
     `<meta name="theme-color" content="${THEME[meta.surface]}" />`,
     ...(known ? [
       `<link rel="canonical" href="${url}" />`,

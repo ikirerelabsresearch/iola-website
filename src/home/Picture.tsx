@@ -1,5 +1,5 @@
 /**
- * The picture the third flight brought home: all of Kigali on the left, and on the right the piece under the frame at full
+ * The picture the third simulation formed: all of Kigali on the left, and on the right the piece under the frame at full
  * size. The full picture is seventeen million pixels, so it is cut into tiles and only those in view are fetched.
  */
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
@@ -73,10 +73,10 @@ export default function Picture() {
           <h2 id="picture" className="heading max-w-[14ch]">See the picture before you buy the camera.</h2>
           <div className="max-w-[37em]">
             <p className="lead">
-              This is how IkirereSim expects Kigali to look from that satellite. It works the picture out from where the satellite is, where it points and what its camera can do, over real
-              measurements of the ground. Then it checks the picture: is the city in it, is there enough light, is it blurred, is there cloud in the way? This one passes.
+              Evaluate a payload’s output before procurement. IkirereSim generates the image from the simulated orbit, pointing and camera, over measured ground data, then assesses target
+              coverage, illumination, blur and cloud. This image passes every check.
             </p>
-            <p className="mt-4 font-medium">This is a simulated picture, made from satellite measurements of July 2024. It is not a photograph. It shows nothing smaller than 9 metres, because the measurements do not.</p>
+            <p className="mt-4 font-medium">Simulated image, not a photograph. Generated from satellite measurements of July 2024, which limit its finest detail to 9 metres.</p>
           </div>
         </div>
 

@@ -2,3 +2,12 @@ textarea.field { resize: vertical; min-height: 5.5rem; }
 select.field { appearance: none; padding-right: 2.5rem; background: var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23636369' stroke-width='1.5'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1rem center; }
 /* For programs only. A person never meets it, by eye, keyboard or screen reader. */
 .unseen { position: absolute; left: -200vw; width: 1px; height: 1px; overflow: hidden; }
+/* What the visitor came for: four cards, one chosen. The chosen one is marked as the steps on the home page are. */
+.choices { display: grid; gap: .75rem; min-width: 0; }
+.choices legend { margin-bottom: .75rem; }
+.choices label { position: relative; display: flex; flex-direction: column; gap: .15rem; padding: .9rem 1.1rem 1rem; border-radius: 10px; background: var(--raised); box-shadow: 0 0 0 1px var(--line-2); cursor: pointer; transition: box-shadow .18s; }
+.choices label:hover { box-shadow: 0 0 0 1px var(--ink-3); }
+.choices label:has(:checked) { box-shadow: 0 0 0 2px var(--accent); }
+.choices label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+.choices input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+@media (min-width: 40rem) { .choices { grid-template-columns: 1fr 1fr; } .choices legend { grid-column: 1 / -1; } }

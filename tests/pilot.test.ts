@@ -4,6 +4,7 @@ import { afterEach, test } from 'node:test'
 import { briefOf, POST, problemsWith, subjectOf, type PilotRequest } from '../api/pilot.ts'
 
 const REQUEST: PilotRequest = {
+  interest: 'evaluation',
   need: 'Photograph three places a day and send every picture home.', when: 'Within a month',
   name: 'A. Engineer', email: 'engineer@example.org', organisation: 'Example Space', mission: '',
 }
@@ -32,8 +33,8 @@ test('a mission from the sandbox can stand in for the need, and leads the messag
   const brought = { ...REQUEST, need: '', mission: 'Picture Kigali in daylight.' }
   assert.deepEqual(problemsWith(brought), {})
   const brief = briefOf({ ...brought, need: REQUEST.need })
-  assert.ok(brief.indexOf('Mission from the sandbox') < brief.indexOf('What they need'))
-  assert.ok(!briefOf(brought).includes('What they need'))
+  assert.ok(brief.indexOf('Mission from the sandbox') < brief.indexOf('In their words'))
+  assert.ok(!briefOf(brought).includes('In their words'))
 })
 
 test('a request reaches the team by email, answerable to its sender', async () => {
@@ -44,8 +45,14 @@ test('a request reaches the team by email, answerable to its sender', async () =
   assert.equal(mails.length, 1)
   assert.deepEqual(mails[0].to, ['research@ikirere.com'])
   assert.equal(mails[0].reply_to, REQUEST.email)
-  assert.equal(mails[0].subject, 'IkirereSim pilot request: Example Space')
-  for (const said of [REQUEST.need, 'Within a month', 'Picture Kigali in daylight.']) assert.ok(mails[0].text.includes(said), said)
+  assert.equal(mails[0].subject, 'Technical evaluation: Example Space')
+  for (const said of ['Request: Technical evaluation', REQUEST.need, 'Within a month', 'Picture Kigali in daylight.']) assert.ok(mails[0].text.includes(said), said)
+})
+
+test('an unknown kind of request is read as a demo', async () => {
+  const mails = mailService()
+  for (const interest of ['', 'toString', 7, undefined]) assert.equal((await post({ ...REQUEST, interest })).status, 200)
+  assert.ok(mails.every(m => m.subject === 'Product demo: Example Space'))
 })
 
 test('a line break in a name or an organisation cannot start a line of its own', () => {

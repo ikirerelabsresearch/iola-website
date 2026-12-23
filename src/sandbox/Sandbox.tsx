@@ -213,8 +213,8 @@ export default function Sandbox({ children }: { children: ReactNode }) {
           <p className="note legend"><span className="text-ink">Try it: design a satellite that can take this picture.</span> <span>The light bands are the ground its camera can see in daylight that day.</span></p>
           <div className="mission">
             <p className="sentence">
-              Picture <Pick label="Target" value={mission.target.name} options={targets.map(t => [t.name, t.name])} onChange={name => change({ target: targets.find(t => t.name === name)! })} /> in
-              daylight and bring the file home to <Pick label="Ground station" value={mission.station.name} options={STATIONS.map(s => [s.name, s.name])} onChange={name => change({ station: STATIONS.find(s => s.name === name)! })} /> within{' '}
+              Image <Pick label="Target" value={mission.target.name} options={targets.map(t => [t.name, t.name])} onChange={name => change({ target: targets.find(t => t.name === name)! })} /> in
+              daylight and downlink the file to <Pick label="Ground station" value={mission.station.name} options={STATIONS.map(s => [s.name, s.name])} onChange={name => change({ station: STATIONS.find(s => s.name === name)! })} /> within{' '}
               <Pick label="Deadline" value={String(mission.needs.deadlineHours)} options={DEADLINES.map(h => [String(h), deadline(h)])} onChange={h => change(withDeadline(mission, Number(h)))} />.
             </p>
             <div className="finding">
@@ -222,12 +222,12 @@ export default function Sandbox({ children }: { children: ReactNode }) {
               <p className="reason">
                 {search?.state === 'none'
                   ? `${search.tried} designs tried, and none meets all four. Allow more time, or receive the file at a station nearer to ${mission.target.name}.`
-                  : <>{changed && <>{changed.words} </>}{reason}{query === FLOWN && <> <a href="#flown" className="link">We flew this one in IkirereSim</a></>}</>}
+                  : <>{changed && <>{changed.words} </>}{reason}{query === FLOWN && <> <a href="#flown" className="link">See the full IkirereSim simulation</a></>}</>}
               </p>
             </div>
             <div className="ways">
               {result.achieved
-                ? <Link to={`/contact?${query}`} className="button solid">Request a pilot with this mission</Link>
+                ? <Link to={`/contact?for=evaluation&${query}`} className="button solid">Evaluate this mission in IkirereSim</Link>
                 : <>
                     {enough && !searching && <button type="button" className="button" onClick={wait}>Give it {deadline(enough)} instead</button>}
                     <button type="button" className="button" onClick={redesign} disabled={searching}>{searching ? `Trying design ${search.tried}` : 'Find a design that passes'}</button>
@@ -252,7 +252,7 @@ export default function Sandbox({ children }: { children: ReactNode }) {
 
         <noscript><p className="note model">The controls need JavaScript. Without it, this is the mission that the page opens with.</p></noscript>
         <p className="note model">
-          This is a quick estimate, made in your browser. IkirereSim flies the whole mission, and also follows where the satellite points, how warm it gets and what its picture looks like.
+          This is a quick estimate, calculated in your browser. IkirereSim simulates the complete mission, including attitude, temperature and image formation.
         </p>
       </div>
     </section>

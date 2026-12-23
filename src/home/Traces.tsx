@@ -1,6 +1,6 @@
 /**
- * The battery in three flights of one mission, on one clock: the last hours, around the picture. The key gives the lowest charge of each
- * whole flight. A crosshair reads all three at one moment instead. The flight that breaks the limit is drawn in ink.
+ * The battery in three simulations of one mission, on one clock: the last hours, around the picture. The key gives the lowest charge of each
+ * whole simulation. A crosshair reads all three at one moment instead. The one that breaks the limit is drawn in ink.
  */
 import { useState, type CSSProperties } from 'react'
 import { FLIGHTS, WINDOW } from '../data/flight'
@@ -26,7 +26,7 @@ const readings = (i: number) => {
   const s = from + i * STEP
   return { s, time: `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`, light: inShadow(s) ? 'In shadow' : 'In sunlight', charge: FLIGHTS.map(f => `${fixed(chargeAt(f.trace, s))} %`) }
 }
-/** Where the keyboard takes hold of the chart: the lowest charge of the flight that fails. */
+/** Where the keyboard takes hold of the chart: the lowest charge of the simulation that fails. */
 const OPENS_AT = Math.round((FLIGHTS[0].lowest.at - from) / STEP)
 const spoken = (r: ReturnType<typeof readings>) => `After ${r.time}. ${r.light}. ${FLIGHTS.map((f, i) => `${DESIGNS[f.id]}: ${r.charge[i]}`).join('. ')}.`
 
@@ -42,8 +42,8 @@ export default function Traces() {
   return (
     <figure className="traces figure">
       <figcaption>
-        <p className="title">How full the battery is</p>
-        <p className="reading text-ink-2">{now ? `After ${now.time}, ${now.light.toLowerCase()}` : 'Lowest in the whole flight'}</p>
+        <p className="title">Battery state of charge</p>
+        <p className="reading text-ink-2">{now ? `After ${now.time}, ${now.light.toLowerCase()}` : 'Lowest over the full simulation'}</p>
       </figcaption>
       <ul className="legend-of-flights">
         {FLIGHTS.map((f, i) => (
@@ -59,17 +59,17 @@ export default function Traces() {
           <path d={`M0 ${y(floor)}H1000`} className="limit" />
           {FLIGHTS.map((f, i) => <path key={f.id} d={paths[i]} className="trace" data-flight={f.id} />).reverse()}
         </svg>
-        <em style={{ left: `${x(pictureAt)}%` }}><span>Picture taken</span></em>
+        <em style={{ left: `${x(pictureAt)}%` }}><span>Image taken</span></em>
         {now && <div className="cross" aria-hidden>{FLIGHTS.map(f => <i key={f.id} data-flight={f.id} style={{ top: `${y(chargeAt(f.trace, now.s))}%` }} />)}</div>}
         <input type="range" min={0} max={moments} value={at ?? OPENS_AT} onChange={e => setAt(Number(e.target.value))} onPointerMove={e => { if (e.pointerType === 'mouse') follow(e) }} onPointerLeave={e => { if (e.pointerType === 'mouse') setAt(null) }}
           onFocus={() => setAt(m => m ?? OPENS_AT)} onBlur={() => setAt(null)}
           aria-label="Moment of the mission" aria-valuetext={spoken(readings(at ?? OPENS_AT))} />
       </div>
       <div className="hours-of-flight" aria-hidden>{WINDOW.marks.map(h => <span key={h} style={{ left: `${x(h * 3600)}%` }}>{h} h</span>)}</div>
-      <p className="note mt-3">In percent, over the last hours of the mission. In the darker bands the satellite is in the Earth’s shadow and makes no power. Below the red line the mission fails.</p>
+      <p className="note mt-3">Simulated, in percent, over the final hours of the mission. Darker bands are eclipse, with no solar generation. The red line is the minimum the mission allows.</p>
       <details className="small mt-3">
         <summary className="link w-fit">Show the figures as a table</summary>
-        <div className="scroller" tabIndex={0} role="region" aria-label="How full the battery is with each design">
+        <div className="scroller" tabIndex={0} role="region" aria-label="Battery state of charge with each design">
           <table>
             <thead><tr><th scope="col">Time</th><th scope="col">Light</th>{FLIGHTS.map(f => <th key={f.id} scope="col">{DESIGNS[f.id]}</th>)}</tr></thead>
             <tbody>

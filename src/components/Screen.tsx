@@ -2,13 +2,13 @@
 import { asset } from '../site'
 
 const SCREENS = {
-  define: 'The Requirements page before a flight: seven numbered requirements, each with the value the mission has to keep, and every one still marked Not run.',
+  define: 'The Requirements page before a simulation: seven numbered requirements, each with the value the mission has to keep, and every one still marked Not run.',
   configure: 'The Components page: a 3D model of the 12U spacecraft with its two solar wings, put together from thirteen parts of the catalogue.',
-  simulate: 'The World page, four days into the mission: the Earth with Africa in daylight, a green line for the radio contact with the ground station in Kigali, and the controls that play the flight.',
-  evaluate: 'The Compare page, with two flights of one mission side by side. One setting differs: where the satellite points between pictures. Below it, each requirement has its result in both flights. The battery fell to 18.7 % in the first, which does not meet the limit of 30 %, and to 57.7 % in the second, which does.',
-  requirements: 'The Requirements page after the flight: seven numbered requirements with the required value, the measured value and the margin of each. Six are met. The battery, at 18.67 % against 30 %, is not.',
+  simulate: 'The World page, four days into the mission: the Earth with Africa in daylight, a green line for the radio contact with the ground station in Kigali, and the controls that play the simulation.',
+  evaluate: 'The Compare page, with two simulations of one mission side by side. One setting differs: where the satellite points between pictures. Below it, each requirement has its result in both. The battery fell to 18.7 % in the first, which does not meet the limit of 30 %, and to 57.7 % in the second, which does.',
+  requirements: 'The Requirements page after the simulation: seven numbered requirements with the required value, the measured value and the margin of each. Six are met. The battery, at 18.67 % against 30 %, is not.',
   design: 'The Design overview: a 3D model of the 12U spacecraft with its two solar wings, its mass of 7.37 kg, its 13 components and a readiness of Conditional.',
-  telemetry: 'The Telemetry page over the last ten hours of the failed flight. The battery climbs to 55 % and falls below 30 % once in every orbit, and solar generation is zero except while the spacecraft breaks off to recharge.',
+  telemetry: 'The Telemetry page over the last ten hours of the simulation that missed a requirement. The battery climbs to 55 % and falls below 30 % once in every orbit, and solar generation is zero except while the spacecraft breaks off to recharge.',
   pictures: 'The Pictures page: the simulated picture of Kigali, judged Usable and delivered, with its outline on the ground.',
 }
 export type ScreenName = keyof typeof SCREENS

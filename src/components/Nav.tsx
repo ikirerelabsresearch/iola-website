@@ -66,10 +66,10 @@ export default function Nav() {
             // A section of the home page is never the page the visitor is on.
             ? <Link key={to} to={to} className={`${ITEM} text-ink-2`}>{label}</Link>
             : <NavLink key={to} to={to} {...early(to)} className={({ isActive }) => `${ITEM} ${isActive ? 'text-ink' : 'text-ink-2'}`}>{label}</NavLink>)}
-          <Link to="/contact" {...early('/contact')} className="button solid compact ml-3">Request a pilot</Link>
+          <Link to="/contact" {...early('/contact')} className="button solid compact ml-3">Request a demo</Link>
         </nav>
         <div className="flex items-center gap-2 lg:hidden">
-          <Link to="/contact" onClick={close} className="button compact max-[22rem]:hidden">Request a pilot</Link>
+          <Link to="/contact" onClick={close} className="button compact max-[22rem]:hidden">Request a demo</Link>
           <button type="button" className="-mr-3 flex h-12 items-center rounded-lg px-3 text-[0.9688rem] font-medium" aria-expanded={open} aria-controls="menu" onClick={() => setOpenedAt(open ? null : pathname)}>
             {open ? 'Close' : 'Menu'}
           </button>
@@ -78,11 +78,10 @@ export default function Nav() {
       {open && (
         <nav id="menu" aria-label="Main" className={`${surface} fixed inset-x-0 top-[68px] bottom-0 overflow-y-auto border-t border-line lg:hidden`}>
           <div className="wrap flex min-h-full flex-col pt-4 pb-10">
-            {[...LINKS, { label: 'Careers', to: '/careers' }, { label: 'Horizon-1', to: '/hardware' }].map(({ label, to }) => (
+            {[...LINKS, { label: 'Careers', to: '/careers' }].map(({ label, to }) => (
               <Link key={to} to={to} onClick={close} className="border-b border-line py-4 text-2xl font-medium tracking-tight">{label}</Link>
             ))}
-            <Link to="/contact" onClick={close} className="button solid mt-8">Request a pilot</Link>
-            <a href="https://orbit.ikirere.com" target="_blank" rel="noopener noreferrer" className="button mt-3">Open IkirereOrbit</a>
+            <Link to="/contact" onClick={close} className="button solid mt-8">Request a demo</Link>
           </div>
         </nav>
       )}

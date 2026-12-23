@@ -4,19 +4,18 @@ import Logo from './Logo'
 
 const COLUMNS = [
   { heading: 'IkirereSim', links: [
-    { label: 'What it does', to: '/systems' },
+    { label: 'Product', to: '/systems' },
     { label: 'Who it is for', to: '/#who' },
-    { label: 'How it was checked', to: '/evidence' },
-    { label: 'Request a pilot', to: '/contact' },
+    { label: 'Verification & validation', to: '/evidence' },
+    { label: 'Request a demo', to: '/contact' },
   ] },
-  { heading: 'Other work', links: [
-    { label: 'IkirereOrbit', to: '/systems#orbit' },
-    { label: 'IkirereMesh', to: '/systems#mesh' },
-    { label: 'Horizon-1 concept', to: '/hardware' },
+  { heading: 'Research', links: [
+    { label: 'Research areas', to: '/research' },
+    { label: 'IkirereOrbit', to: '/research#orbit' },
+    { label: 'IkirereMesh', to: '/research#mesh' },
   ] },
   { heading: 'Company', links: [
     { label: 'About', to: '/about' },
-    { label: 'Research', to: '/research' },
     { label: 'Careers', to: '/careers' },
     { label: 'Updates', to: '/updates' },
   ] },
@@ -30,7 +29,7 @@ export default function Footer() {
       <div className="wrap grid grid-cols-2 gap-x-8 gap-y-12 py-16 sm:grid-cols-4 lg:grid-cols-[1.9fr_1fr_1fr_1fr_1.1fr]">
         <div className="col-span-2 sm:col-span-4 lg:col-span-1">
           <Logo />
-          <p className="small mt-6 max-w-[26em] text-ink-2">Ikirere Orbital Labs makes IkirereSim, software for designing a satellite and flying its mission on a computer before it is built.</p>
+          <p className="small mt-6 max-w-[26em] text-ink-2">Ikirere Orbital Labs develops IkirereSim, the engineering platform for designing, simulating and validating satellite missions before manufacturing.</p>
           <p className="motto mt-5">That all humanity succeeds.</p>
         </div>
         {COLUMNS.map(({ heading, links }) => (

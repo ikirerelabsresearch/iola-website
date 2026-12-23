@@ -22,12 +22,12 @@ const ladder = `<div class="ladder">${LEVELS.map(l => l.id).filter(id => MODELS.
 const CARDS = {
   home: ['The mission validation sandbox for satellite builders.', globe],
   systems: ['Validate your mission before you engineer.', screen('requirements'), 'narrow'],
-  evidence: ['How the numbers were checked.', ladder],
-  about: ['Engineering the future of space, starting with simulation.', right('media/africa-night-1920.webp', 'height: 820px; left: 210px; top: -70px')],
+  evidence: ['Verification &amp; validation', ladder],
+  about: ['Building the software infrastructure behind better satellite missions.', right('media/africa-night-1920.webp', 'height: 820px; left: 210px; top: -70px')],
   research: ['Research must change what we can build.', fill('media/night-limb-1920.webp')],
   careers: ['Work on something that has to survive reality.', right('media/cubesat-release-1920.webp', 'height: 700px; left: 360px; top: -10px'), 'narrow'],
   updates: ['Updates from Ikirere.', screen('pictures'), 'narrow'],
-  contact: ['Request an IkirereSim pilot.', fill('media/lake-albert-1920.webp')],
+  contact: ['Let’s discuss your mission.', fill('media/lake-albert-1920.webp')],
   hardware: ['Horizon-1, a spacecraft concept.', right('media/horizon-1.webp', 'height: 720px; left: 0; top: -60px'), 'light'],
 }
 

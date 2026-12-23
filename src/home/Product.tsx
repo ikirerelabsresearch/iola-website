@@ -11,24 +11,24 @@ import './product.css'
 /** `tab` is where the application draws the tab of the step: from the left and across, in the 1,440 pixels of the window. */
 const STEPS: { screen: ScreenName; name: string; ask: string; body: string; shown: string; tab: [number, number] }[] = [
   {
-    screen: 'define', name: 'Define', ask: 'What must the satellite achieve?', tab: [548, 78],
-    body: 'Say what it has to do, where, and by when. These become the requirements that the flight is judged on.',
-    shown: 'The Mission page before a flight: seven requirements, and none of them tested yet.',
+    screen: 'define', name: 'Define', ask: 'Mission objectives and requirements', tab: [548, 78],
+    body: 'Set objectives, targets and constraints. They become the numbered requirements every simulation is evaluated against.',
+    shown: 'The Mission page before a simulation: seven requirements, ready to be evaluated.',
   },
   {
-    screen: 'configure', name: 'Configure', ask: 'What will do it?', tab: [638, 74],
-    body: 'Put the satellite together from a catalogue of typical parts, choosing the ones nearest to yours. Its mass, power and data are worked out again after every change.',
-    shown: 'The Design page: a satellite of thirteen parts, drawn from their sizes.',
+    screen: 'configure', name: 'Configure', ask: 'Spacecraft and subsystems', tab: [638, 74],
+    body: 'Build the spacecraft from a component catalogue, selecting the closest match to your hardware. Mass, power and data budgets update with every change.',
+    shown: 'The Design page: a spacecraft of thirteen components, drawn to their dimensions.',
   },
   {
-    screen: 'simulate', name: 'Simulate', ask: 'What happens in orbit?', tab: [722, 84],
-    body: 'Fly the mission. See where the satellite is, how much power it has, how warm it gets and when it can send data to the ground.',
-    shown: 'The Simulate page, four days into the mission. The green dot is the ground station in Kigali, and the line from it is the radio link to the satellite.',
+    screen: 'simulate', name: 'Simulate', ask: 'Mission performance in orbit', tab: [722, 84],
+    body: 'Run the complete mission. Orbit, attitude, power, temperature, data and ground contacts are simulated on one timeline.',
+    shown: 'The Simulate page, four days into the mission. The green line is the radio link between the spacecraft and the ground station in Kigali.',
   },
   {
-    screen: 'evaluate', name: 'Evaluate', ask: 'Did it do its job?', tab: [812, 82],
-    body: 'See which requirements were met, by how much, and why. Change one thing, fly again and compare.',
-    shown: 'The Analyze page, comparing two flights. In the first the battery fell to 18.7 %, so one requirement is not met. The next section tells how that was put right.',
+    screen: 'evaluate', name: 'Evaluate', ask: 'Results against requirements', tab: [812, 82],
+    body: 'See which requirements are met, with what margin, and why. Change the design, run it again and compare.',
+    shown: 'The Analyze page, comparing two simulations. In the first the battery falls to 18.7 %, so one requirement is not met. The next section shows how the design was corrected.',
   },
 ]
 
@@ -40,8 +40,8 @@ export default function Product() {
           <h2 id="product" className="heading max-w-[16ch]">Make better decisions before the expensive ones.</h2>
           <div className="max-w-[37em]">
             <p className="lead">
-              A mistake in a satellite is expensive to put right once it is being built, and often impossible once it is in orbit. IkirereSim helps you find it while the satellite is still a
-              design on your screen.
+              Design problems are expensive to correct once manufacturing begins, and often impossible to correct in orbit. IkirereSim helps your team find them while the design is still easy to
+              change.
             </p>
             <p className="mt-7"><Link to="/systems#film" className="button">Watch the film</Link></p>
           </div>
