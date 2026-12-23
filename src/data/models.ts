@@ -8,11 +8,11 @@ export type Level = 'unverified' | 'analytical' | 'reference' | 'hardware' | 'fl
 
 /** Weakest first. The first three meanings are the application's own words. */
 export const LEVELS: { id: Level; name: string; tone: 'none' | 'signal' | 'ok'; means: string }[] = [
-  { id: 'unverified', name: 'Unverified', tone: 'none', means: 'The model runs. No test compares it with an independent reference.' },
-  { id: 'analytical', name: 'Analytical', tone: 'signal', means: 'A test compares it with a closed-form, hand-written or published-number reference, for the cases stated.' },
-  { id: 'reference', name: 'Reference-validated', tone: 'ok', means: 'A test compares it with an independent published budget, instrument data or implementation and measures the residual, for the cases stated.' },
-  { id: 'hardware', name: 'Hardware in the loop', tone: 'none', means: 'Compared with real hardware on a bench. No such evidence exists yet.' },
-  { id: 'flight', name: 'Flight-correlated', tone: 'none', means: 'Compared with a spacecraft in orbit. No such evidence exists yet.' },
+  { id: 'unverified', name: 'Unverified', tone: 'none', means: 'The model runs, and no test compares it with anything independent yet.' },
+  { id: 'analytical', name: 'Analytical', tone: 'signal', means: 'A test compares it with an exact formula, a calculation by hand or a published number.' },
+  { id: 'reference', name: 'Reference-validated', tone: 'ok', means: 'A test compares it with independent published results, instrument data or another program, and measures the difference.' },
+  { id: 'hardware', name: 'Hardware in the loop', tone: 'none', means: 'Compared with real hardware on a bench. No model has this evidence yet.' },
+  { id: 'flight', name: 'Flight-correlated', tone: 'none', means: 'Compared with a spacecraft in orbit. No model has this evidence yet.' },
 ]
 
 export interface Model {

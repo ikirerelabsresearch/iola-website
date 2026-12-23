@@ -44,10 +44,10 @@ export default function Research() {
       <section className="night band" aria-labelledby="wanted">
         <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.55fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 id="wanted" className="heading max-w-[13ch]">Evidence we are looking for.</h2>
+            <h2 id="wanted" className="heading max-w-[13ch]">Measurements we are looking for.</h2>
             <div className="lead mt-6 max-w-[32em] space-y-4">
-              <p>Several of our models have never been compared with a measurement. These are the comparisons that would tell us most.</p>
-              <p>If you hold data that could settle one of them, we would like to make the comparison with you.</p>
+              <p>IkirereSim gets better with every comparison against a real satellite. These are the ones that would help most.</p>
+              <p>If you hold such data, we would like to make the comparison with you.</p>
             </div>
             <a href="mailto:research@ikirere.com?subject=Data%20for%20a%20model%20comparison" className="button solid mt-8">Offer a comparison</a>
           </div>
@@ -75,7 +75,7 @@ export default function Research() {
         </div>
       </section>
 
-      <Closing title="Read what we can already show." to="/evidence" action="Open the evidence register">Every model in IkirereSim, what it computes, how it was checked and what it leaves out.</Closing>
+      <Closing title="Read what we can already show." to="/evidence" action="See how it was checked">Every model in IkirereSim, what it computes, how it was checked and what it leaves out.</Closing>
     </>
   )
 }

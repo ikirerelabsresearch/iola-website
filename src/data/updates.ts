@@ -24,9 +24,9 @@ export const updates: Update[] = [
     image: '/sim/pictures-960.webp',
     size: [960, 600],
     body: [
-      'IkirereSim 1.6.1 was released on 20 November 2026. It is a desktop application for Windows in which an engineer states a mission, assembles the spacecraft, flies it and reads a verdict against every requirement, all in one project and without a network.',
-      'A run can bring home a picture. IkirereSim forms it from the recorded orbit, attitude and camera over ground measured by Sentinel-2, or by radar satellites, and says on every picture that it is simulated and where the ground came from.',
-      'Every model carries its evidence. Of the 34 models in this release, 7 are validated against an independent reference, 22 are checked against closed-form solutions and 5 are unverified.',
+      'IkirereSim 1.6.1 was released on 20 November 2026. It is software for Windows for designing a satellite and flying its mission before it is built, and it needs no internet connection to fly.',
+      'A flight can bring home a picture. IkirereSim works it out from the orbit, the direction the satellite points and its camera, over real measurements of the ground. Every such picture says that it is simulated, and where the ground came from.',
+      'Every model says how it was checked. Of the 34 models in this release, 7 are validated against an independent reference, 22 are checked against exact formulas, calculations by hand or published numbers, and 5 are not verified yet.',
     ],
   },
   {

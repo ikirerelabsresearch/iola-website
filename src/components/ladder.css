@@ -1,4 +1,4 @@
-/* The evidence ladder: five rungs, strongest at the top. */
+/* The evidence ladder: a rung to each level that holds a model, strongest at the top. */
 .ladder li { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1.25rem; align-items: center; padding-block: .95rem; }
 .ladder .name { font-weight: 500; }
 .ladder .count { grid-row: 1; grid-column: 2; font-size: 1.3rem; font-weight: 500; line-height: 1; text-align: right; }
@@ -9,8 +9,6 @@
 .ladder [data-level='reference'] { --tone: var(--ok); }
 .ladder [data-level='analytical'] { --tone: var(--signal); }
 .ladder [data-level='unverified'] { --tone: color-mix(in oklab, var(--ink) 38%, transparent); }
-.ladder [data-level='hardware'], .ladder [data-level='flight'] { color: var(--ink-3); }
-.ladder [data-level='hardware'] .squares, .ladder [data-level='flight'] .squares { display: none; }
 
 @media (min-width: 48rem) {
   .ladder li { grid-template-columns: 11.5rem 1fr 2rem; gap: .35rem 1.25rem; }

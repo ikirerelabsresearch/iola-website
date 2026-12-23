@@ -4,7 +4,7 @@ import { afterEach, test } from 'node:test'
 import { briefOf, POST, problemsWith, subjectOf, type PilotRequest } from '../api/pilot.ts'
 
 const REQUEST: PilotRequest = {
-  decision: 'Whether a 6U with a 30 W array can picture three sites a day.', today: 'A spreadsheet.', when: 'Within a month',
+  need: 'Photograph three places a day and send every picture home.', when: 'Within a month',
   name: 'A. Engineer', email: 'engineer@example.org', organisation: 'Example Space', mission: '',
 }
 const realFetch = globalThis.fetch, realError = console.error
@@ -24,16 +24,16 @@ function mailService(status = 200) {
 
 test('a complete request has no problems, and each missing answer is named', () => {
   assert.deepEqual(problemsWith(REQUEST), {})
-  assert.deepEqual(Object.keys(problemsWith({ ...REQUEST, decision: 'yes', name: ' ', email: 'engineer@example', organisation: '' })).sort(), ['decision', 'email', 'name', 'organisation'])
-  assert.ok(problemsWith({ ...REQUEST, today: 'x'.repeat(4001) }).today)
+  assert.deepEqual(Object.keys(problemsWith({ ...REQUEST, need: 'yes', name: ' ', email: 'engineer@example', organisation: '' })).sort(), ['email', 'name', 'need', 'organisation'])
+  assert.ok(problemsWith({ ...REQUEST, need: 'x'.repeat(4001) }).need)
 })
 
-test('a mission from the sandbox can stand in for the decision, and leads the message', () => {
-  const brought = { ...REQUEST, decision: '', mission: 'Picture Kigali in daylight.' }
+test('a mission from the sandbox can stand in for the need, and leads the message', () => {
+  const brought = { ...REQUEST, need: '', mission: 'Picture Kigali in daylight.' }
   assert.deepEqual(problemsWith(brought), {})
-  const brief = briefOf({ ...brought, decision: REQUEST.decision })
-  assert.ok(brief.indexOf('Mission from the sandbox') < brief.indexOf('The decision to make'))
-  assert.ok(!briefOf(brought).includes('The decision to make'))
+  const brief = briefOf({ ...brought, need: REQUEST.need })
+  assert.ok(brief.indexOf('Mission from the sandbox') < brief.indexOf('What they need'))
+  assert.ok(!briefOf(brought).includes('What they need'))
 })
 
 test('a request reaches the team by email, answerable to its sender', async () => {
@@ -45,7 +45,7 @@ test('a request reaches the team by email, answerable to its sender', async () =
   assert.deepEqual(mails[0].to, ['research@ikirere.com'])
   assert.equal(mails[0].reply_to, REQUEST.email)
   assert.equal(mails[0].subject, 'IkirereSim pilot request: Example Space')
-  for (const said of [REQUEST.decision, REQUEST.today, 'Within a month', 'Picture Kigali in daylight.']) assert.ok(mails[0].text.includes(said), said)
+  for (const said of [REQUEST.need, 'Within a month', 'Picture Kigali in daylight.']) assert.ok(mails[0].text.includes(said), said)
 })
 
 test('a line break in a name or an organisation cannot start a line of its own', () => {

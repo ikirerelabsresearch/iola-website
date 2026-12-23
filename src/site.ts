@@ -22,22 +22,22 @@ export interface PageMeta {
 export const PAGES: Record<string, PageMeta> = {
   '/': {
     title: 'The mission validation sandbox for satellite builders | Ikirere',
-    description: 'IkirereSim is mission engineering software for Windows. It flies one spacecraft through one mission, second by second, and judges the flight against your requirements.',
+    description: 'IkirereSim is software for designing a satellite and flying its mission on a computer before you build it. For satellite makers and operators, space agencies and universities.',
     surface: 'night', image: 'home',
   },
   '/systems': {
     title: 'IkirereSim: validate your mission before you engineer | Ikirere',
-    description: 'IkirereSim is desktop software for spacecraft mission engineering: state the mission, assemble the spacecraft, fly it second by second, and read a verdict against every requirement.',
+    description: 'Design a satellite, fly its mission on your own computer, and see which requirements it meets, by how much and why, before anything is built.',
     surface: 'night', image: 'systems',
   },
   '/evidence': {
-    title: 'Model evidence register | IkirereSim',
-    description: 'Every model in IkirereSim, what it computes, what it leaves out, and how it has been checked: 7 reference-validated, 22 analytical, 5 unverified.',
+    title: 'How IkirereSim was checked | Ikirere',
+    description: 'Every model in IkirereSim: what it computes, how it was checked and what it leaves out.',
     surface: 'bench', image: 'evidence',
   },
   '/about': {
     title: 'Company | Ikirere Orbital Labs',
-    description: 'Ikirere Orbital Labs makes IkirereSim, mission validation software for satellite builders. The founders, the advisors and what the company is working towards.',
+    description: 'Ikirere Orbital Labs makes IkirereSim, software for designing a satellite and flying its mission before it is built. The founders, the advisors and what the company is working towards.',
     surface: 'bench', image: 'about',
   },
   '/research': {
@@ -57,7 +57,7 @@ export const PAGES: Record<string, PageMeta> = {
   },
   '/contact': {
     title: 'Request an IkirereSim pilot | Ikirere',
-    description: 'Send a mission. We agree with you what would count as an answer, fly it in IkirereSim, and go through the verdict and the report with you.',
+    description: 'Tell us what your satellite has to do. We fly the mission in IkirereSim, and go through the result with you: which requirements it meets, by how much, and why.',
     surface: 'bench', image: 'contact',
   },
   '/hardware': {

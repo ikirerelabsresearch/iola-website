@@ -32,8 +32,8 @@ export function explain(result: MissionResult): string {
 
   if (!failed) {
     const seen = views.filter(v => v.daylight).length
-    if (!seen) return `The first daylight view of ${target.name} comes after ${span(picture!.best)}, inside the ${deadline(needs.deadlineHours)} allowed, and the whole file is on the ground ${span(deliveredAt! - picture!.best)} later.`
-    return `The spacecraft sees ${target.name} in daylight ${times(seen)} in the first day. The first picture is taken at ${clock(picture!.best)}, and the whole file is on the ground ${span(deliveredAt! - picture!.best)} later.`
+    if (!seen) return `The satellite first sees ${target.name} in daylight after ${span(picture!.best)}, inside the ${deadline(needs.deadlineHours)} allowed, and the picture is on the ground ${span(deliveredAt! - picture!.best)} later.`
+    return `The satellite sees ${target.name} in daylight ${times(seen)} on the first day. The first picture is taken at ${clock(picture!.best)}, and it is on the ground ${span(deliveredAt! - picture!.best)} later.`
   }
 
   if (failed.id === 'view') {
@@ -43,10 +43,10 @@ export function explain(result: MissionResult): string {
     }
     const near = nearestPass(result, target), reach = whole(cameraReachKm(design.altitudeKm))
     const dark = views.some(v => !v.daylight && v.best <= limitS)
-    const first = picture ? `The first daylight view comes after ${span(picture.best)}.` : 'No daylight view comes within two weeks.'
+    const first = picture ? `Its first chance comes after ${span(picture.best)}.` : 'It gets no chance within two weeks.'
     if (near.daylight <= cameraReachKm(design.altitudeKm)) return `${first} That is later than the ${deadline(needs.deadlineHours)} allowed.`
-    if (dark) return `It passes ${target.name} in the first day, but in the dark. ${first}`
-    return `The camera reaches ${reach} km to each side of the track. In the first day no daylight pass comes nearer to ${target.name} than ${whole(near.daylight)} km. ${first}`
+    if (dark) return `On the first day the satellite passes ${target.name} only in the dark. ${first}`
+    return `On the first day the satellite does not come close enough to ${target.name} in daylight. It passes ${whole(near.daylight)} km away at the nearest, and its camera reaches ${reach} km. ${first}`
   }
 
   if (failed.id === 'delivery') {
@@ -68,6 +68,6 @@ export function explain(result: MissionResult): string {
   const period = orbitalPeriod(design.altitudeKm), dark = result.eclipses.reduce((most, e) => Math.max(most, e.end - e.start), 0)
   const made = (design.arrayW * (period - dark)) / 3600, used = (SPACECRAFT.cruiseLoadW * period) / 3600
   return made < used
-    ? `On its longest night the array makes ${fixed(made)} Wh an orbit and the spacecraft uses ${fixed(used)} Wh, so the battery runs down pass after pass.`
-    : `Each night lasts up to ${span(dark)} and takes ${fixed((SPACECRAFT.cruiseLoadW * dark) / 3600)} Wh, more than this battery holds above its floor.`
+    ? `When the nights are longest, the solar cells make ${fixed(made)} Wh in each orbit and the satellite uses ${fixed(used)} Wh, so the battery runs down.`
+    : `Each night lasts up to ${span(dark)} and takes ${fixed((SPACECRAFT.cruiseLoadW * dark) / 3600)} Wh, more than this battery can give without falling below its limit.`
 }

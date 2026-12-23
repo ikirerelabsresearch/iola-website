@@ -2,65 +2,66 @@ import { Link } from 'react-router'
 import Closing from '../components/Closing'
 import Film from '../components/Film'
 import Screen, { type ScreenName } from '../components/Screen'
-import { MODELS } from '../data/models'
 import { asset } from '../site'
 import './systems.css'
 
 type Fact = [string, string]
 const STEPS: { id: string; name: string; ask: string; body: string; screen: ScreenName; second?: ScreenName; facts: Fact[] }[] = [
   {
-    id: 'mission', name: 'Mission', ask: 'What job, and why', screen: 'requirements',
-    body: 'A mission begins as a sentence: what it must achieve, and over which ground. IkirereSim holds it as numbered requirements that a run can be judged against, and lists every value the calculations will use.',
+    id: 'mission', name: 'Mission', ask: 'What must the satellite achieve?', screen: 'requirements',
+    body: 'A mission begins as a sentence: what the satellite has to do, and over which ground. IkirereSim turns it into numbered requirements, and the flight is judged on each of them.',
     facts: [
-      ['Requirements by number', 'Each states a quantity and a limit. After a run it reads met, not met or not run, with the margin.'],
-      ['An origin for every value', 'Each is marked confirmed, assumed or missing, says where it came from, and names the analyses that use it.'],
-      ['Access before flight', 'See when each target comes into view of the planned orbit before anything is flown.'],
-      ['Templates from published needs', 'Crop monitoring at 70 m, from the GEOGLAM requirements table. Flood mapping at 100 m with a daily revisit, from the CEOS observation strategy.'],
+      ['Requirements with a limit', 'After a flight each one reads met or not met, and by how much.'],
+      ['Every number has an origin', 'You see where a value came from, and whether it is confirmed or still assumed.'],
+      ['See the passes first', 'Find out when the satellite comes over each place before you fly anything.'],
+      ['Ready-made missions', 'Start from one, such as watching crops or mapping floods, and make it yours.'],
     ],
   },
   {
-    id: 'design', name: 'Design', ask: 'What craft', screen: 'design',
-    body: 'Choose a structure and fill it from a catalogue of components. The budgets follow every change, and the spacecraft is drawn from the stated dimensions of its parts.',
+    id: 'design', name: 'Design', ask: 'What will do it?', screen: 'design',
+    body: 'Choose a structure and fill it from a catalogue of parts. You see the satellite in 3D, and its mass, power and data are worked out again after every change.',
     facts: [
-      ['A catalogue of 121 parts', 'Most are reference designs, and four are cameras that Simera Sense sells. Each value says where it came from, or that it was assumed.'],
-      ['Budgets as you build', 'Mass, power, data, thermal and the others are worked out again with each part.'],
-      ['Fit, checked', 'A part that collides with another, protrudes or blocks a view is named, with the reason.'],
-      ['What is yours', 'Enter the values a camera or radar maker does not publish, and import a glTF model for the look of the spacecraft. The model never changes the physics.'],
+      ['A catalogue of 121 parts', 'Cameras, batteries, solar arrays, radios and more. Most are reference designs, and four are cameras that Simera Sense sells.'],
+      ['Does it add up?', 'Mass, power, data and heat are checked as you build, and a shortfall is shown at once.'],
+      ['Does it fit?', 'A part that collides with another, sticks out or blocks a view is named, with the reason.'],
+      ['Make it look like yours', 'Import a 3D model of your own satellite, and fill in the figures that a camera or radar maker does not publish.'],
     ],
   },
   {
-    id: 'simulate', name: 'Simulate', ask: 'What happens', screen: 'world', second: 'telemetry',
-    body: 'The spacecraft flies on one clock. Its orbit decides its light and its contacts, its light decides its power and temperature, and together they decide whether it can take the picture and send it down.',
+    id: 'simulate', name: 'Simulate', ask: 'What happens in orbit?', screen: 'simulate', second: 'telemetry',
+    body: 'Fly the whole mission. The orbit decides when the satellite has light, and when it can talk to the ground. The light decides its power and its temperature. Together they decide whether it can take the picture and send it home.',
     facts: [
-      ['Repeatable', 'Fly the same mission again and you get the same flight. We flew one twice and compared every sample and every pixel. None differed.'],
-      ['Recorded as it flies', 'Each second of this flight kept 83 quantities, and every event between them is listed: 1,485 of them.'],
-      ['Manoeuvres', 'A burn is flown as it was planned, and the propellant it uses is counted.'],
+      ['Watch it, or read it', 'Follow the flight around the Earth, or follow any quantity as a chart.'],
+      ['Go back to any moment', 'The whole flight is recorded, second by second.'],
+      ['The same every time', 'Fly the same mission again and you get the same flight, so a difference is always something that you changed.'],
+      ['Changes of orbit', 'Plan a manoeuvre, and see the propellant it uses.'],
     ],
   },
   {
-    id: 'analyze', name: 'Analyze', ask: 'Did it do the job, and why not', screen: 'compare', second: 'pictures',
-    body: 'The run is judged one requirement at a time, with the reason beside each verdict. Behind the verdicts is the whole record, so that a signal can be followed back to its cause.',
+    id: 'analyze', name: 'Analyze', ask: 'Did it do its job?', screen: 'evaluate', second: 'pictures',
+    body: 'Every requirement gets a verdict, with the reason beside it. Behind the verdicts is the record of the whole flight, so that you can follow a problem back to its cause.',
     facts: [
-      ['Comparison', 'Set two flights side by side and see what moved. The two above differ in one setting: where the spacecraft points between tasks.'],
-      ['Close approaches', 'The time, distance and relative speed of each nearest pass to a catalogued object.'],
-      ['Simulated pictures', 'Formed over real ground measured by Sentinel-2 or by radar satellites, judged usable or not, and always marked as simulated.'],
-      ['Exports', 'A report in HTML or Markdown, an Excel workbook, telemetry, events and opportunities as CSV, the run as JSON, or one bundle of everything.'],
+      ['Compare two flights', 'See what changed and what it did. The two above differ in one setting: where the satellite points between pictures.'],
+      ['See its pictures', 'Simulated over real measurements of the ground, and judged good enough to use or not.'],
+      ['Close approaches', 'See how near the satellite comes to other objects in orbit, and when.'],
+      ['Take it with you', 'A written report, an Excel workbook and the complete data of the flight.'],
     ],
   },
 ]
 
 const NEEDS: Fact[] = [
-  ['Computer', '64-bit Windows. Built and tested on Windows 11 Pro; Windows 10 has not been tested.'],
-  ['Memory', 'The largest pictures can use up to 3 GB of it.'],
-  ['Disk', '482 MB for the application. Earth data is extra: a square of 50 km around Kigali takes 201 MB.'],
-  ['Network', 'None to fly a mission. It is used only to download Earth data and to update the catalogue of objects in orbit, when you ask.'],
-  ['Licence', 'A key issued for each computer.'],
+  ['Computer', 'Windows 11, 64-bit.'],
+  ['Memory', 'Up to 3 GB for the largest pictures.'],
+  ['Disk', 'About 500 MB for the application, and about 200 MB of ground data for an area the size of a city.'],
+  ['Internet', 'Not needed to fly a mission. It is used to download ground data, and the list of objects in orbit, when you ask.'],
+  ['Licence', 'A key for each computer.'],
+  ['Exports', 'HTML, Markdown, Excel, CSV and JSON.'],
 ]
 const LIMITS = [
-  'It does not yet let you enter the mass or size of a part of your own. You choose the nearest in the catalogue.',
+  'It does not yet take the mass or size of a part of your own. You choose the nearest in the catalogue.',
   'It does not read CAD assemblies.',
-  'It does not model radiation or the temperature of single components.',
-  'It gives no probability of collision, because the public catalogue does not state the uncertainty that would need.',
+  'It does not model radiation, or the temperature of single components.',
+  'It does not give a probability of collision.',
 ]
 
 function Facts({ facts, stacked }: { facts: Fact[]; stacked?: boolean }) {
@@ -84,7 +85,7 @@ export default function Systems() {
           <div className="grid items-end gap-x-16 gap-y-8 lg:grid-cols-[1.25fr_1fr]">
             <h1 id="page" className="headline max-w-[13ch]">Validate your mission before you engineer.</h1>
             <div>
-              <p className="lead max-w-[34em]">IkirereSim is desktop software for mission engineering. State the mission, assemble the spacecraft, fly it, and read a verdict against every requirement, while the design is still cheap to change.</p>
+              <p className="lead max-w-[34em]">IkirereSim is software for designing a satellite and flying its mission on a computer before you build it. You see whether the design does its job while it is still cheap to change.</p>
               <p className="mt-7"><Link to="/contact" className="button solid">Request a pilot</Link></p>
             </div>
           </div>
@@ -127,19 +128,22 @@ export default function Systems() {
             <h2 className="heading">What it does not do.</h2>
             <ul className="rows mt-9 text-ink-2">{LIMITS.map(l => <li key={l} className="py-4">{l}</li>)}</ul>
             <p className="mt-7 max-w-[36em] text-ink-2">
-              It complements specialist tools and formal verification, and replaces neither. <Link to="/evidence" className="link text-ink">How each of its {MODELS.length} models was checked, and what none has been compared with</Link>
+              It works beside your specialist tools and formal verification, and replaces neither. <Link to="/evidence" className="link text-ink">See how each of its calculations was checked</Link>
             </p>
           </div>
         </div>
       </section>
 
-      <section id="orbit" className="night band landing" aria-labelledby="orbit-title">
+      <Closing title="Bring us a mission to validate.">Tell us what your satellite has to do. We agree with you which questions the pilot will answer, and then we fly it.</Closing>
+
+      <section id="orbit" className="bench sheet band landing" aria-labelledby="orbit-title">
         <div className="wrap">
+          <p className="lead mb-[clamp(2.5rem,5vw,4rem)] border-b border-line pb-6 text-ink">Other work at Ikirere</p>
           <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
             <div>
               <h2 id="orbit-title" className="heading">IkirereOrbit</h2>
-              <p className="lead mt-1 text-ink">What is already up there</p>
-              <p className="mt-6 max-w-[34em] text-ink-2">Orbital intelligence for an environment that is filling up. Follow catalogued objects as they move, see how close two of them will come, and keep sight of what surrounds a spacecraft.</p>
+              <p className="lead mt-1 text-ink">See what is already in orbit</p>
+              <p className="mt-6 max-w-[34em] text-ink-2">Follow satellites and debris as they move, see how close two of them will come, and keep sight of what surrounds a spacecraft.</p>
               <p className="mt-7"><a href="https://orbit.ikirere.com" target="_blank" rel="noopener" className="button">Open IkirereOrbit</a></p>
             </div>
             <Film name="ikirere-orbit" title="IkirereOrbit: following objects in orbit" length="1:00" />
@@ -148,22 +152,20 @@ export default function Systems() {
           <div className="mt-[clamp(4rem,8vw,7rem)] grid gap-x-16 gap-y-14 border-t border-line pt-[clamp(3rem,5vw,4.5rem)] lg:grid-cols-2">
             <div id="mesh" className="scroll-mt-8">
               <h2 className="heading">IkirereMesh</h2>
-              <p className="lead mt-1 text-ink">Decisions made aboard, inside stated limits</p>
-              <p className="mt-6 max-w-[36em] text-ink-2">Research and development, not a product yet. IkirereMesh studies how spacecraft can plan, coordinate and decide within constraints, and how to prove afterwards that what they did was safe. Simulating several spacecraft together is the next foundation for it.</p>
+              <p className="lead mt-1 text-ink">Satellites that decide for themselves, within set limits</p>
+              <p className="mt-6 max-w-[36em] text-ink-2">Research, and not a product yet. IkirereMesh studies how satellites can plan, work together and decide without waiting for the ground, and how to show afterwards that what they did was safe.</p>
               <p className="mt-7"><Link to="/research" className="button">Our research</Link></p>
             </div>
             <div>
               <Link to="/hardware" className="group block">
                 <img src={asset('/media/horizon-1.webp')} width={1600} height={900} loading="lazy" alt="The Horizon-1 concept: a flat spacecraft with its solar arrays deployed." className="w-full rounded-xl" />
                 <h2 className="title mt-6 underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-line-2">Horizon-1, a spacecraft concept</h2>
-                <p className="mt-1 max-w-[36em] text-ink-2">A flat satellite, 400&nbsp;×&nbsp;400&nbsp;×&nbsp;100&nbsp;mm, that explores the hardware these systems may one day run. Turn it, open it and inspect its seventeen subsystems.</p>
+                <p className="mt-1 max-w-[36em] text-ink-2">A flat satellite, 400&nbsp;×&nbsp;400&nbsp;×&nbsp;100&nbsp;mm, that explores the hardware these systems may one day run on. Turn it, open it and look inside.</p>
               </Link>
             </div>
           </div>
         </div>
       </section>
-
-      <Closing title="Bring us a mission to validate.">Tell us the objective, the constraints and what you need to find out. We agree the scope of a technical evaluation with you before it starts.</Closing>
     </>
   )
 }

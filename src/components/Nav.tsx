@@ -6,11 +6,14 @@ import Logo from './Logo'
 
 const LINKS = [
   { label: 'IkirereSim', to: '/systems' },
+  { label: 'Who it is for', to: '/#who' },
   { label: 'Evidence', to: '/evidence' },
   { label: 'Research', to: '/research' },
   { label: 'Company', to: '/about' },
   { label: 'Updates', to: '/updates' },
 ]
+
+const ITEM = 'rounded-lg px-3 py-2 text-[0.9688rem] transition-colors hover:text-ink'
 
 /** The surface of the section behind the bar: the outermost one, so a film's own dark frame does not count. */
 function surfaceBehind(bar: HTMLElement) {
@@ -59,12 +62,10 @@ export default function Nav() {
       <div className="wrap flex h-[67px] items-center justify-between gap-6">
         <Link to="/" aria-label="Ikirere, home" className="-m-2 p-2" onClick={close}><Logo /></Link>
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {LINKS.map(({ label, to }) => (
-            <NavLink key={to} to={to} {...early(to)}
-              className={({ isActive }) => `rounded-lg px-3 py-2 text-[0.9688rem] transition-colors hover:text-ink ${isActive ? 'text-ink' : 'text-ink-2'}`}>
-              {label}
-            </NavLink>
-          ))}
+          {LINKS.map(({ label, to }) => to.includes('#')
+            // A section of the home page is never the page the visitor is on.
+            ? <Link key={to} to={to} className={`${ITEM} text-ink-2`}>{label}</Link>
+            : <NavLink key={to} to={to} {...early(to)} className={({ isActive }) => `${ITEM} ${isActive ? 'text-ink' : 'text-ink-2'}`}>{label}</NavLink>)}
           <Link to="/contact" {...early('/contact')} className="button solid compact ml-3">Request a pilot</Link>
         </nav>
         <div className="flex items-center gap-2 lg:hidden">

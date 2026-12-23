@@ -22,7 +22,7 @@ export default function About() {
     <>
       <section className="bench" aria-label="Introduction">
         <PageHead title="Engineering the future of space, starting with simulation.">
-          <p>Ikirere Orbital Labs makes one product today: <Link to="/systems" className="link text-ink">IkirereSim</Link>, mission validation software for the people who build satellites.</p>
+          <p>Ikirere Orbital Labs makes <Link to="/systems" className="link text-ink">IkirereSim</Link>, software for designing a satellite and flying its mission on a computer before it is built.</p>
           <p className="mt-4">
             <a href="https://orbit.ikirere.com" target="_blank" rel="noopener" className="link">IkirereOrbit</a> follows what is already in orbit. <Link to="/research" className="link">IkirereMesh</Link> and
             the <Link to="/hardware" className="link">Horizon-1</Link> spacecraft are research.
@@ -54,6 +54,7 @@ export default function About() {
           <div className="pt-[20.5rem] sm:pt-[27rem] lg:w-1/2 lg:pt-0 lg:pr-12">
             <h2 id="vision-title" className="heading max-w-[15ch]">Our long-term vision: autonomous orbital infrastructure.</h2>
             <p className="lead mt-7">A coordinated fleet of multipurpose spacecraft that provides telecommunications, Earth observation and security. Customers use the capability they need without carrying the full burden of designing, launching and operating spacecraft of their own.</p>
+            <p className="mt-5 text-ink-2">The ambition is infrastructure: not a single software product, and not a single satellite, but the systems required to engineer, understand and operate increasingly autonomous spacecraft.</p>
             <dl className="rows mt-12">
               {CAPABILITIES.map(([name, text]) => (
                 <div key={name} className="py-5"><dt className="title">{name}</dt><dd className="mt-1 text-ink-2">{text}</dd></div>
@@ -79,7 +80,7 @@ export default function About() {
         </div>
       </section>
 
-      <Closing title="The ambition is infrastructure." action="Contact us">Not a single software product, and not a single satellite, but the systems required to engineer, understand and operate increasingly autonomous spacecraft.</Closing>
+      <Closing title="Planning a satellite mission?">Bring it to us while it is still on paper. We fly it in IkirereSim, and show you whether it does its job.</Closing>
     </>
   )
 }

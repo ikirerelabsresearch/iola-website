@@ -39,11 +39,3 @@ export const WINDOW = {
   eclipses: [[316796, 318206], [321801, 323902], [327497, 329597], [333193, 335293], [338889, 340989], [344585, 346685], [350281, 352381], [355977, 358077]],
   pictureAt: 354599,
 } as const
-
-/** The flight that turned its cells to the Sun, whose picture the page shows. */
-export const flight = {
-  pictureAt: 354600,
-  deliveredAt: 354811,
-  /** Ground to a pixel at the centre of the picture, as the run measured it. */
-  pixelMetres: 5.19,
-} as const

@@ -89,7 +89,7 @@ test('the words beside the three flights hold for the figures beside them', () =
   assert.deepEqual(FLIGHTS.map(f => f.achieved), [false, true, true])
   assert.equal(twice.batteryWh, 2 * earth.batteryWh)
   assert.equal(sun.massKg, earth.massKg)
-  assert.ok((sun.lowest.percent - WINDOW.floor) / (twice.lowest.percent - WINDOW.floor) > 6, 'six times the margin')
+  assert.ok(sun.lowest.percent > twice.lowest.percent && sun.massKg < twice.massKg, 'turning the cells does better, and is the lighter way')
   assert.equal((earth.lowest.at - WINDOW.from) % 60, 0, 'the chart cannot stop at the lowest charge')
   for (const { name, trace } of FLIGHTS) {
     assert.equal(trace.seconds.length, trace.percent.length, name)
@@ -142,11 +142,11 @@ test('what a search changed is said in words, with a warning where few rockets g
 })
 
 test('every failure is explained with its own figures', () => {
-  assert.match(explain(fly({ inclinationDeg: 97.4 })), /reaches 293 km .* nearer to Kigali than 835 km/)
+  assert.match(explain(fly({ inclinationDeg: 97.4 })), /not come close enough to Kigali in daylight\. It passes 835 km away at the nearest, and its camera reaches 293 km\./)
   assert.match(explain(fly({ inclinationDeg: 30 }, { target: placeAt(51.5, -0.13) })), /has to tilt at least 48\.9°/)
   assert.match(explain(fly({ inclinationDeg: 3, altitudeKm: 700 })), /has to fly below 600 km/)
-  assert.match(explain(fly({ inclinationDeg: 3, arrayW: 25 })), /runs down pass after pass/)
-  assert.match(explain(fly({ inclinationDeg: 3, batteryWh: 12 })), /more than this battery holds/)
+  assert.match(explain(fly({ inclinationDeg: 3, arrayW: 25 })), /so the battery runs down/)
+  assert.match(explain(fly({ inclinationDeg: 3, batteryWh: 12 })), /more than this battery can give/)
 })
 
 test('a mission survives being written as an address, and a bad address is not believed', () => {

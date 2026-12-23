@@ -5,6 +5,16 @@ import Ladder from '../components/Ladder'
 import { countAt, GROUPS, LEVELS, MODELS, type Level } from '../data/models'
 import './evidence.css'
 
+/**
+ * What was tested on the application as a whole. The flight that was flown twice is run-20261223-182808-4ec201, and again as run-20261223-184339-b3398f:
+ * 360,511 samples, 1,752 events and the four bands of the picture were compared value by value on 23 December 2026, and none differs.
+ */
+const WHOLE: [string, string][] = [
+  ['More than 5,000 automated tests', 'Passed for version 1.6.1.'],
+  ['The same flight, twice', 'One mission of 100 hours was flown again, and compared second by second. Every recorded value was the same, and so was every pixel of its picture.'],
+  ['The orbit against the standard', 'In a ten-minute case without drag, the orbit ended 11 metres from the one given by SGP4, the usual way to predict where a satellite will be.'],
+]
+
 const CHOICES: ('all' | Level)[] = ['all', 'reference', 'analytical', 'unverified']
 const levelOf = (id: Level) => LEVELS.find(l => l.id === id)!
 
@@ -30,20 +40,29 @@ export default function Evidence() {
       <section className="bench pt-[clamp(3.5rem,7vw,6.5rem)] pb-[clamp(4rem,7vw,6.5rem)]" aria-labelledby="page">
         <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.15fr]">
           <div>
-            <h1 id="page" className="headline max-w-[11ch]">What stands behind each number.</h1>
+            <h1 id="page" className="headline max-w-[11ch]">How the numbers were checked.</h1>
             <div className="lead mt-7 max-w-[33em] space-y-4">
-              <p>IkirereSim computes a mission with {MODELS.length} models. This is the register that ships inside it, in plain words: what each one computes, how it was checked, and what it leaves out.</p>
-              <p>A level holds for the cases stated with it, and no wider.</p>
+              <p>IkirereSim works a mission out with {MODELS.length} models of the physics. This page lists every one of them: what it computes, how it was checked, and what it leaves out.</p>
+              <p>A check holds for the cases stated with it, and no wider.</p>
             </div>
           </div>
           <Ladder />
         </div>
       </section>
 
+      <section className="bench pb-[clamp(4rem,7vw,6.5rem)]" aria-labelledby="whole">
+        <div className="wrap">
+          <h2 id="whole" className="title">And the application as a whole</h2>
+          <dl className="mt-5 grid gap-x-12 gap-y-8 border-t border-line-2 pt-6 md:grid-cols-3">
+            {WHOLE.map(([what, how]) => <div key={what}><dt className="font-medium">{what}</dt><dd className="mt-1.5 text-ink-2">{how}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+
       <section className="bench sheet band" aria-labelledby="register">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-            <h2 id="register" className="heading">The register</h2>
+            <h2 id="register" className="heading">Every model</h2>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <div className="levels" role="group" aria-label="Show models by level">
                 {CHOICES.map(c => (
@@ -84,10 +103,10 @@ export default function Evidence() {
 
       <section className="bench band" aria-labelledby="limits">
         <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.15fr]">
-          <h2 id="limits" className="heading max-w-[14ch]">What this register does not say.</h2>
+          <h2 id="limits" className="heading max-w-[14ch]">What this page does not say.</h2>
           <div className="max-w-[40em] space-y-5 text-ink-2">
             <p>It does not say that a mission will succeed. No model here has been compared with hardware on a bench or with a spacecraft in orbit, and radiation is not modelled at all.</p>
-            <p>It does not say that IkirereSim complies with a standard. None has been assessed, and nothing in the application should be read as compliance.</p>
+            <p>It does not say that IkirereSim complies with a standard. It has not been assessed against one.</p>
             <p>The organisations and publications named here are the references the models were compared with. None of them made, checked or endorses IkirereSim.</p>
           </div>
         </div>

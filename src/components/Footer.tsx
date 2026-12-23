@@ -3,9 +3,13 @@ import { COMPANY } from '../site'
 import Logo from './Logo'
 
 const COLUMNS = [
-  { heading: 'Products', links: [
-    { label: 'IkirereSim', to: '/systems' },
-    { label: 'Model evidence', to: '/evidence' },
+  { heading: 'IkirereSim', links: [
+    { label: 'What it does', to: '/systems' },
+    { label: 'Who it is for', to: '/#who' },
+    { label: 'How it was checked', to: '/evidence' },
+    { label: 'Request a pilot', to: '/contact' },
+  ] },
+  { heading: 'Other work', links: [
     { label: 'IkirereOrbit', to: '/systems#orbit' },
     { label: 'IkirereMesh', to: '/systems#mesh' },
     { label: 'Horizon-1 concept', to: '/hardware' },
@@ -15,7 +19,6 @@ const COLUMNS = [
     { label: 'Research', to: '/research' },
     { label: 'Careers', to: '/careers' },
     { label: 'Updates', to: '/updates' },
-    { label: 'Contact', to: '/contact' },
   ] },
 ]
 
@@ -24,10 +27,11 @@ const LINK = 'small text-ink-2 transition-colors hover:text-ink'
 export default function Footer() {
   return (
     <footer className="night border-t border-line">
-      <div className="wrap grid grid-cols-2 gap-x-8 gap-y-12 py-16 md:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
-        <div className="col-span-2 md:col-span-1">
+      <div className="wrap grid grid-cols-2 gap-x-8 gap-y-12 py-16 sm:grid-cols-4 lg:grid-cols-[1.9fr_1fr_1fr_1fr_1.1fr]">
+        <div className="col-span-2 sm:col-span-4 lg:col-span-1">
           <Logo />
-          <p className="motto mt-6">That all humanity succeeds.</p>
+          <p className="small mt-6 max-w-[26em] text-ink-2">Ikirere Orbital Labs makes IkirereSim, software for designing a satellite and flying its mission on a computer before it is built.</p>
+          <p className="motto mt-5">That all humanity succeeds.</p>
         </div>
         {COLUMNS.map(({ heading, links }) => (
           <nav key={heading} aria-label={heading}>
@@ -37,18 +41,16 @@ export default function Footer() {
             </ul>
           </nav>
         ))}
-        <div className="col-span-2 md:col-span-1">
+        <div>
           <h2 className="small text-ink-3">Reach us</h2>
           <ul className="mt-3 space-y-2">
             <li><a className={LINK} href="mailto:contact@ikirere.com">contact@ikirere.com</a></li>
             <li><a className={LINK} href="https://www.linkedin.com/company/ikirere-orbital-labs" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a className={LINK} href="https://orbit.ikirere.com" target="_blank" rel="noopener noreferrer">orbit.ikirere.com</a></li>
           </ul>
         </div>
       </div>
       <div className="wrap note flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-line py-6">
         <p>© {__BUILD_YEAR__} {COMPANY}</p>
-        <p>IkirereSim is engineering software. It supports, and does not replace, verification for flight.</p>
       </div>
     </footer>
   )

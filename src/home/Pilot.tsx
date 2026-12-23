@@ -4,15 +4,21 @@ import { PILOT } from '../data/pilot'
 
 export default function Pilot() {
   return (
-    <section className="night band" aria-labelledby="pilot">
+    <section className="bench band" aria-labelledby="pilot">
       <div className="wrap">
-        <h2 id="pilot" className="headline max-w-[15ch]">Bring us a mission to validate.</h2>
+        <div className="grid gap-x-16 gap-y-6 lg:grid-cols-[1fr_1.15fr]">
+          <h2 id="pilot" className="heading max-w-[14ch]">Bring us a mission to validate.</h2>
+          <p className="lead max-w-[34em]">A pilot is a trial of IkirereSim on a mission of your own. Our team does the modelling, and you see what the software tells you about your design.</p>
+        </div>
         <dl className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-x-12 gap-y-8 md:grid-cols-3">
           {PILOT.map(([name, text]) => (
             <div key={name} className="border-t border-line-2 pt-5"><dt className="title">{name}</dt><dd className="mt-2 text-ink-2">{text}</dd></div>
           ))}
         </dl>
-        <p className="mt-12"><Link to="/contact" className="button solid">Request a pilot</Link></p>
+        <p className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-5">
+          <Link to="/contact" className="button solid">Request a pilot</Link>
+          <Link to="/contact#others" className="link">Or talk to us about a partnership</Link>
+        </p>
       </div>
     </section>
   )

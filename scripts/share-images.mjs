@@ -22,7 +22,7 @@ const ladder = `<div class="ladder">${LEVELS.map(l => l.id).filter(id => MODELS.
 const CARDS = {
   home: ['The mission validation sandbox for satellite builders.', globe],
   systems: ['Validate your mission before you engineer.', screen('requirements'), 'narrow'],
-  evidence: ['What stands behind each number.', ladder],
+  evidence: ['How the numbers were checked.', ladder],
   about: ['Engineering the future of space, starting with simulation.', right('media/africa-night-1920.webp', 'height: 820px; left: 210px; top: -70px')],
   research: ['Research must change what we can build.', fill('media/night-limb-1920.webp')],
   careers: ['Work on something that has to survive reality.', right('media/cubesat-release-1920.webp', 'height: 700px; left: 360px; top: -10px'), 'narrow'],

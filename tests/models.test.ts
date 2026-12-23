@@ -1,8 +1,7 @@
 /** The published register against the one inside IkirereSim 1.6.1: which models there are, and the level each one holds. */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { countAt, GROUPS, LEVELS, MODELS, type Level } from '../src/data/models.ts'
-import { PAGES } from '../src/site.ts'
+import { GROUPS, LEVELS, MODELS, type Level } from '../src/data/models.ts'
 
 const REGISTER: Record<Level, string> = {
   unverified: 'assembly_geometry picture_formation sar_nisar_reader sar_picture_formation sar_scene_matching',
@@ -25,9 +24,4 @@ test('every model says what it computes, how it was checked and what it leaves o
     assert.ok(m.computes.length > 20 && m.checked.length > 20 && m.omits.length > 0, m.id)
     if (m.level === 'unverified') assert.equal(m.measured, undefined, `${m.id} is unverified, so it has no measured agreement to show`)
   }
-})
-
-test('the counts in the page description are the counts of the register', () => {
-  const said = PAGES['/evidence'].description
-  for (const [count, name] of [[countAt('reference'), 'reference-validated'], [countAt('analytical'), 'analytical'], [countAt('unverified'), 'unverified']]) assert.ok(said.includes(`${count} ${name}`), `${count} ${name}`)
 })

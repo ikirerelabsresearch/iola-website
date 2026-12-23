@@ -4,8 +4,6 @@
  */
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { asset } from '../site'
-import { fixed, span } from '../sandbox/format'
-import { flight } from '../data/flight'
 import './picture.css'
 
 /** The picture as the camera wrote it, 4,096 pixels to a line and 4,235 lines, each pixel about 5.2 m of ground across. The spacecraft flew south and a little west, so north is 11° left of the top. */
@@ -72,11 +70,14 @@ export default function Picture() {
     <section className="night band" aria-labelledby="picture">
       <div className="wrap">
         <div className="grid gap-x-16 gap-y-6 lg:grid-cols-[1fr_1.15fr]">
-          <h2 id="picture" className="heading max-w-[14ch]">On the fifth day, Kigali.</h2>
-          <p className="lead max-w-[37em]">
-            All three flights took this picture, within two seconds of each other. IkirereSim forms it pixel by pixel from the recorded orbit, attitude and camera, over ground that Sentinel-2
-            measured, and judges whether it is fit to use. This one is, and the file was in Kigali {span(flight.deliveredAt - flight.pictureAt)} later.
-          </p>
+          <h2 id="picture" className="heading max-w-[14ch]">See the picture before you buy the camera.</h2>
+          <div className="max-w-[37em]">
+            <p className="lead">
+              This is Kigali as the camera on that satellite would see it. IkirereSim works the picture out from where the satellite is, where it points and what its camera can do, over real
+              measurements of the ground. It also judges whether the picture is good enough to use. This one is.
+            </p>
+            <p className="mt-4 font-medium">This is a simulated picture, made from satellite measurements of July 2024. It is not a photograph.</p>
+          </div>
         </div>
 
         <div className="viewer">
@@ -100,15 +101,14 @@ export default function Picture() {
           {PLACES.map(p => (
             <button key={p.name} type="button" className="button compact" aria-pressed={at === p} onClick={() => setCentre({ x: p.x, y: p.y })}>{p.name}</button>
           ))}
-          <p className="note ml-auto">The arrow points north. Drag the frame, or the picture itself.</p>
+          <p className="note sm:ml-auto">Choose a place, or drag the frame to look around.</p>
         </div>
 
-        <div className="small mt-10 grid gap-x-16 gap-y-4 text-ink-2 lg:grid-cols-[1fr_1.15fr]">
-          <p className="max-w-[38em]"><span className="text-ink">Simulated picture made from a historical source. Not an observation of that ground on that day.</span> The application says so on every picture it forms.</p>
+        <div className="mt-8">
           <details className="note">
-            <summary className="link w-fit">Sources and licences of the ground data</summary>
+            <summary className="link w-fit">Where the pictures of the Earth come from</summary>
             <div className="mt-3 max-w-[60em] space-y-2">
-              <p>Contains modified Copernicus Sentinel data 2024 (<a className="link" href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice">legal notice</a>), from 15 and 25 July 2024. Its finest detail is 9 m, and one pixel of the camera covers {fixed(flight.pixelMetres)} m.</p>
+              <p>Contains modified Copernicus Sentinel data 2024 (<a className="link" href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice">legal notice</a>), from 15 and 25 July 2024. Its finest detail is 9 m, and one pixel of the camera covers {METRES.toFixed(1)} m.</p>
               <p>
                 Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights
                 reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
@@ -118,6 +118,7 @@ export default function Picture() {
                 v200. <a className="link" href="https://doi.org/10.5281/zenodo.7254221">doi.org/10.5281/zenodo.7254221</a>. Licensed under <a className="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; modified by IkirereSim.
               </p>
               <p>The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind. Licensed under CC BY 4.0; modified by IkirereSim.</p>
+              <p>The globe at the top of this page: NASA Earth Observatory, Blue Marble Next Generation and Black Marble 2016. Its clouds: Reto Stöckli, NASA Goddard Space Flight Center.</p>
               <p>None of these organisations made, checked or endorses IkirereSim.</p>
             </div>
           </details>

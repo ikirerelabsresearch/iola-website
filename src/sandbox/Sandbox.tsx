@@ -210,7 +210,7 @@ export default function Sandbox({ children }: { children: ReactNode }) {
         </div>
 
         <div className="console" id="sandbox">
-          <p className="note legend"><span>A small part of IkirereSim, in your browser.</span> <span>The light bands are ground the camera can picture in daylight that day.</span></p>
+          <p className="note legend"><span>Try it: design a satellite that can take this picture.</span> <span>The light bands are the ground its camera can see in daylight that day.</span></p>
           <div className="mission">
             <p className="sentence">
               Picture <Pick label="Target" value={mission.target.name} options={targets.map(t => [t.name, t.name])} onChange={name => change({ target: targets.find(t => t.name === name)! })} /> in
@@ -227,7 +227,7 @@ export default function Sandbox({ children }: { children: ReactNode }) {
             </div>
             <div className="ways">
               {result.achieved
-                ? <Link to={`/contact?${query}`} className="button solid">Take this mission to a pilot</Link>
+                ? <Link to={`/contact?${query}`} className="button solid">Request a pilot with this mission</Link>
                 : <>
                     {enough && !searching && <button type="button" className="button solid" onClick={wait}>Keep the orbit, allow {deadline(enough)}</button>}
                     <button type="button" className={`button ${enough && !searching ? '' : 'solid'}`} onClick={redesign} disabled={searching}>{searching ? `Trying design ${search.tried}` : 'Find a design that works'}</button>
@@ -250,11 +250,9 @@ export default function Sandbox({ children }: { children: ReactNode }) {
           <Timeline result={result.shown} day={day} scrubber={scrubber} time={time} doing={doing} playing={playing} onPlay={play} onScrub={goTo} />
         </div>
 
-        <noscript><p className="note model">The controls need JavaScript. Without it, this is the mission the sandbox opens with.</p></noscript>
+        <noscript><p className="note model">The controls need JavaScript. Without it, this is the mission that the page opens with.</p></noscript>
         <p className="note model">
-          A first-order model, computed as you move: gravity with the Earth’s flattening, a cylindrical shadow and a spherical ground. It leaves out drag, attitude, temperature,
-          the link budget and the picture itself, all of which IkirereSim models. Earth imagery: NASA Earth Observatory, Blue Marble Next Generation and Black Marble 2016; clouds by
-          Reto Stöckli, NASA Goddard Space Flight Center.
+          This is a quick estimate, made in your browser. IkirereSim flies the whole mission, and also follows where the satellite points, how warm it gets and what its picture looks like.
         </p>
       </div>
     </section>

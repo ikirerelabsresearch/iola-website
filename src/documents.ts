@@ -21,13 +21,19 @@ Sitemap: ${SITE_URL}/sitemap.xml
 
 const SUMMARY = `# Ikirere
 
-> ${COMPANY} makes IkirereSim, the mission validation sandbox for satellite builders: desktop software in which an engineer states a mission, assembles the spacecraft, flies it in a deterministic simulation and reads a verdict against every requirement.
+> ${COMPANY} makes IkirereSim, the mission validation sandbox for satellite builders: software for designing a satellite and flying its mission on a computer before it is built. It shows which requirements the design meets, by how much, and why it misses the rest.
 
 - IkirereSim is the current product. Version 1.6.1 was released on 20 November 2026 for 64-bit Windows. It needs no network to fly a mission.
 - Every model states how it was checked. Of ${MODELS.length} models, ${countAt('reference')} are reference-validated, ${countAt('analytical')} analytical and ${countAt('unverified')} unverified. None has been compared with hardware on a bench or with a spacecraft in orbit.
 - IkirereOrbit (https://orbit.ikirere.com) follows catalogued objects in orbit and their close approaches.
 - IkirereMesh is research and development in coordination and bounded autonomy. It is not a product.
 - Horizon-1 is a flat satellite concept, 400 × 400 × 100 mm. It has not been built.
+
+## Who it is for
+
+- Customers: satellite manufacturers, mission design teams, satellite operators, space agencies, start-ups with a first satellite, universities and research teams. They begin with a pilot, a trial of IkirereSim on a mission of their own, for which the team at Ikirere builds the model.
+- Partners: makers of satellite parts, ground station operators, companies that launch or host satellites, and engineering firms.
+- Not for: anyone looking for satellite pictures or map data, or for a company to build or launch a satellite. Ikirere does not sell those.
 `
 
 const REPORT = `${SITE_URL}/reports/kigali-in-a-week.html`

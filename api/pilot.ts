@@ -13,25 +13,25 @@ declare const process: { env: Record<string, string | undefined> }
 export const PILOT_ADDRESS = 'research@ikirere.com'
 
 export interface PilotRequest {
-  decision: string
-  today: string
+  /** What the satellite should do, or what the sender needs to know about the mission they brought. */
+  need: string
   when: string
   name: string
   email: string
   organisation: string
-  /** The mission carried over from the sandbox, in words, or nothing. It can stand in for the decision. */
+  /** The mission carried over from the sandbox, in words, or nothing. It can stand in for the need. */
   mission: string
 }
 export type Field = keyof PilotRequest
 
 export const LONGEST: Record<Field, number> = {
-  decision: 4000, today: 4000, when: 60, name: 120, email: 200, organisation: 160, mission: 700,
+  need: 4000, when: 60, name: 120, email: 200, organisation: 160, mission: 700,
 }
 
 /** What is wrong with a request, field by field, in words for the person who wrote it. Empty when it can be sent. */
 export function problemsWith(r: PilotRequest) {
   const problems: Partial<Record<Field, string>> = {}
-  if (r.decision.trim().length < 10 && !r.mission.trim()) problems.decision = 'Describe the decision in a sentence or two.'
+  if (r.need.trim().length < 10 && !r.mission.trim()) problems.need = 'Tell us in a sentence what your satellite should do.'
   if (!r.name.trim()) problems.name = 'Enter your name.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email.trim())) problems.email = 'Enter an email address we can answer.'
   if (!r.organisation.trim()) problems.organisation = 'Enter the organisation this is for.'
@@ -50,8 +50,7 @@ export const briefOf = (r: PilotRequest) => [
   `Email: ${line(r.email)}`,
   `Needed: ${line(r.when)}`,
   r.mission.trim() && `\nMission from the sandbox\n${line(r.mission)}`,
-  r.decision.trim() && `\nThe decision to make\n${r.decision.trim()}`,
-  r.today.trim() && `\nHow it is answered today\n${r.today.trim()}`,
+  r.need.trim() && `\nWhat they need\n${r.need.trim()}`,
 ].filter(Boolean).join('\n')
 
 const answer = (status: number, body: object) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })

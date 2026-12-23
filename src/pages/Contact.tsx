@@ -8,14 +8,13 @@ import { forgetMission, missionFromQuery, missionToQuery, rememberedMission } fr
 import { SITE_URL } from '../site'
 import './contact.css'
 
-const EMPTY: PilotRequest = { decision: '', today: '', when: 'No date yet', name: '', email: '', organisation: '', mission: '' }
+const EMPTY: PilotRequest = { need: '', when: 'No date yet', name: '', email: '', organisation: '', mission: '' }
 const WHEN = ['No date yet', 'Within a month', 'Within three months', 'Within a year']
 const OTHERS: [string, string, string][] = [
-  ['Customers and pilot projects', 'Evaluate IkirereSim against a representative spacecraft mission, with agreed scope and review criteria.', 'research@ikirere.com'],
-  ['Research collaboration', 'Orbital mechanics, spacecraft systems, simulation and autonomy.', 'research@ikirere.com'],
-  ['Technical and industry partnerships', 'Mission software, ground infrastructure, aerospace engineering or flight integration.', 'research@ikirere.com'],
-  ['Government and strategic', 'Sovereign space capability, mission systems, orbital intelligence and long-term programmes.', 'research@ikirere.com'],
-  ['Investment', 'Mission validation software and our longer-term research in autonomous spacecraft.', 'jason@ikirere.com'],
+  ['Partnerships', 'You make satellite parts, run ground stations, launch or host satellites, or would use IkirereSim in your own engineering work.', 'research@ikirere.com'],
+  ['Governments and space agencies', 'You plan or fund a national mission, and want to talk before you bring one.', 'research@ikirere.com'],
+  ['Research', 'You work on orbits, spacecraft systems, simulation or autonomy, and see something to do together.', 'research@ikirere.com'],
+  ['Investment', 'You want to know more about the company and where it is going.', 'jason@ikirere.com'],
   ['Anything else', 'Questions about the company or this site.', 'contact@ikirere.com'],
 ]
 
@@ -86,7 +85,7 @@ function PilotForm() {
     <form ref={form} onSubmit={submit} noValidate={live} action={`mailto:${PILOT_ADDRESS}?subject=IkirereSim%20pilot%20request`} method="post" encType="text/plain" className="grid gap-7" aria-label="Pilot request">
       {mission && (
         <div className="rounded-xl border border-line-2 bg-raised px-5 py-4">
-          <h2 className="small text-ink-3">Your mission from the sandbox</h2>
+          <h2 className="small text-ink-3">The mission you designed</h2>
           <p className="title mt-1.5">{job}</p>
           <p className="figure mt-1 text-ink-2">{design}</p>
           <p className="small mt-3 flex gap-5">
@@ -95,12 +94,9 @@ function PilotForm() {
           </p>
         </div>
       )}
-      <Labelled label={mission ? 'What do you need to decide about it?' : 'What decision do you need to make?'} problem={problems.decision}
-        hint={mission ? 'Optional. Your mission is enough to start from.' : 'For example, whether a 6U with a 30 W array can picture three sites a day and bring every file down.'}>
-        {p => <textarea {...p} {...field('decision')} rows={mission ? 3 : 5} required={!mission} maxLength={LONGEST.decision} />}
-      </Labelled>
-      <Labelled label="How do you answer it today?" hint="Optional. Spreadsheets, other tools, a supplier’s word, or not at all.">
-        {p => <textarea {...p} {...field('today')} rows={3} maxLength={LONGEST.today} />}
+      <Labelled label={mission ? 'What do you need to know about it?' : 'What should your satellite do?'} problem={problems.need}
+        hint={mission ? 'Optional. Your mission is enough to start from.' : 'One sentence is enough. For example: photograph three places a day and send every picture home.'}>
+        {p => <textarea {...p} {...field('need')} rows={mission ? 3 : 5} required={!mission} maxLength={LONGEST.need} />}
       </Labelled>
       <div className="grid gap-7 sm:grid-cols-2">
         <Labelled label="Your name" problem={problems.name}>{p => <input {...p} {...field('name')} autoComplete="name" required maxLength={LONGEST.name} />}</Labelled>
@@ -134,7 +130,7 @@ export default function Contact() {
   return (
     <>
       <section className="bench" aria-label="Request a pilot">
-        <PageHead title="Request an IkirereSim pilot.">Bring your mission objectives, constraints or spacecraft configuration for a scoped technical evaluation.</PageHead>
+        <PageHead title="Request an IkirereSim pilot.">Tell us about your mission. We fly it in IkirereSim, and show you which requirements it meets, by how much, and why.</PageHead>
         <div className="wrap grid gap-x-20 gap-y-16 pb-[clamp(4.5rem,9vw,8.5rem)] lg:grid-cols-[1.6fr_1fr]">
           <PilotForm />
           <aside aria-labelledby="exchange">
@@ -149,7 +145,7 @@ export default function Contact() {
       <section className="bench sheet band" aria-labelledby="others">
         <div className="wrap">
           <h2 id="others" className="heading">Other ways to reach us</h2>
-          <p className="lead mt-4 max-w-[38em]">Technical, commercial, government and investment inquiries are read directly by the founding team.</p>
+          <p className="lead mt-4 max-w-[38em]">The founding team reads every message.</p>
           <ul className="rows mt-10">
             {OTHERS.map(([name, text, address]) => (
               <li key={name} className="grid gap-x-10 gap-y-1 py-5 lg:grid-cols-[1fr_1.7fr_12rem] lg:items-baseline">

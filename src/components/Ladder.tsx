@@ -1,15 +1,17 @@
-/** Every model of IkirereSim as one square, on the rung its evidence has earned. The two highest rungs are empty, and shown. */
+/** Every model of IkirereSim as one square, on the rung its evidence has earned. The two rungs that hold no model yet are named under them. */
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { countAt, LEVELS, MODELS, type Model } from '../data/models'
 import './ladder.css'
+
+const HELD = LEVELS.filter(l => countAt(l.id)).reverse()
 
 export default function Ladder() {
   const [over, setOver] = useState<Model | null>(null)
   return (
     <div className="ladder" onPointerLeave={() => setOver(null)}>
       <ul className="rows">
-        {[...LEVELS].reverse().map(level => (
+        {HELD.map(level => (
           <li key={level.id} data-level={level.id}>
             <p className="name">{level.name}</p>
             <div className="squares" aria-hidden>
@@ -20,7 +22,8 @@ export default function Ladder() {
           </li>
         ))}
       </ul>
-      <p className="note mt-4 min-h-[3em]" aria-hidden>
+      <p className="small mt-4 text-ink-2">No model has been compared with real hardware, or with a satellite in orbit, yet.</p>
+      <p className="note mt-1.5 min-h-[3em]" aria-hidden>
         {over ? <><span className="text-ink">{over.name}.</span> {over.computes}</> : 'One square is one model. Select one to read how it was checked.'}
       </p>
     </div>
