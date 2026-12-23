@@ -12,7 +12,7 @@ const ORGANIZATION = {
 const SOFTWARE = {
   '@type': 'SoftwareApplication', '@id': `${SITE_URL}/systems#software`, name: 'IkirereSim', url: `${SITE_URL}/systems`, description: PAGES['/systems'].description,
   applicationCategory: 'DesignApplication', applicationSubCategory: 'Spacecraft mission engineering', operatingSystem: 'Windows 11', softwareVersion: '1.6.1',
-  screenshot: `${SITE_URL}/sim/analyze-1440.webp`, publisher: organization,
+  screenshot: `${SITE_URL}/sim/requirements-1440.webp`, publisher: organization,
 }
 const FILM = {
   '@type': 'VideoObject', name: 'IkirereSim: one mission from a sentence to a verdict', description: 'A spacecraft mission over Kigali, stated, designed, flown and judged in IkirereSim.',

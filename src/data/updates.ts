@@ -26,7 +26,7 @@ export const updates: Update[] = [
     body: [
       'IkirereSim 1.6.1 was released on 20 November 2026. It is a desktop application for Windows in which an engineer states a mission, assembles the spacecraft, flies it and reads a verdict against every requirement, all in one project and without a network.',
       'A run can bring home a picture. IkirereSim forms it from the recorded orbit, attitude and camera over ground measured by Sentinel-2, or by radar satellites, and says on every picture that it is simulated and where the ground came from.',
-      'Every model carries its evidence. Of the 34 models in this release, 7 are validated against an independent reference, 22 are checked against closed-form solutions and 5 are unverified. None has been compared with flight.',
+      'Every model carries its evidence. Of the 34 models in this release, 7 are validated against an independent reference, 22 are checked against closed-form solutions and 5 are unverified.',
     ],
   },
   {
@@ -102,12 +102,12 @@ export const updates: Update[] = [
     slug: 'horizon-1',
     date: '2026',
     source: 'Spacecraft',
-    title: 'Horizon-1: a 12U XL flat-sat concept for multipurpose missions',
+    title: 'Horizon-1: a flat satellite concept for multipurpose missions',
     tags: ['Hardware', 'Concept'],
     image: '/media/horizon-1.webp',
     size: [1600, 900],
     body: [
-      'Horizon-1 is Ikirere’s 12U XL flat-sat concept: a platform for IkirereSim to model, IkirereOrbit to follow and IkirereMesh to operate. It has not been built.',
+      'Horizon-1 is Ikirere’s flat satellite concept, 400 × 400 × 100 mm: a platform for IkirereSim to model, IkirereOrbit to follow and IkirereMesh to operate. It has not been built.',
       'Explore the interactive model, subsystem by subsystem, on its own page.',
     ],
   },

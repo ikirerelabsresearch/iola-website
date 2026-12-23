@@ -1,11 +1,11 @@
 /**
- * Which ground the camera can picture in daylight during the first day, and how near the spacecraft comes to one place.
+ * Which ground the camera can picture in daylight during one day, and how near the spacecraft comes to one place.
  *
  * The map is a grid of how far each point stays from the nearest daylight pass, in camera reaches, which the globe
  * draws as the swath. The distance to one place is what the page uses to explain a missed view.
  */
 import { DEG, EARTH_RADIUS_KM, EARTH_ROTATION_RAD_S, LIMITS, MISSION_START } from './constants.ts'
-import type { MissionResult, Place } from './mission.ts'
+import type { Day, Place } from './mission.ts'
 import { sunElevation } from './mission.ts'
 import { groundAngleForLook, groundDirection } from './orbit.ts'
 
@@ -23,7 +23,7 @@ const cosines = (count: number, from: number) => Float64Array.from({ length: cou
 const LAT_COS = cosines(REACH_HEIGHT, -Math.PI / 2), LAT_SIN = cosines(REACH_HEIGHT, -Math.PI)
 const LON_COS = cosines(REACH_WIDTH, -Math.PI), LON_SIN = cosines(REACH_WIDTH, -1.5 * Math.PI)
 
-export function daylightReach(result: MissionResult, into = new Uint8Array(REACH_WIDTH * REACH_HEIGHT)) {
+export function daylightReach(result: Day, into = new Uint8Array(REACH_WIDTH * REACH_HEIGHT)) {
   into.fill(255)
   const { states, count, stepS } = result.track
   const reach = cameraReach(result.mission.design.altitudeKm), scale = REACH_EDGE / reach
@@ -68,8 +68,8 @@ export function daylightReach(result: MissionResult, into = new Uint8Array(REACH
   return into
 }
 
-/** The nearest the ground track comes to a place in the first day, in daylight and at any hour, kilometres. */
-export function nearestPass(result: MissionResult, place: Place, startMs = MISSION_START) {
+/** The nearest the ground track comes to a place in one day, in daylight and at any hour, kilometres. `startMs` is when that day begins. */
+export function nearestPass(result: Day, place: Place, startMs = MISSION_START) {
   const { states, count, stepS } = result.track
   const p = groundDirection(place.latitude, place.longitude)
   let daylight = Infinity, any = Infinity, before = -2, previous = -2

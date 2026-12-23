@@ -2,19 +2,16 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { useLocation } from 'react-router'
 import { briefOf, LONGEST, PILOT_ADDRESS, problemsWith, subjectOf, type Field, type PilotRequest } from '../../api/pilot'
 import PageHead from '../components/PageHead'
+import { PILOT } from '../data/pilot'
 import { deadline, fixed, whole } from '../sandbox/format'
-import { missionFromQuery, missionToQuery } from '../sandbox/link'
+import { forgetMission, missionFromQuery, missionToQuery, rememberedMission } from '../sandbox/link'
 import { SITE_URL } from '../site'
 import './contact.css'
 
 const EMPTY: PilotRequest = { decision: '', today: '', when: 'No date yet', name: '', email: '', organisation: '', mission: '' }
 const WHEN = ['No date yet', 'Within a month', 'Within three months', 'Within a year']
-const STAGES = [
-  ['Scope', 'You bring a representative mission and the decision behind it. Together we settle what is evaluated and what would count as an answer.'],
-  ['Evaluation', 'The mission is built and flown in IkirereSim, with every assumption written down.'],
-  ['Review', 'We go through the runs, the verdicts and their margins with you, against the criteria agreed at the start.'],
-]
 const OTHERS: [string, string, string][] = [
+  ['Customers and pilot projects', 'Evaluate IkirereSim against a representative spacecraft mission, with agreed scope and review criteria.', 'research@ikirere.com'],
   ['Research collaboration', 'Orbital mechanics, spacecraft systems, simulation and autonomy.', 'research@ikirere.com'],
   ['Technical and industry partnerships', 'Mission software, ground infrastructure, aerospace engineering or flight integration.', 'research@ikirere.com'],
   ['Government and strategic', 'Sovereign space capability, mission systems, orbital intelligence and long-term programmes.', 'research@ikirere.com'],
@@ -45,9 +42,9 @@ function PilotForm() {
   useEffect(() => setLive(true), [])
   const form = useRef<HTMLFormElement>(null), after = useRef<HTMLDivElement>(null)
 
-  // A visitor who comes from the sandbox brings the mission along.
+  // A mission made in the sandbox comes along: from the address, or from earlier in the visit.
   useEffect(() => {
-    const m = missionFromQuery(search)
+    const m = missionFromQuery(search) ?? rememberedMission()
     if (m) setValues(v => ({ ...v, mission: `Picture ${m.target.name} in daylight and bring the file home to ${m.station.name} within ${deadline(m.needs.deadlineHours)}. ${whole(m.design.altitudeKm)} km, ${fixed(m.design.inclinationDeg)}° inclination, ${whole(m.design.arrayW)} W array, ${whole(m.design.batteryWh)} Wh battery. ${SITE_URL}/?${missionToQuery(m)}` }))
   }, [search])
   useEffect(() => { if (state === 'sent' || state === 'failed') after.current?.focus() }, [state])
@@ -84,21 +81,27 @@ function PilotForm() {
     </div>
   )
 
-  const [mission, link] = values.mission.split(/ (?=https:)/)
+  const [mission, link] = values.mission.split(/ (?=https:)/), cut = mission.search(/ \d+ km,/), job = mission.slice(0, cut), design = mission.slice(cut + 1)
   return (
     <form ref={form} onSubmit={submit} noValidate={live} action={`mailto:${PILOT_ADDRESS}?subject=IkirereSim%20pilot%20request`} method="post" encType="text/plain" className="grid gap-7" aria-label="Pilot request">
-      <Labelled label="What decision do you need to make?" hint="For example, whether a 6U with a 30 W array can picture three sites a day and bring every file down." problem={problems.decision}>
-        {p => <textarea {...p} {...field('decision')} rows={5} required maxLength={LONGEST.decision} />}
+      {mission && (
+        <div className="rounded-xl border border-line-2 bg-raised px-5 py-4">
+          <h2 className="small text-ink-3">Your mission from the sandbox</h2>
+          <p className="title mt-1.5">{job}</p>
+          <p className="figure mt-1 text-ink-2">{design}</p>
+          <p className="small mt-3 flex gap-5">
+            {link && <a href={link.replace(SITE_URL, '')} className="link">Open it</a>}
+            <button type="button" className="link" onClick={() => { forgetMission(); setValues({ ...values, mission: '' }) }}>Leave it out</button>
+          </p>
+        </div>
+      )}
+      <Labelled label={mission ? 'What do you need to decide about it?' : 'What decision do you need to make?'} problem={problems.decision}
+        hint={mission ? 'Optional. Your mission is enough to start from.' : 'For example, whether a 6U with a 30 W array can picture three sites a day and bring every file down.'}>
+        {p => <textarea {...p} {...field('decision')} rows={mission ? 3 : 5} required={!mission} maxLength={LONGEST.decision} />}
       </Labelled>
       <Labelled label="How do you answer it today?" hint="Optional. Spreadsheets, other tools, a supplier’s word, or not at all.">
         {p => <textarea {...p} {...field('today')} rows={3} maxLength={LONGEST.today} />}
       </Labelled>
-      {mission && (
-        <div className="flex items-start justify-between gap-6 rounded-lg border border-line-2 px-4 py-3.5">
-          <p className="small text-ink-2"><span className="block font-medium text-ink">Your mission from the sandbox is attached</span>{mission} {link && <a href={link.replace(SITE_URL, '')} className="link">Open it</a>}</p>
-          <button type="button" className="link small shrink-0" onClick={() => setValues({ ...values, mission: '' })}>Remove</button>
-        </div>
-      )}
       <div className="grid gap-7 sm:grid-cols-2">
         <Labelled label="Your name" problem={problems.name}>{p => <input {...p} {...field('name')} autoComplete="name" required maxLength={LONGEST.name} />}</Labelled>
         <Labelled label="Work email" problem={problems.email}>{p => <input {...p} {...field('email')} type="email" autoComplete="email" required maxLength={LONGEST.email} />}</Labelled>
@@ -134,10 +137,10 @@ export default function Contact() {
         <PageHead title="Request an IkirereSim pilot.">Bring your mission objectives, constraints or spacecraft configuration for a scoped technical evaluation.</PageHead>
         <div className="wrap grid gap-x-20 gap-y-16 pb-[clamp(4.5rem,9vw,8.5rem)] lg:grid-cols-[1.6fr_1fr]">
           <PilotForm />
-          <aside aria-labelledby="stages">
-            <h2 id="stages" className="title">How a pilot runs</h2>
+          <aside aria-labelledby="exchange">
+            <h2 id="exchange" className="title">What a pilot is</h2>
             <dl className="rows mt-5">
-              {STAGES.map(([name, text]) => <div key={name} className="py-5"><dt className="font-medium">{name}</dt><dd className="mt-1 text-ink-2">{text}</dd></div>)}
+              {PILOT.map(([name, text]) => <div key={name} className="py-5"><dt className="font-medium">{name}</dt><dd className="mt-1 text-ink-2">{text}</dd></div>)}
             </dl>
           </aside>
         </div>

@@ -9,10 +9,6 @@ const AREAS: [string, string, 'accent' | 'none', string][] = [
   ['Autonomous mission systems', 'Research and development', 'none', 'Planning, coordination, decision-making, learning and safe autonomous operations.'],
   ['Simulation-to-flight systems', 'Research and development', 'none', 'Keeping simulation, ground software and future flight systems technically coherent.'],
 ]
-const CURRENT = [
-  'Spacecraft digital twins', 'Orbital propagation and manoeuvre modelling', 'Autonomous spacecraft decision systems', 'Multi-agent coordination',
-  'Conjunction and orbital-risk analysis', 'Spacecraft subsystem modelling', 'Simulation-to-flight interfaces', 'Mission-control systems',
-]
 /** Comparisons the register says have not been made, and the data that would make each one. */
 const WANTED: [string, string, string][] = [
   ['thermal_network', 'Spacecraft temperatures', 'Temperatures a small satellite recorded in flight, with its orbit, attitude and layout.'],
@@ -68,20 +64,12 @@ export default function Research() {
         </div>
       </section>
 
-      <section className="bench sheet band" aria-labelledby="current">
-        <div className="wrap grid gap-x-16 gap-y-16 lg:grid-cols-2">
-          <div>
-            <h2 id="current" className="heading">What we are working on</h2>
-            <p className="mt-5 max-w-[34em] text-ink-2">This work supports IkirereSim, IkirereOrbit, IkirereMesh and the spacecraft systems that connect them.</p>
-            <ul className="rows mt-9">{CURRENT.map(c => <li key={c} className="py-3">{c}</li>)}</ul>
-          </div>
-          <div>
-            <h2 className="heading">Research with us</h2>
-            <div className="mt-5 max-w-[34em] space-y-4 text-ink-2">
-              <p>We collaborate with universities, laboratories, aerospace teams and independent researchers.</p>
-              <p>We are most interested in work that produces validated models, real mission studies, experimental results, publishable technical work, and systems that can move toward operational use.</p>
-              <p>Tell us the problem, the data you have and what a useful result would look like.</p>
-            </div>
+      <section className="bench sheet band" aria-labelledby="with-us">
+        <div className="wrap grid gap-x-16 gap-y-6 lg:grid-cols-[1fr_1.55fr]">
+          <h2 id="with-us" className="heading">Research with us</h2>
+          <div className="max-w-[40em] text-ink-2">
+            <p>We collaborate with universities, laboratories, aerospace teams and independent researchers. We are most interested in work that produces validated models, real mission studies, experimental results, publishable technical work, and systems that can move toward operational use.</p>
+            <p className="mt-4">Tell us the problem, the data you have and what a useful result would look like.</p>
             <a href="mailto:research@ikirere.com?subject=Research%20collaboration" className="button mt-8">research@ikirere.com</a>
           </div>
         </div>

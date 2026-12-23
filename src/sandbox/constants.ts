@@ -13,7 +13,7 @@ export const TROPICAL_YEAR_DAYS = 365.2421897
 export const DEG = Math.PI / 180
 export const TAU = Math.PI * 2
 
-/** The reference spacecraft of IkirereSim's Earth observation example, reduced to the figures this model reads. */
+/** The 12U spacecraft that flies the same mission in IkirereSim further down the page, reduced to the figures this model reads. */
 export const SPACECRAFT = {
   /** Four-band push-broom reference camera. */
   pixelPitchM: 5.5e-6,
@@ -22,10 +22,10 @@ export const SPACECRAFT = {
   pictureBytes: 104.09e6,
   /** S-band downlink. */
   downlinkBitsPerSecond: 4.3e6,
-  /** Electrical load in each state, watts: the sum of the installed parts' active or standby power. */
-  cruiseLoadW: 7.3,
-  imagingLoadW: 12.1,
-  downlinkLoadW: 19.85,
+  /** Electrical load in each state, watts, as the recorded flight drew it. */
+  cruiseLoadW: 23.31,
+  imagingLoadW: 28.11,
+  downlinkLoadW: 35.86,
   /** Battery round trip, split evenly between charge and discharge. */
   roundTripEfficiency: 0.95,
 } as const

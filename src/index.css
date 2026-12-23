@@ -112,7 +112,7 @@
   .rows > :last-child { border-bottom: 1px solid var(--line); }
 
   /* A window of the product */
-  .window { border-radius: 12px; overflow: hidden; background: #0f0f10; box-shadow: 0 0 0 1px rgb(0 0 0 / .5), 0 1px 1px rgb(0 0 0 / .1), 0 24px 60px -24px rgb(0 0 0 / .45); }
+  .window { border-radius: 12px; overflow: hidden; background: #f0f0f0; box-shadow: 0 0 0 1px rgb(0 0 0 / .13), 0 1px 1px rgb(0 0 0 / .06), 0 24px 60px -28px rgb(0 0 0 / .4); }
 
   .field { display: block; width: 100%; min-height: 3rem; padding: .7rem .9rem; border-radius: 8px; border: 1px solid var(--line-2); background: var(--raised); color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.45; transition: border-color .18s; }
   .field:hover { border-color: var(--ink-3); }

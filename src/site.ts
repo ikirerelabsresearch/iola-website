@@ -22,7 +22,7 @@ export interface PageMeta {
 export const PAGES: Record<string, PageMeta> = {
   '/': {
     title: 'The mission validation sandbox for satellite builders | Ikirere',
-    description: 'Fly a satellite mission in your browser, then in IkirereSim. Test orbit, power, payload and ground contact against your requirements before detailed engineering begins.',
+    description: 'IkirereSim is mission engineering software for Windows. It flies one spacecraft through one mission, second by second, and judges the flight against your requirements.',
     surface: 'night', image: 'home',
   },
   '/systems': {
@@ -37,7 +37,7 @@ export const PAGES: Record<string, PageMeta> = {
   },
   '/about': {
     title: 'Company | Ikirere Orbital Labs',
-    description: 'Ikirere Orbital Labs builds mission validation software for satellite builders, as the first step towards spacecraft that can be trusted with more of their own work.',
+    description: 'Ikirere Orbital Labs makes IkirereSim, mission validation software for satellite builders. The founders, the advisors and what the company is working towards.',
     surface: 'bench', image: 'about',
   },
   '/research': {
@@ -57,12 +57,12 @@ export const PAGES: Record<string, PageMeta> = {
   },
   '/contact': {
     title: 'Request an IkirereSim pilot | Ikirere',
-    description: 'Bring the mission and the decision you need to make. We agree the scope and the review criteria with you, and evaluate it in IkirereSim.',
+    description: 'Send a mission. We agree with you what would count as an answer, fly it in IkirereSim, and go through the verdict and the report with you.',
     surface: 'bench', image: 'contact',
   },
   '/hardware': {
     title: 'Horizon-1 spacecraft concept | Ikirere',
-    description: 'Horizon-1 is a 12U XL flat-sat concept. Turn it, open it up and inspect its subsystems in 3D.',
+    description: 'Horizon-1 is a flat satellite concept, 400 × 400 × 100 mm. Turn it, open it up and inspect its subsystems in 3D.',
     surface: 'bench', image: 'hardware',
   },
 }

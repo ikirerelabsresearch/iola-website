@@ -4,17 +4,17 @@
  */
 import type { Mission, Place } from './mission.ts'
 import { KIGALI_TARGET, STATIONS, TARGETS, placeAt } from './places.ts'
-import { RANGES } from './solve.ts'
-
-export const DEADLINES = [12, 24, 72, 168] as const
+import { DEADLINES, RANGES, withDeadline } from './solve.ts'
 
 /** The mission the page opens with: the usual choice of orbit, asked to do an unusual job. */
 export const OPENING_MISSION: Mission = {
   target: KIGALI_TARGET,
   station: STATIONS[0],
-  design: { altitudeKm: 500, inclinationDeg: 97.4, arrayW: 30, batteryWh: 20 },
-  needs: { deadlineHours: 24, detailM: 6, batteryFloorPercent: 20 },
+  design: { altitudeKm: 500, inclinationDeg: 97.4, arrayW: 80, batteryWh: 40 },
+  needs: { deadlineHours: 24, detailM: 6, batteryFloorPercent: 30 },
 }
+/** The same mission with the time it takes, which is the one flown and recorded in IkirereSim. */
+export const FLOWN_MISSION = withDeadline(OPENING_MISSION, 168)
 
 const named = (list: Place[], name: string | null) => list.find(p => p.name.toLowerCase() === name?.toLowerCase())
 
@@ -52,3 +52,9 @@ export function missionFromQuery(query: string | URLSearchParams): Mission | nul
     needs: { ...o.needs, deadlineHours: (DEADLINES as readonly number[]).includes(hours) ? hours : o.needs.deadlineHours },
   }
 }
+
+const KEPT = 'ikirere.mission'
+/** Keeps a mission for the length of the visit. A browser that refuses storage only forgets it. */
+export function rememberMission(query: string) { try { sessionStorage.setItem(KEPT, query) } catch { /* Nothing kept. */ } }
+export function forgetMission() { try { sessionStorage.removeItem(KEPT) } catch { /* Nothing was kept. */ } }
+export function rememberedMission() { try { return missionFromQuery(sessionStorage.getItem(KEPT) ?? '') } catch { return null } }

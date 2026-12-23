@@ -80,7 +80,7 @@ export const GROUPS: { name: string; models: Model[] }[] = [
     { id: 'thermal_network', name: 'Spacecraft temperatures', level: 'analytical',
       computes: 'The temperature of each body panel, each solar wing and one equipment node, from sunlight, albedo, the Earth’s infrared, dissipation and radiation to space.',
       checked: 'Against closed-form equilibrium and cooling. Against the array temperatures modelled in the MinXSS-1 flight paper it comes out about 40 °C colder at the low end and 25 °C cooler at the high end; the disagreement is shown, not tuned away. Nothing is correlated with flight data.',
-      measured: ['0.07 °C', 'from the closed-form equilibrium of a cube'],
+      measured: ['0.07 °C', 'from the closed-form equilibrium of a cube, but about 40 °C from a published solar array at its coldest'],
       omits: ['Component temperatures inside the equipment node', 'Conduction paths of a real structure', 'Heaters other than one thermostat', 'Radiators and insulation', 'Shadowing between the wings and the Earth'] },
     { id: 'propulsion_budget', name: 'Propulsion', level: 'analytical',
       computes: 'Propellant, change of velocity and firing time from the rocket equation, and every burn as it is flown.',

@@ -28,6 +28,14 @@ test('a complete request has no problems, and each missing answer is named', () 
   assert.ok(problemsWith({ ...REQUEST, today: 'x'.repeat(4001) }).today)
 })
 
+test('a mission from the sandbox can stand in for the decision, and leads the message', () => {
+  const brought = { ...REQUEST, decision: '', mission: 'Picture Kigali in daylight.' }
+  assert.deepEqual(problemsWith(brought), {})
+  const brief = briefOf({ ...brought, decision: REQUEST.decision })
+  assert.ok(brief.indexOf('Mission from the sandbox') < brief.indexOf('The decision to make'))
+  assert.ok(!briefOf(brought).includes('The decision to make'))
+})
+
 test('a request reaches the team by email, answerable to its sender', async () => {
   const mails = mailService()
   const reply = await post({ ...REQUEST, mission: 'Picture Kigali in daylight.' })

@@ -9,14 +9,13 @@ export function clock(seconds: number) {
   return days ? `${days} d ${two(h)}:${two(m)}` : `${two(h)}:${two(m)}:${two(s % 60)}`
 }
 
-/** A length of time in words: 3 min 14 s, 2 h 5 min, 4 days 2 h. */
+/** A length of time in words, which stays on one line: 3 min 14 s, 2 h 5 min, 4 days 2 h. */
 export function span(seconds: number) {
   const s = Math.round(Math.abs(seconds))
   const days = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60)
-  if (days) return `${days} ${days === 1 ? 'day' : 'days'}${h ? ` ${h} h` : ''}`
-  if (h) return `${h} h${m ? ` ${m} min` : ''}`
-  if (m) return `${m} min${s % 60 ? ` ${s % 60} s` : ''}`
-  return `${s} s`
+  const rest = (more: number, unit: string) => (more ? ` ${more} ${unit}` : '')
+  const words = days ? `${days} ${days === 1 ? 'day' : 'days'}${rest(h, 'h')}` : h ? `${h} h${rest(m, 'min')}` : m ? `${m} min${rest(s % 60, 's')}` : `${s} s`
+  return words.replaceAll(' ', '\u00a0')
 }
 
 /** The deadline as the mission sentence says it. */

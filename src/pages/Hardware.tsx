@@ -1358,7 +1358,7 @@ export default function Hardware() {
     <div className="h1-stage" aria-hidden="true" />
     <div className="h1-title">
       <h1 className="heading">Horizon-1</h1>
-      <p className="text-ink-2">12U XL flat-sat concept</p>
+      <p className="text-ink-2">A flat satellite concept</p>
       {!still && <div className="h1-presets" role="group" aria-label="Camera views">
         <button type="button" onClick={resetView}>Isometric</button>
         <button type="button" onClick={() => { setPaused(false); setRotating(false); requestCamera('top') }}>Zenith</button>

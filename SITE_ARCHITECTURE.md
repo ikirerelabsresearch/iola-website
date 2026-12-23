@@ -12,7 +12,7 @@ pnpm build    check types, build, and write every page as HTML into dist/
 
 | Address | What it is for | Source |
 |---|---|---|
-| `/` | Fly a mission in the browser, then see the same one flown in IkirereSim | `src/pages/Home.tsx`, `src/sandbox/`, `src/home/` |
+| `/` | Fly a mission in the browser, meet the product, then see what flying the same mission in it found | `src/pages/Home.tsx`, `src/sandbox/`, `src/home/` |
 | `/systems` | IkirereSim in detail, then IkirereOrbit and IkirereMesh | `src/pages/Systems.tsx` |
 | `/evidence` | Every model in the product and how it was checked | `src/pages/Evidence.tsx`, `src/data/models.ts` |
 | `/research`, `/about`, `/careers`, `/updates` | The company | `src/pages/` |
@@ -25,16 +25,17 @@ An address that does not exist gets `404.html` with status 404.
 
 - **Titles, descriptions and share pictures:** `src/site.ts`. The page heads, the site map and `llms.txt` are written from it when the site is built.
 - **A new page:** add it to `src/routes.tsx` and `src/site.ts`. The build stops if either is missing.
-- **News:** `src/data/updates.ts`, newest first. The home page shows the first three.
-- **A new IkirereSim release:** `src/data/models.ts` for the evidence register (then the lists in `tests/models.test.ts`), the counts in the description of `/evidence`, the version in `src/head.ts` and `src/documents.ts`, and the screens in `public/sim`.
+- **News:** `src/data/updates.ts`, newest first.
+- **People:** `src/data/team.ts`, for the home page and `/about`. **What a pilot is:** `src/data/pilot.ts`, for the home page and `/contact`.
+- **A new IkirereSim release:** `src/data/models.ts` for the evidence register (then the lists in `tests/models.test.ts`), the counts in the description of `/evidence`, the version in `src/head.ts`, `src/documents.ts` and `src/home/Product.tsx`, the test count in `src/home/Behind.tsx`, and the screens in `public/sim`, listed in `src/components/Screen.tsx`.
 - **Share pictures:** `node scripts/share-images.mjs` draws `public/og` again after a headline changes.
 - **Colours and type:** the top of `src/index.css`. There are two surfaces, `.night` and `.bench`; a component reads its colours from the one it stands on. The bar at the top takes on the one passing behind it, so every section of a page needs one of the two.
 
 ## The sandbox
 
-`src/sandbox` computes a mission in the visitor's browser: two-body motion with the Earth's flattening (J2), a cylindrical shadow, a spherical ground, the camera's reach and one battery. It leaves out drag, attitude, temperature, the link budget and picture formation, and says so on the page. `tests/sandbox.test.ts` holds it to published orbits, almanac dates and two missions recorded in IkirereSim 1.6.1.
+`src/sandbox` computes a mission in the visitor's browser: two-body motion with the Earth's flattening (J2), a cylindrical shadow, a spherical ground, the camera's reach and one battery. It leaves out drag, attitude, temperature, the link budget and picture formation, and says so on the page. `tests/sandbox.test.ts` holds it to published orbits, almanac dates and a five-day mission recorded in IkirereSim 1.6.1.
 
-`src/data/flight.ts` is telemetry from one of those recorded runs. The Kigali picture in `public/kigali` is the picture that run formed. It is simulated, from Sentinel-2 ground data, and must always be labelled so.
+`src/data/flight.ts` is telemetry from three recorded flights of that mission: one that breaks its battery limit, and two that each change one thing and keep it. `public/reports/kigali-in-a-week.html` is the report IkirereSim exported for the first. The Kigali picture in `public/kigali` was formed by the third. It is simulated, from Sentinel-2 ground data, and must always be labelled so.
 
 ## What the site may claim
 

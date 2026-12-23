@@ -1,23 +1,34 @@
 /**
- * "Show me the fix": look for a design that meets all four requirements, changing as little as possible.
+ * The two ways out of a mission that fails: give it more time, or change the design.
  *
- * The orbit is settled first, with power to spare, because no battery helps a spacecraft that never passes its target.
- * Among orbits that work, the one that sees the target most often in daylight wins: one lucky pass is not a design.
- * Then the smallest solar array and battery that hold the floor are kept, starting from the ones already chosen.
+ * More time comes first, because an orbit is usually given: it is where the launch goes.
  *
- * It is a generator so the page can search between frames and show the count as it goes.
+ * The search for a design settles the orbit first, with power to spare, because no battery helps a spacecraft that never
+ * passes its target. Among orbits that work, the one that sees the target most often in daylight wins: one lucky pass is
+ * not a design. Then the smallest solar array and battery that hold the floor are kept, starting from the ones already
+ * chosen. It is a generator so the page can search between frames and show the count as it goes.
  */
 import { DEG, EARTH_RADIUS_KM } from './constants.ts'
 import { cameraReach } from './coverage.ts'
-import { evaluateMission, groundDetail, type Design, type Mission } from './mission.ts'
+import { evaluateMission, groundDetail, type Design, type Mission, type MissionResult } from './mission.ts'
 import { sunSynchronousInclinationDeg } from './orbit.ts'
 
+/** What a visitor may choose. */
 export const RANGES = {
   altitudeKm: { min: 350, max: 800, step: 5 },
   inclinationDeg: { min: 0, max: 110, step: 0.1 },
-  arrayW: { min: 5, max: 60, step: 1 },
-  batteryWh: { min: 5, max: 80, step: 1 },
+  arrayW: { min: 20, max: 120, step: 1 },
+  batteryWh: { min: 10, max: 120, step: 1 },
 } as const satisfies Record<keyof Design, { min: number; max: number; step: number }>
+export const DEADLINES = [12, 24, 72, 168] as const
+
+export const withDeadline = (mission: Mission, deadlineHours: number): Mission => ({ ...mission, needs: { ...mission.needs, deadlineHours } })
+
+/** The shortest longer deadline that this same design meets. Null when no more time on offer would settle it. */
+export function timeEnough({ mission, requirements, deliveredAt }: MissionResult) {
+  if (deliveredAt === null || requirements.every(r => r.verdict === 'met')) return null
+  return DEADLINES.find(h => h > mission.needs.deadlineHours && h * 3600 >= deliveredAt && evaluateMission(withDeadline(mission, h)).achieved) ?? null
+}
 
 const round = (value: number, step: number) => Math.round(Math.round(value / step) * step * 10) / 10
 const within = (value: number, key: keyof Design) => {

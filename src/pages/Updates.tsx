@@ -25,7 +25,7 @@ export default function Updates() {
               <div>
                 <p className="figure font-medium">{when(u.date)}</p>
                 <p className="small text-ink-3">{u.source}</p>
-                <img src={asset(u.image)} width={u.size[0]} height={u.size[1]} alt="" loading={i ? 'lazy' : 'eager'} className="mt-6 aspect-[3/2] w-full max-w-[26rem] rounded-xl object-cover" />
+                <img src={asset(u.image)} width={u.size[0]} height={u.size[1]} alt="" loading={i ? 'lazy' : 'eager'} className="mt-6 aspect-[3/2] w-full max-w-[26rem] rounded-xl object-cover outline-1 -outline-offset-1 outline-black/10" />
               </div>
               <div>
                 <h2 id={`${u.slug}-title`} className="heading max-w-[25ch]"><Unbroken>{u.title}</Unbroken></h2>

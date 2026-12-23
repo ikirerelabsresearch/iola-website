@@ -1,18 +1,18 @@
 /**
  * The sandbox: one mission in a sentence, a spacecraft on four sliders, four requirements, and the Earth it is all judged on.
- * It opens on the orbit most missions choose, which fails, because finding that out early is what the product is for.
+ * It opens on the orbit most missions are given, which fails, because finding that out early is what the product is for.
  */
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { lessMotion } from '../motion'
 import { asset } from '../site'
-import { explain } from './explain.ts'
+import { describeChange, explain } from './explain.ts'
 import { clock, deadline, decimals, fixed, signed, whole } from './format.ts'
-import { DEADLINES, missionFromQuery, missionToQuery, OPENING_MISSION } from './link.ts'
+import { FLOWN_MISSION, missionFromQuery, missionToQuery, OPENING_MISSION, rememberMission } from './link.ts'
 import { evaluateMission, SEARCH_DAYS, type Design, type Mission, type MissionResult, type Place, type Requirement } from './mission.ts'
 import { sunSynchronousInclinationDeg } from './orbit.ts'
 import { STATIONS, TARGETS } from './places.ts'
-import { RANGES, solve } from './solve.ts'
+import { DEADLINES, RANGES, solve, timeEnough, withDeadline } from './solve.ts'
 import Timeline from './Timeline'
 import { useFlight } from './useFlight.ts'
 import './sandbox.css'
@@ -106,24 +106,29 @@ function Verdicts({ result }: { result: MissionResult }) {
 
 const frame = () => new Promise(resolve => requestAnimationFrame(resolve))
 type Search = { state: 'searching' | 'none'; tried: number } | null
+const OPENING = missionToQuery(OPENING_MISSION), FLOWN = missionToQuery(FLOWN_MISSION)
 
 export default function Sandbox({ children }: { children: ReactNode }) {
   const [mission, setMission] = useState(OPENING_MISSION)
   const [search, setSearch] = useState<Search>(null)
+  /** What the page changed for the visitor, in words, and the mission as it was before. */
+  const [changed, setChanged] = useState<{ words: string; before: Mission } | null>(null)
   const [copied, setCopied] = useState(false)
   const settled = useDeferredValue(mission)
   const result = useMemo(() => evaluateMission(settled), [settled])
   const reason = useMemo(() => explain(result), [result])
+  const enough = useMemo(() => timeEnough(result), [result])
   const run = useRef(0)
 
   const change = useCallback((next: Partial<Mission>) => {
     run.current++
     setSearch(null)
+    setChanged(null)
     setCopied(false)
     setMission(m => ({ ...m, ...next }))
   }, [])
   const pickTarget = useCallback((target: Place) => change({ target }), [change])
-  const { canvas, day, time, doing, scrubber, targetLabel, stationLabel, playing, play, approach, goTo } = useFlight(result, pickTarget)
+  const { canvas, day, time, doing, scrubber, targetLabel, stationLabel, playing, play, approach, goTo } = useFlight(result.shown, pickTarget)
 
   // A shared address opens on its own mission. It is read after the first render, which must match the page as built.
   useEffect(() => {
@@ -136,12 +141,26 @@ export default function Sandbox({ children }: { children: ReactNode }) {
   const first = useRef(true)
   useEffect(() => {
     if (first.current) { first.current = false; return }
-    const wait = window.setTimeout(() => setAnnounced(`${result.metCount} of 4 requirements met. ${reason}`), 900)
+    const wait = window.setTimeout(() => setAnnounced(`${result.metCount} of 4 requirements met. ${changed?.words ?? ''} ${reason}`), 900)
     return () => window.clearTimeout(wait)
-  }, [result, reason])
+  }, [result, reason, changed])
 
-  const fix = async () => {
+  /** Puts a mission that works on screen, says what was changed to get there, and joins the flight just before its picture. */
+  const present = (next: Mission, words: string) => {
+    setMission(next)
+    setSearch(null)
+    setChanged({ words, before: mission })
+    approach(evaluateMission(next).shown.picture!.best, 720)
+  }
+  const wait = () => {
+    const { deadlineHours } = mission.needs
+    run.current++
+    setCopied(false)
+    present(withDeadline(mission, enough!), `Changed: only the time allowed, from ${deadline(deadlineHours)} to ${deadline(enough!)}. The orbit is still yours.`)
+  }
+  const redesign = async () => {
     const mine = ++run.current, from = mission.design, steps = solve(mission)
+    setCopied(false)
     let step = steps.next()
     while (!step.done) {
       const until = performance.now() + 9
@@ -163,18 +182,17 @@ export default function Sandbox({ children }: { children: ReactNode }) {
         if (run.current !== mine) return
       }
     }
-    const fixed = { ...mission, design: found }, picture = evaluateMission(fixed).picture!
-    setMission(fixed)
-    setSearch(null)
-    approach(picture.best, 720)
+    present({ ...mission, design: found }, describeChange(from, found))
   }
 
-  const query = missionToQuery(mission)
+  const query = missionToQuery(mission), opening = query === OPENING
+  // A mission the visitor made is kept while they look around, so that the pilot request finds it whichever way they come.
+  useEffect(() => { if (!opening) rememberMission(query) }, [query, opening])
   const share = async () => {
     try { await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?${query}`); setCopied(true) } catch { setCopied(false) }
   }
   const targets = TARGETS.includes(mission.target) || TARGETS.some(t => t.name === mission.target.name) ? TARGETS : [mission.target, ...TARGETS]
-  const opening = query === missionToQuery(OPENING_MISSION)
+  const searching = search?.state === 'searching'
 
   return (
     <section className="sandbox night" aria-label="Mission sandbox">
@@ -184,7 +202,7 @@ export default function Sandbox({ children }: { children: ReactNode }) {
         <div className="stage" data-changed={!opening || undefined}>
           <img srcSet={`${asset('/earth/poster-700.webp')} 700w, ${asset('/earth/poster-1400.webp')} 1400w`} sizes="(min-width: 64rem) min(48vw, 80vh, 46rem), 92vw"
             src={asset('/earth/poster-1400.webp')} alt="" width={1400} height={1400} fetchPriority="high" />
-          <canvas ref={canvas} role="img" aria-label={`The Earth, with the first day of flight drawn around it and the ground the camera can picture in daylight. ${reason}`} />
+          <canvas ref={canvas} role="img" aria-label={`The Earth, with a day of flight drawn around it and the ground the camera can picture in daylight that day. ${reason}`} />
           <div className="place" ref={targetLabel} data-tone={result.requirements[0].verdict === 'met' ? 'ok' : 'fail'}><i /><span>{mission.target.name}</span></div>
           <div className="place" ref={stationLabel} data-tone="signal"><i /><span>{mission.station.name} station</span></div>
           <p className="note hint">Drag to turn.<br />Click to move<br />the target.</p>
@@ -192,17 +210,29 @@ export default function Sandbox({ children }: { children: ReactNode }) {
         </div>
 
         <div className="console" id="sandbox">
-          <div className="sentence">
-            <p>
+          <p className="note legend"><span>A small part of IkirereSim, in your browser.</span> <span>The light bands are ground the camera can picture in daylight that day.</span></p>
+          <div className="mission">
+            <p className="sentence">
               Picture <Pick label="Target" value={mission.target.name} options={targets.map(t => [t.name, t.name])} onChange={name => change({ target: targets.find(t => t.name === name)! })} /> in
               daylight and bring the file home to <Pick label="Ground station" value={mission.station.name} options={STATIONS.map(s => [s.name, s.name])} onChange={name => change({ station: STATIONS.find(s => s.name === name)! })} /> within{' '}
-              <Pick label="Deadline" value={String(mission.needs.deadlineHours)} options={DEADLINES.map(h => [String(h), deadline(h)])} onChange={h => change({ needs: { ...mission.needs, deadlineHours: Number(h) } })} />.
+              <Pick label="Deadline" value={String(mission.needs.deadlineHours)} options={DEADLINES.map(h => [String(h), deadline(h)])} onChange={h => change(withDeadline(mission, Number(h)))} />.
             </p>
-            <div className="outcome">
+            <div className="finding">
               <span className="mark" data-tone={result.achieved ? 'ok' : 'fail'}>{result.metCount} of 4 met</span>
+              <p className="reason">
+                {search?.state === 'none'
+                  ? `${search.tried} designs tried, and none meets all four. Allow more time, or receive the file at a station nearer to ${mission.target.name}.`
+                  : <>{changed && <>{changed.words} </>}{reason}{query === FLOWN && <> <a href="#flown" className="link">We flew this one in IkirereSim</a></>}</>}
+              </p>
+            </div>
+            <div className="ways">
               {result.achieved
-                ? <Link to={`/contact?${query}`} className="button solid compact">Take this mission to a pilot</Link>
-                : <button type="button" className="button solid compact" onClick={fix} disabled={search?.state === 'searching'}>{search?.state === 'searching' ? `Trying design ${search.tried}` : 'Show me the fix'}</button>}
+                ? <Link to={`/contact?${query}`} className="button solid">Take this mission to a pilot</Link>
+                : <>
+                    {enough && !searching && <button type="button" className="button solid" onClick={wait}>Keep the orbit, allow {deadline(enough)}</button>}
+                    <button type="button" className={`button ${enough && !searching ? '' : 'solid'}`} onClick={redesign} disabled={searching}>{searching ? `Trying design ${search.tried}` : 'Find a design that works'}</button>
+                  </>}
+              {changed && <button type="button" className="button" onClick={() => change(changed.before)}>Undo the change</button>}
             </div>
           </div>
 
@@ -210,11 +240,6 @@ export default function Sandbox({ children }: { children: ReactNode }) {
 
           <div className="judgement">
             <Verdicts result={result} />
-            <p className="reason">
-              {search?.state === 'none'
-                ? `${search.tried} designs tried, and none meets all four. Allow more time, or receive the file at a station nearer to ${mission.target.name}.`
-                : reason}
-            </p>
             <p className="note flex flex-wrap gap-x-5 gap-y-1">
               <button type="button" className="link" onClick={share}>{copied ? 'Link copied' : 'Copy a link to this mission'}</button>
               {!opening && <button type="button" className="link" onClick={() => { change(OPENING_MISSION); goTo(0) }}>Start again</button>}
@@ -222,14 +247,14 @@ export default function Sandbox({ children }: { children: ReactNode }) {
             <p className="sr-only" aria-live="polite">{announced}</p>
           </div>
 
-          <Timeline result={result} day={day} scrubber={scrubber} time={time} doing={doing} playing={playing} onPlay={play} onScrub={goTo} />
+          <Timeline result={result.shown} day={day} scrubber={scrubber} time={time} doing={doing} playing={playing} onPlay={play} onScrub={goTo} />
         </div>
 
         <noscript><p className="note model">The controls need JavaScript. Without it, this is the mission the sandbox opens with.</p></noscript>
         <p className="note model">
-          A first-order model, computed in your browser as you move: gravity with the Earth’s flattening, a cylindrical shadow and a spherical ground. It leaves out drag,
-          attitude, temperature, the link budget and the picture itself. IkirereSim models all five. Earth imagery: NASA Earth Observatory, Blue Marble Next Generation and Black
-          Marble 2016; clouds by Reto Stöckli, NASA Goddard Space Flight Center.
+          A first-order model, computed as you move: gravity with the Earth’s flattening, a cylindrical shadow and a spherical ground. It leaves out drag, attitude, temperature,
+          the link budget and the picture itself, all of which IkirereSim models. Earth imagery: NASA Earth Observatory, Blue Marble Next Generation and Black Marble 2016; clouds by
+          Reto Stöckli, NASA Goddard Space Flight Center.
         </p>
       </div>
     </section>

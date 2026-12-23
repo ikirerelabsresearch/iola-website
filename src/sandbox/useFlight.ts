@@ -9,13 +9,13 @@ import { lessMotion } from '../motion'
 import { SECONDS_PER_DAY } from './constants.ts'
 import { clock, whole } from './format.ts'
 import { createGlobe, type Globe } from './globe.ts'
-import type { MissionResult, Place } from './mission.ts'
+import type { Day, Place } from './mission.ts'
 import { placeAt } from './places.ts'
 
 const between = (t: number, spans: { start: number; end: number }[]) => spans.some(s => t >= s.start && t <= s.end)
 
 /** What the spacecraft is doing, in words. */
-function activity(r: MissionResult, t: number) {
+function activity(r: Day, t: number) {
   const { picture, deliveredAt } = r
   if (picture && t >= picture.start && t <= picture.end) return `Taking the picture of ${r.mission.target.name}`
   const inReach = between(t, r.contacts)
@@ -25,14 +25,14 @@ function activity(r: MissionResult, t: number) {
 }
 
 /** Mission seconds to one second of the visitor's: a day in under four minutes, slowing down for the picture and the downlink. */
-function pace(r: MissionResult, t: number) {
+function pace(r: Day, t: number) {
   const { picture, deliveredAt } = r
   if (picture && t > picture.start - 120 && t < picture.end + 30) return 45
   if (picture && deliveredAt && t > picture.end && t < deliveredAt && between(t, r.contacts)) return 70
   return 400
 }
 
-export function useFlight(result: MissionResult, onPick: (target: Place) => void) {
+export function useFlight(result: Day, onPick: (target: Place) => void) {
   const canvas = useRef<HTMLCanvasElement>(null), day = useRef<HTMLDivElement>(null)
   const time = useRef<HTMLSpanElement>(null), doing = useRef<HTMLSpanElement>(null), scrubber = useRef<HTMLInputElement>(null)
   const targetLabel = useRef<HTMLDivElement>(null), stationLabel = useRef<HTMLDivElement>(null)
@@ -47,8 +47,8 @@ export function useFlight(result: MissionResult, onPick: (target: Place) => void
   const write = useCallback(() => {
     const { seconds, result: r } = flight.current
     day.current?.style.setProperty('--at', (seconds / SECONDS_PER_DAY).toFixed(5))
-    if (time.current) time.current.textContent = clock(seconds)
-    const battery = r.battery.percent[Math.min(r.battery.percent.length - 1, Math.round(seconds / r.battery.stepS))]
+    if (time.current) time.current.textContent = clock(r.before * SECONDS_PER_DAY + seconds)
+    const battery = r.batteryPercent[Math.min(r.batteryPercent.length - 1, Math.round(seconds / r.track.stepS))]
     const text = `${activity(r, seconds)}, battery ${whole(battery)} %`
     if (doing.current && doing.current.textContent !== text) doing.current.textContent = text
     if (scrubber.current && document.activeElement !== scrubber.current) scrubber.current.value = String(Math.round(seconds))
@@ -81,7 +81,7 @@ export function useFlight(result: MissionResult, onPick: (target: Place) => void
     if (!earth) surface.dataset.off = ''
     // Drawn at rest, it shows minute 25, with a stretch of the path flown. The still picture, which a slow machine keeps, is the start.
     if (earth?.software || lessMotion()) { flight.current.rests = true; run(false); if (earth && !earth.software) goTo(1500) }
-    let ratio = earth?.software ? 0.75 : Math.min(window.devicePixelRatio || 1, 2), shown: MissionResult | null = null
+    let ratio = earth?.software ? 0.75 : Math.min(window.devicePixelRatio || 1, 2), shown: Day | null = null
     let frame = 0, last = 0, visible = false, drawn = 0, slow = 0, ready = false
     // The still picture stays until the Earth can take its place, and for good if its ground never comes. It is the same Earth,
     // so a machine that draws slowly is spared until something on it has changed.

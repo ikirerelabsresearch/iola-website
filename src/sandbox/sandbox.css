@@ -26,12 +26,16 @@
 
 .console { position: relative; z-index: 2; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); box-shadow: 0 -24px 60px 10px rgb(15 15 16 / .55); }
 
-/* The mission, in a sentence */
-.sentence { display: grid; gap: 1.1rem; padding: 1.25rem; border-bottom: 1px solid var(--line); }
-.sentence > p { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.4rem); line-height: 1.62; letter-spacing: -.006em; }
-.outcome { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
-.outcome .mark { font-size: .9rem; color: var(--ink); }
-.outcome .button { min-width: 11.5rem; font-variant-numeric: tabular-nums; }
+/* What this is, and what the bright ground on the globe means */
+.legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 2rem; padding: .7rem 1.25rem; border-bottom: 1px solid var(--line); }
+
+/* The mission in a sentence, what came of it and why, and the ways out */
+.mission { display: grid; gap: 1.1rem; padding: 1.25rem; border-bottom: 1px solid var(--line); }
+.sentence { font-size: clamp(1.2rem, 1.05rem + .5vw, 1.4rem); line-height: 1.62; letter-spacing: -.006em; }
+.finding .mark { font-size: .9rem; color: var(--ink); }
+.reason { margin-top: .35rem; min-height: 6.2em; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+.ways { display: grid; gap: .6rem; }
+.ways .button { font-variant-numeric: tabular-nums; }
 .pick { position: relative; display: inline-block; margin-right: .1em; padding-right: .16em; white-space: nowrap; font-weight: 500; line-height: 1.3; border-bottom: 1.5px solid var(--accent); border-radius: 1px; }
 .pick > span::after { content: ''; display: inline-block; width: .3em; height: .3em; margin-left: .34em; border: solid var(--accent); border-width: 0 1.5px 1.5px 0; transform: translateY(-.22em) rotate(45deg); }
 .pick:last-of-type { margin-right: 0; padding-right: 0; }
@@ -71,7 +75,7 @@
 .verdicts td { color: var(--ink-2); grid-row: 2; white-space: nowrap; }
 .verdicts td:nth-of-type(2) { color: var(--ink); }
 .verdicts td:last-child { grid-area: 1 / 3; justify-self: end; }
-.reason { min-height: 6.2em; margin-block: .9rem .5rem; font-size: 1rem; line-height: 1.55; }
+.judgement > .note { padding-top: .9rem; }
 
 /* The day, hour by hour */
 .day { padding: .9rem 1.25rem 1rem; border-top: 1px solid var(--line); }
@@ -107,9 +111,10 @@
 }
 
 @media (min-width: 40rem) {
-  .sentence, .sliders, .judgement, .day { padding-inline: 1.5rem; }
-  .sentence { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 2.5rem; padding-block: 1rem; }
-  .outcome { justify-content: flex-end; }
+  .legend, .mission, .sliders, .judgement, .day { padding-inline: 1.5rem; }
+  .mission { grid-template-columns: minmax(0, 1fr) auto; gap: .6rem 2.5rem; padding-block: 1rem 1.15rem; }
+  .finding { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; align-items: baseline; }
+  .ways { grid-area: 1 / 2 / span 2; align-content: center; min-width: 15.5rem; }
   .slider { grid-template-columns: 5.6rem minmax(0, 1fr) 4.2rem; line-height: 2.25rem; }
   .slider > div { grid-area: auto; }
   .lanes { --name: 8.75rem; }
@@ -119,7 +124,7 @@
   .verdicts :is(th, td) { vertical-align: baseline; padding: .5rem 0 .5rem 1.1rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
   .verdicts :is(th, td):first-child { padding-inline: 0; text-align: left; white-space: normal; }
   .verdicts :is(th, td):last-child { width: 6.4rem; text-align: left; padding-left: 1.6rem; }
-  .reason { min-height: 4.7em; }
+  .reason { min-height: 4.7em; margin: 0; }
 }
 
 @media (min-width: 64rem) {
@@ -130,11 +135,11 @@
   .hint { position: absolute; right: 0; top: 1rem; text-align: right; }
   .stage:has(canvas[data-on]) .hint { display: block; }
   .console { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .sentence, .day { grid-column: 1 / -1; }
+  .legend, .mission, .day { grid-column: 1 / -1; }
   .sliders { align-content: space-between; padding-block: 1.1rem 1.4rem; border-bottom: 0; border-right: 1px solid var(--line); }
   .slider { grid-template-columns: 6rem minmax(0, 1fr) 4.4rem; }
   .judgement { padding-block: .6rem 1rem; }
-  .reason { min-height: 3.1em; }
+  .reason { min-height: 3.1em; max-width: 78ch; }
   .model { grid-column: 1 / -1; }
 }
 

@@ -5,10 +5,23 @@
 import { DEG, EARTH_RADIUS_KM, LIMITS, SPACECRAFT } from './constants.ts'
 import { cameraReach, cameraReachKm, nearestPass } from './coverage.ts'
 import { clock, deadline, decimals, fixed, span, whole } from './format.ts'
-import { groundDetail, pictureSeconds, type MissionResult } from './mission.ts'
+import { groundDetail, pictureSeconds, type Design, type MissionResult } from './mission.ts'
 import { groundAngleForElevation, orbitalPeriod } from './orbit.ts'
 
 const times = (n: number) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`)
+
+/** What a search changed, each with where it stood, and a word of warning where few rockets go. */
+export function describeChange(from: Design, to: Design): string {
+  const parts = [
+    from.altitudeKm !== to.altitudeKm && `altitude from ${whole(from.altitudeKm)} to ${whole(to.altitudeKm)} km`,
+    from.inclinationDeg !== to.inclinationDeg && `inclination from ${fixed(from.inclinationDeg)}° to ${fixed(to.inclinationDeg)}°`,
+    from.arrayW !== to.arrayW && `solar array from ${whole(from.arrayW)} to ${whole(to.arrayW)} W`,
+    from.batteryWh !== to.batteryWh && `battery from ${whole(from.batteryWh)} to ${whole(to.batteryWh)} Wh`,
+  ].filter(Boolean) as string[]
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0]
+  const rare = from.inclinationDeg !== to.inclinationDeg && to.inclinationDeg < 25 ? ' Few shared launches go to an orbit like this one.' : ''
+  return `Changed: ${list}.${rare}`
+}
 
 export function explain(result: MissionResult): string {
   const { mission, requirements, picture, deliveredAt, views, contacts } = result

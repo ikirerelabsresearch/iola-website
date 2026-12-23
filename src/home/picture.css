@@ -4,12 +4,12 @@
 .overview img { width: 100%; }
 .overview .frame { position: absolute; border: 1.5px solid #f5a524; box-shadow: 0 0 0 200vmax rgb(0 0 0 / .34); touch-action: none; cursor: grab; }
 .overview .frame::after { content: ''; position: absolute; inset: -14px; }
+.overview .north { position: absolute; right: .9rem; top: .8rem; height: 2.4rem; fill: #fff; stroke: #fff; stroke-width: 2; filter: drop-shadow(0 0 2px #000); pointer-events: none; }
 .full { position: relative; overflow: hidden; border-radius: 6px; height: 19rem; cursor: grab; user-select: none; touch-action: pan-y; background: #17191a; }
 .full:active, .overview .frame:active { cursor: grabbing; }
 .full img { position: absolute; left: 0; top: 0; max-width: none; }
 .full .scale { position: absolute; right: .9rem; bottom: .8rem; color: #fff; text-align: center; text-shadow: 0 0 3px #000, 0 0 8px rgb(0 0 0 / .8); pointer-events: none; }
-/* 1 km at 5.607 m to a pixel */
-.full .scale i { display: block; width: 178px; height: 6px; margin-bottom: .2rem; border: 1.5px solid #fff; border-top: 0; filter: drop-shadow(0 0 1px #000); }
+.full .scale i { display: block; height: 6px; margin-inline: auto; margin-bottom: .2rem; border: 1.5px solid #fff; border-top: 0; filter: drop-shadow(0 0 1px #000); }
 .night .button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 @media (min-width: 60rem) {

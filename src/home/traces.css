@@ -1,60 +1,71 @@
-/* The strip chart of the recorded run: three plots over one clock, with one crosshair through all of them. */
-.traces figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem 3rem; }
-.traces dl { display: grid; grid-template-columns: repeat(5, auto); gap: 0 clamp(1rem, 2.4vw, 2.25rem); }
-.traces dt { font-size: .8125rem; line-height: 1.4; color: var(--ink-3); }
-.traces dd { font-size: 1.0625rem; line-height: 1.4; font-weight: 500; min-width: 4.4em; }
-.traces dl [data-bad] dd { color: var(--fail); }
+/* Three flights on one clock. The flight that breaks the limit is in ink; the two that keep it are in colours told apart by every eye. */
+.traces { min-width: 0; --earth: var(--ink); --twice: #b2548f; --sun: var(--signal); }
+.traces [data-flight='earth'] { --flight: var(--earth); }
+.traces [data-flight='twice'] { --flight: var(--twice); }
+.traces [data-flight='sun'] { --flight: var(--sun); }
 
-.strips { --name: 1.9rem; position: relative; margin-top: 1.75rem; padding-bottom: 1.75rem; }
-.strip + .strip { margin-top: 1.25rem; }
-.strip > p { font-size: .9375rem; line-height: 1.4; margin-bottom: .5rem; }
-.strip > p span { color: var(--ink-3); margin-left: .5em; }
-.plot { position: relative; height: 8.25rem; border-block: 1px solid var(--line); }
+.traces figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; }
+.traces .reading { font-size: .9375rem; }
+.legend-of-flights { display: grid; gap: .35rem; margin-top: 1rem; font-size: .9375rem; line-height: 1.4; }
+.legend-of-flights li { display: grid; grid-template-columns: 1.4rem 1fr auto; gap: .7rem; align-items: center; }
+.legend-of-flights i { height: 3px; border-radius: 2px; background: var(--flight); }
+.legend-of-flights b { font-weight: 500; }
+.legend-of-flights b[data-bad] { color: var(--fail); }
+
+.plot { position: relative; height: clamp(15rem, 30vw, 21rem); margin: 2.1rem 0 0 2rem; border-block: 1px solid var(--line); }
 .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.plot path { vector-effect: non-scaling-stroke; }
-.plot > i { position: absolute; inset-block: 0; background: color-mix(in oklab, var(--ink) 7%, transparent); }
-.plot > b { position: absolute; right: calc(100% + .6rem); transform: translateY(-50%); font-size: .75rem; line-height: 1; font-weight: 400; color: var(--ink-3); }
-.plot > em { position: absolute; padding: .3rem .5rem; font-style: normal; font-size: .8125rem; line-height: 1.25; color: var(--ink-2); max-width: 60%; }
-.plot > em[data-tone='fail'] { color: var(--fail); }
-.plot > em[data-tone='signal'] { color: var(--signal); }
-/* On a phone the shadow is too narrow for its name beside the curve, so the empty plot below carries it, on two lines. */
-.plot > em[data-on='phone'] { display: none; padding-right: 0; }
-/* This one lies where the crosshair opens, so the line passes behind it. */
-.plot > em[data-over] { z-index: 1; margin-top: 3px; padding-block: .15rem; background: var(--bg); pointer-events: none; }
-.plot .grid-line, .plot .limit, .plot .trace { fill: none; }
+.plot path { fill: none; vector-effect: non-scaling-stroke; }
 .plot .grid-line { stroke: var(--line); stroke-width: 1; }
-.plot .limit { stroke-width: 1; stroke-dasharray: 5 4; }
-.plot .trace { stroke-width: 2; stroke-linejoin: round; }
+.plot .limit { stroke: var(--fail); stroke-width: 1; stroke-dasharray: 5 4; }
+.plot .trace { stroke: var(--flight); stroke-width: 2; stroke-linejoin: round; }
+.plot > .dark { position: absolute; inset-block: 0; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.plot > .below { position: absolute; inset-inline: 0; bottom: 0; background: color-mix(in oklab, var(--fail) 9%, transparent); }
+.plot > b { position: absolute; right: calc(100% + .6rem); transform: translateY(-50%); font-size: .75rem; line-height: 1; font-weight: 400; color: var(--ink-3); }
+.plot > b[data-limit] { font-weight: 600; color: var(--fail); }
+/* The moment of the picture: a rule through the plot, named above it. */
+.plot > em { position: absolute; inset-block: 0; border-left: 1px solid var(--ink-3); pointer-events: none; }
+.plot > em span { position: absolute; bottom: calc(100% + .35rem); left: 0; transform: translateX(-50%); font-style: normal; font-size: .75rem; line-height: 1; white-space: nowrap; color: var(--ink-2); }
 
-.strips .clock-axis { position: absolute; left: var(--name); right: 0; bottom: 0; height: 1rem; }
-.strips .clock-axis span { position: absolute; transform: translateX(-50%); font-size: .75rem; line-height: 1; color: var(--ink-3); }
-.strips .clock-axis span:first-child { transform: none; }
-.strips .clock-axis span:last-child { transform: translateX(-62%); }
-.strips .cross { position: absolute; left: calc(var(--name) + (100% - var(--name)) * var(--at)); top: 0; bottom: 1.5rem; width: 1px; background: var(--ink); pointer-events: none; }
-.strips .cross::after { content: ''; position: absolute; left: -4px; bottom: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
-.strips input { position: absolute; left: var(--name); top: 0; width: calc(100% - var(--name)); height: 100%; margin: 0; opacity: 0; cursor: crosshair; touch-action: pan-y; }
-.strips:focus-within .cross { width: 2px; background: var(--accent); }
-.strips:focus-within .cross::after { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent); }
+.plot .cross { position: absolute; left: calc(100% * var(--at)); inset-block: 0; width: 1px; margin-left: -.5px; background: var(--ink); pointer-events: none; }
+.plot .cross i { position: absolute; left: -4px; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--flight); box-shadow: 0 0 0 2px var(--bg); }
+.plot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: crosshair; touch-action: pan-y; }
+.plot:focus-within .cross { width: 2px; background: var(--accent); }
 
-.traces .why { margin-top: 1.25rem; max-width: 52em; }
-.traces details { margin-top: 1rem; }
-.traces .scroller { margin-top: 1rem; max-height: 22rem; overflow: auto; border-block: 1px solid var(--line); }
+.hours-of-flight { position: relative; height: 1rem; margin: .5rem 0 0 2rem; }
+.hours-of-flight span { position: absolute; transform: translateX(-50%); font-size: .75rem; line-height: 1; color: var(--ink-3); white-space: nowrap; }
+
+.traces .scroller { margin-top: 1rem; max-height: 20rem; overflow: auto; border-block: 1px solid var(--line); }
 .traces table th, .traces table td { padding: .4rem 1rem .4rem 0; white-space: nowrap; border-bottom: 1px solid var(--line); }
 .traces thead th { position: sticky; top: 0; background: var(--bg); color: var(--ink-3); }
 
-@media (min-width: 60rem) {
-  .strips { --name: 13rem; }
-  .traces .why, .traces details { margin-left: 13rem; }
-  .strip { display: grid; grid-template-columns: var(--name) 1fr; }
-  .strip > p { padding-top: .75rem; margin: 0; }
-  .strip > p span { display: block; margin: 0; }
-  .plot { height: 9.5rem; }
+/* The three flights: a small card each on a phone, without the mass that the text gives; two lines each on a tablet; one line each of a table on a wide page. */
+.flights { display: block; margin-top: clamp(3rem, 5vw, 4.5rem); border-bottom: 1px solid var(--line-2); text-align: left; }
+.flights caption { display: block; }
+.flights thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.flights tbody { display: block; }
+.flights tr { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1rem; padding-block: 1.1rem 1.3rem; border-top: 1px solid var(--line-2); }
+.flights th { font-weight: 500; }
+.flights tbody th, .flights td:last-child { grid-column: 1 / -1; }
+.flights td:last-child { grid-row: 2; margin-top: -.5rem; }
+.flights td[data-label]::before { content: attr(data-label); display: block; font-size: .8125rem; color: var(--ink-3); }
+.flights td:nth-of-type(5) { display: none; }
+
+@media (min-width: 40rem) {
+  .flights tr { grid-template-columns: repeat(5, auto); justify-content: space-between; }
+  .flights td:last-child { grid-area: 1 / 4 / auto / -1; margin-top: 0; justify-self: end; }
+  .flights tbody th { grid-area: 1 / 1 / auto / 4; }
+  .flights td:nth-of-type(5) { display: revert; }
 }
-@media (max-width: 36rem) {
-  .plot > em[data-on='wide'] { display: none; }
-  .plot > em[data-on='phone'] { display: block; }
-}
-@media (max-width: 60rem) {
-  .strip .plot { margin-left: var(--name); }
-  .traces dl { grid-template-columns: repeat(3, auto); gap: .75rem 1.5rem; }
+
+@media (min-width: 72rem) {
+  .flights { display: table; width: 100%; }
+  .flights caption { display: table-caption; }
+  .flights thead { display: table-header-group; position: static; clip-path: none; font-size: .8125rem; color: var(--ink-3); }
+  .flights tbody { display: table-row-group; }
+  .flights tr { display: table-row; }
+  .flights td, .flights td:nth-of-type(5) { display: table-cell; }
+  .flights :is(th, td) { padding: .85rem 1.5rem .85rem 0; border-top: 1px solid var(--line); white-space: nowrap; }
+  .flights thead th { border-top-color: var(--line-2); font-weight: 400; }
+  .flights :is(th, td):last-child { padding-right: 0; }
+  .flights td[data-label]::before { content: none; }
 }

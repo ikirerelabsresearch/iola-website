@@ -1,8 +1,8 @@
-/** The first day of the mission, laid out hour by hour: light, views of the target, ground contact and battery. */
+/** One day of the mission, laid out hour by hour: light, views of the target, ground contact and battery. */
 import type { ReactNode, RefObject } from 'react'
-import { SECONDS_PER_DAY } from './constants.ts'
+import { MISSION_START, SECONDS_PER_DAY } from './constants.ts'
 import { clock, whole } from './format.ts'
-import type { Interval, MissionResult } from './mission.ts'
+import type { Day, Interval } from './mission.ts'
 
 const percent = (seconds: number) => `${((100 * seconds) / SECONDS_PER_DAY).toFixed(3)}%`
 const Block = ({ span, tone }: { span: Interval; tone: string }) =>
@@ -13,7 +13,7 @@ function Lane({ name, children, tall = false }: { name: string; children: ReactN
 }
 
 /** The battery as a filled outline, the lowest sample of every twelve minutes, so no dip is smoothed away. */
-function batteryPath({ percent: samples }: MissionResult['battery']) {
+function batteryPath(samples: Float32Array) {
   const every = 36, points: string[] = []
   for (let i = 0; i < samples.length - 1; i += every) {
     let low = 100
@@ -24,7 +24,7 @@ function batteryPath({ percent: samples }: MissionResult['battery']) {
 }
 
 export default function Timeline({ result, day, scrubber, time, doing, playing, onPlay, onScrub }: {
-  result: MissionResult
+  result: Day
   day: RefObject<HTMLDivElement | null>
   scrubber: RefObject<HTMLInputElement | null>
   time: RefObject<HTMLSpanElement | null>
@@ -33,12 +33,12 @@ export default function Timeline({ result, day, scrubber, time, doing, playing, 
   onPlay: (on: boolean) => void
   onScrub: (seconds: number) => void
 }) {
-  const { eclipses, views, contacts, picture, deliveredAt, battery, mission } = result
+  const { before, eclipses, views, contacts, picture, deliveredAt, mission } = result
   const lit: Interval[] = []
   let from = 0
   for (const e of eclipses) { if (e.start > from) lit.push({ start: from, end: e.start }); from = e.end }
   if (from < SECONDS_PER_DAY) lit.push({ start: from, end: SECONDS_PER_DAY })
-  const path = batteryPath(battery)
+  const path = batteryPath(result.batteryPercent)
 
   return (
     <div className="day">
@@ -48,8 +48,8 @@ export default function Timeline({ result, day, scrubber, time, doing, playing, 
             {playing ? <path d="M3 2h3v10H3zM8 2h3v10H8z" /> : <path d="M3.5 1.8v10.4L12 7z" />}
           </svg>
         </button>
-        <p className="figure"><span ref={time} className="font-mono text-ink">{clock(0)}</span> <span ref={doing} className="text-ink-2">In sunlight, battery 100 %</span></p>
-        <p className="note ml-auto max-sm:hidden">First 24 hours, from 16 July 2027 at 06:00 UTC</p>
+        <p className="figure"><span ref={time} className="font-mono text-ink">{clock(before * SECONDS_PER_DAY)}</span> <span ref={doing} className="text-ink-2">In sunlight, battery 100 %</span></p>
+        <p className="note ml-auto max-sm:hidden">{before ? `Day ${before + 1}, the day of the picture` : 'First 24 hours'}, from {new Date(MISSION_START).getUTCDate() + before} July 2027 at 06:00 UTC</p>
       </div>
       <div className="lanes" ref={day}>
         <Lane name="Sunlight">{lit.map(s => <Block key={s.start} span={s} tone="light" />)}</Lane>
@@ -65,9 +65,9 @@ export default function Timeline({ result, day, scrubber, time, doing, playing, 
           </svg>
           <b style={{ bottom: `${mission.needs.batteryFloorPercent}%` }}>{whole(mission.needs.batteryFloorPercent)} % floor</b>
         </Lane>
-        <div className="hours" aria-hidden>{[0, 6, 12, 18, 24].map(h => <span key={h}>{h} h</span>)}</div>
+        <div className="hours" aria-hidden>{[0, 6, 12, 18, 24].map(h => <span key={h}>{before * 24 + h} h</span>)}</div>
         <div className="head-track"><div className="playhead" /></div>
-        <input ref={scrubber} type="range" min={0} max={SECONDS_PER_DAY - 1} step={60} defaultValue={0} aria-label="Moment of the mission, seconds from the start"
+        <input ref={scrubber} type="range" min={0} max={SECONDS_PER_DAY - 1} step={60} defaultValue={0} aria-label={before ? `Moment of day ${before + 1} of the mission, seconds from the start of that day` : 'Moment of the mission, seconds from the start'}
           onInput={e => onScrub(Number(e.currentTarget.value))} onPointerDown={() => onPlay(false)} onKeyDown={() => onPlay(false)} />
       </div>
     </div>

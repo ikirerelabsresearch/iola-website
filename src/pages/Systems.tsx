@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import Closing from '../components/Closing'
 import Film from '../components/Film'
 import Screen, { type ScreenName } from '../components/Screen'
-import { countAt, MODELS } from '../data/models'
+import { MODELS } from '../data/models'
 import { asset } from '../site'
 import './systems.css'
 
@@ -22,26 +22,26 @@ const STEPS: { id: string; name: string; ask: string; body: string; screen: Scre
     id: 'design', name: 'Design', ask: 'What craft', screen: 'design',
     body: 'Choose a structure and fill it from a catalogue of components. The budgets follow every change, and the spacecraft is drawn from the stated dimensions of its parts.',
     facts: [
-      ['A catalogue with sources', 'Every value of every component names where it came from, or says that it was assumed.'],
+      ['A catalogue of 121 parts', 'Most are reference designs, and four are cameras that Simera Sense sells. Each value says where it came from, or that it was assumed.'],
       ['Budgets as you build', 'Mass, power, data, thermal and the others are worked out again with each part.'],
       ['Fit, checked', 'A part that collides with another, protrudes or blocks a view is named, with the reason.'],
-      ['Your own shape', 'Import a glTF model to show the spacecraft as you draw it. It changes the appearance and never the physics.'],
+      ['What is yours', 'Enter the values a camera or radar maker does not publish, and import a glTF model for the look of the spacecraft. The model never changes the physics.'],
     ],
   },
   {
     id: 'simulate', name: 'Simulate', ask: 'What happens', screen: 'world', second: 'telemetry',
     body: 'The spacecraft flies on one clock. Its orbit decides its light and its contacts, its light decides its power and temperature, and together they decide whether it can take the picture and send it down.',
     facts: [
-      ['Repeatable', 'The mission shown on this site was flown twice. All 633,845 recorded values were the same, and so was every one of the 17.3 million pixels of its picture.'],
-      ['Recorded as it flies', 'This run kept 85 quantities for every second, and each event between them.'],
+      ['Repeatable', 'Fly the same mission again and you get the same flight. We flew one twice and compared every sample and every pixel. None differed.'],
+      ['Recorded as it flies', 'Each second of this flight kept 83 quantities, and every event between them is listed: 1,485 of them.'],
       ['Manoeuvres', 'A burn is flown as it was planned, and the propellant it uses is counted.'],
     ],
   },
   {
-    id: 'analyze', name: 'Analyze', ask: 'Did it do the job, and why not', screen: 'analyze', second: 'pictures',
+    id: 'analyze', name: 'Analyze', ask: 'Did it do the job, and why not', screen: 'compare', second: 'pictures',
     body: 'The run is judged one requirement at a time, with the reason beside each verdict. Behind the verdicts is the whole record, so that a signal can be followed back to its cause.',
     facts: [
-      ['Comparison', 'Set two designs, or two assumptions, side by side and see what moved.'],
+      ['Comparison', 'Set two flights side by side and see what moved. The two above differ in one setting: where the spacecraft points between tasks.'],
       ['Close approaches', 'The time, distance and relative speed of each nearest pass to a catalogued object.'],
       ['Simulated pictures', 'Formed over real ground measured by Sentinel-2 or by radar satellites, judged usable or not, and always marked as simulated.'],
       ['Exports', 'A report in HTML or Markdown, an Excel workbook, telemetry, events and opportunities as CSV, the run as JSON, or one bundle of everything.'],
@@ -51,16 +51,16 @@ const STEPS: { id: string; name: string; ask: string; body: string; screen: Scre
 
 const NEEDS: Fact[] = [
   ['Computer', '64-bit Windows. Built and tested on Windows 11 Pro; Windows 10 has not been tested.'],
-  ['Tested on', 'An Intel Core i7-1185G7 with 32 GB of memory. The largest pictures can use up to 3 GB of it.'],
+  ['Memory', 'The largest pictures can use up to 3 GB of it.'],
   ['Disk', '482 MB for the application. Earth data is extra: a square of 50 km around Kigali takes 201 MB.'],
   ['Network', 'None to fly a mission. It is used only to download Earth data and to update the catalogue of objects in orbit, when you ask.'],
   ['Licence', 'A key issued for each computer.'],
 ]
 const LIMITS = [
-  'It gives no probability of collision, because the public catalogue does not state the uncertainty that would need.',
+  'It does not yet let you enter the mass or size of a part of your own. You choose the nearest in the catalogue.',
+  'It does not read CAD assemblies.',
   'It does not model radiation or the temperature of single components.',
-  'It does not read CAD assemblies. Mass and fit come from the dimensions you state.',
-  'It has not been compared with flight, or assessed against any standard.',
+  'It gives no probability of collision, because the public catalogue does not state the uncertainty that would need.',
 ]
 
 function Facts({ facts, stacked }: { facts: Fact[]; stacked?: boolean }) {
@@ -127,8 +127,7 @@ export default function Systems() {
             <h2 className="heading">What it does not do.</h2>
             <ul className="rows mt-9 text-ink-2">{LIMITS.map(l => <li key={l} className="py-4">{l}</li>)}</ul>
             <p className="mt-7 max-w-[36em] text-ink-2">
-              It complements specialist tools and formal verification, and replaces neither. Of its {MODELS.length} models, {countAt('reference')} have been measured against an independent
-              reference. <Link to="/evidence" className="link text-ink">Read how each one was checked</Link>
+              It complements specialist tools and formal verification, and replaces neither. <Link to="/evidence" className="link text-ink">How each of its {MODELS.length} models was checked, and what none has been compared with</Link>
             </p>
           </div>
         </div>
@@ -157,7 +156,7 @@ export default function Systems() {
               <Link to="/hardware" className="group block">
                 <img src={asset('/media/horizon-1.webp')} width={1600} height={900} loading="lazy" alt="The Horizon-1 concept: a flat spacecraft with its solar arrays deployed." className="w-full rounded-xl" />
                 <h2 className="title mt-6 underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-line-2">Horizon-1, a spacecraft concept</h2>
-                <p className="mt-1 max-w-[36em] text-ink-2">A 12U XL flat-sat that explores the hardware these systems may one day run. Turn it, open it and inspect its seventeen subsystems.</p>
+                <p className="mt-1 max-w-[36em] text-ink-2">A flat satellite, 400&nbsp;×&nbsp;400&nbsp;×&nbsp;100&nbsp;mm, that explores the hardware these systems may one day run. Turn it, open it and inspect its seventeen subsystems.</p>
               </Link>
             </div>
           </div>

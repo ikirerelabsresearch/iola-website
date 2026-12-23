@@ -9,7 +9,7 @@
  */
 import { DEG, EARTH_RADIUS_KM, EARTH_ROTATION_RAD_S, LIMITS } from './constants.ts'
 import { cameraReach, daylightReach, REACH_EDGE, REACH_HEIGHT, REACH_WIDTH } from './coverage.ts'
-import type { MissionResult, Place } from './mission.ts'
+import type { Day, Place } from './mission.ts'
 import { groundAngleForElevation, groundDirection, isSunlit, positionAt, type Vec3 } from './orbit.ts'
 import { drawnInSoftware } from '../webgl.ts'
 
@@ -18,9 +18,9 @@ export interface Globe {
   software: boolean
   /** Settles once the first pictures of the ground are in. Until then the Earth is dark. */
   ready: Promise<void>
-  /** Take another mission. It is on screen from the next draw. */
-  show(result: MissionResult): void
-  /** Draw the moment this many seconds after the start. */
+  /** Take another day of flight. It is on screen from the next draw. */
+  show(day: Day): void
+  /** Draw the moment this many seconds after the day began. */
   draw(seconds: number): void
   /** Match the drawing to the canvas's size on the page, at this many device pixels to one. */
   resize(pixelRatio: number): void
@@ -282,7 +282,7 @@ export function createGlobe(canvas: HTMLCanvasElement, toward: { latitude: numbe
   }
 
   /* ── Lines ────────────────────────────────────────────────── */
-  let mission: MissionResult | null = null
+  let shown: Day | null = null
   const fill = (points: Float32Array, count: number, data: (i: number) => [number, number], closed: boolean) => {
     const vertices = new Float32Array(count * 2 * FLOATS)
     for (let i = 0; i < count; i++) {
@@ -332,7 +332,7 @@ export function createGlobe(canvas: HTMLCanvasElement, toward: { latitude: numbe
     return points
   }
   /** Where the spacecraft is, in Earth radii and in axes that turn with the Earth. */
-  const spacecraft = (r: MissionResult, seconds: number): Vec3 => {
+  const spacecraft = (r: Day, seconds: number): Vec3 => {
     const p = positionAt(r.track, seconds), turn = r.greenwich + EARTH_ROTATION_RAD_S * seconds, c = Math.cos(turn), s = Math.sin(turn)
     return [(p[0] * c + p[1] * s) / EARTH_RADIUS_KM, (p[1] * c - p[0] * s) / EARTH_RADIUS_KM, p[2] / EARTH_RADIUS_KM]
   }
@@ -350,20 +350,20 @@ export function createGlobe(canvas: HTMLCanvasElement, toward: { latitude: numbe
     software: drawnInSoftware(gl),
     ready: load(() => 1).then(check),
 
-    show(result) {
-      mission = result
-      const count = Math.floor(((result.track.count - 1) * result.track.stepS) / PATH_STEP_S) + 1, points = new Float32Array(count * 3)
+    show(day) {
+      shown = day
+      const count = Math.floor(((day.track.count - 1) * day.track.stepS) / PATH_STEP_S) + 1, points = new Float32Array(count * 3)
       const lit = new Uint8Array(count)
       for (let i = 0; i < count; i++) {
-        const at = i * PATH_STEP_S, p = positionAt(result.track, at)
-        points.set(spacecraft(result, at), i * 3)
-        lit[i] = isSunlit(p[0], p[1], p[2], result.sun) ? 1 : 0
+        const at = i * PATH_STEP_S, p = positionAt(day.track, at)
+        points.set(spacecraft(day, at), i * 3)
+        lit[i] = isSunlit(p[0], p[1], p[2], day.sun) ? 1 : 0
       }
       gl.bindVertexArray(path.array)
       gl.bindBuffer(gl.ARRAY_BUFFER, path.buffer)
       gl.bufferData(gl.ARRAY_BUFFER, fill(points, count, i => [i * PATH_STEP_S, lit[i]], false), gl.DYNAMIC_DRAW)
       path.vertices = count * 2
-      daylightReach(result, reachMap)
+      daylightReach(day, reachMap)
       gl.bindTexture(gl.TEXTURE_2D, reachTexture)
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, REACH_WIDTH, REACH_HEIGHT, 0, gl.RED, gl.UNSIGNED_BYTE, reachMap)
@@ -371,9 +371,9 @@ export function createGlobe(canvas: HTMLCanvasElement, toward: { latitude: numbe
     },
 
     draw(seconds) {
-      if (!mission || gl.isContextLost()) return
-      const { design, target, station } = mission.mission
-      const turn = mission.greenwich + EARTH_ROTATION_RAD_S * seconds, c = Math.cos(turn), s = Math.sin(turn), sun = mission.sun
+      if (!shown || gl.isContextLost()) return
+      const { design, target, station } = shown.mission
+      const turn = shown.greenwich + EARTH_ROTATION_RAD_S * seconds, c = Math.cos(turn), s = Math.sin(turn), sun = shown.sun
       gl.viewport(0, 0, width, height)
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
@@ -402,9 +402,9 @@ export function createGlobe(canvas: HTMLCanvasElement, toward: { latitude: numbe
       gl.uniform1f(line.at('uWidth'), 1.15 * ratio)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, path.vertices)
 
-      const craft = spacecraft(mission, seconds), far = Math.hypot(...craft)
+      const craft = spacecraft(shown, seconds), far = Math.hypot(...craft)
       const below: Vec3 = [craft[0] / far, craft[1] / far, craft[2] / far]
-      const picture = mission.picture, landed = mission.deliveredAt
+      const picture = shown.picture, landed = shown.deliveredAt
       const taking = picture !== null && seconds >= picture.start && seconds <= picture.end
       const sending = picture !== null && landed !== null && seconds > picture.end && seconds <= landed && inner(below, home) > Math.cos(seesHome)
       drawLine(circle(below, cameraReach(design.altitudeKm)), taking ? GREEN : AMBER, taking ? 1 : 0.9, 1.5, true)

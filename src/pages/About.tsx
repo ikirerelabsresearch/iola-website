@@ -1,25 +1,10 @@
+import { Link } from 'react-router'
 import Closing from '../components/Closing'
 import PageHead from '../components/PageHead'
+import Portrait from '../components/Portrait'
+import { TEAM } from '../data/team'
 import { asset } from '../site'
 
-const TEAM = [
-  {
-    name: 'Jason Quist', role: 'Founder and CEO', photo: '/jason-quist.jpg', size: [896, 1096], crop: 'object-[50%_30%] scale-[1.12]',
-    bio: 'Software engineer and applied AI and autonomous-systems builder with experience across reinforcement learning, multi-agent systems, simulation and orbital intelligence. Jason leads Ikirere’s software architecture, autonomous systems and product engineering.',
-  },
-  {
-    name: 'Mayank Jain Banda Mutha', role: 'Co-Founder and CTO', photo: '/mayank-jain.jpg', size: [1122, 1402], crop: 'object-top origin-[50%_24%] scale-[1.75]',
-    bio: 'Aerospace engineer with industry experience at Dhruva Space and Cosmoserve Space across spacecraft engineering, mission systems and hardware development. Mayank leads spacecraft architecture, flight systems and hardware engineering.',
-  },
-  {
-    name: 'Alph Doamekpor', role: 'Aerospace Engineering and Operations Advisor', photo: '/alph-doamekpor.webp', size: [500, 500], crop: '',
-    bio: 'Alph advises Ikirere on spacecraft engineering, mission operations and how to verify simulation results. He brings more than 30 years of experience across NASA, ESA, EUMETSAT, ATG Europe and the UK government.',
-  },
-  {
-    name: 'TJ Yen', role: 'Commercialization and Capital Advisor', photo: '/tj-yen.webp', size: [435, 435], crop: '',
-    bio: 'TJ is an angel investor who brings investors together to back early-stage companies. He advises Ikirere on fundraising, customer acquisition and turning technical evaluations into paid pilots.',
-  },
-]
 const CAPABILITIES = [
   ['Telecommunications', 'Voice and data connectivity, with coverage where terrestrial infrastructure is limited or uneconomic.'],
   ['Earth observation', 'Agricultural and crop intelligence, environmental and climate monitoring, infrastructure mapping and logistics.'],
@@ -36,16 +21,28 @@ export default function About() {
   return (
     <>
       <section className="bench" aria-label="Introduction">
-        <PageHead title="Engineering the future of space, starting with simulation.">Ikirere Orbital Labs builds mission validation software for satellite builders.</PageHead>
-        <div className="wrap pb-[clamp(4.5rem,9vw,8.5rem)]">
-          <div className="grid gap-x-16 gap-y-6 border-t border-line pt-[clamp(2.5rem,4vw,3.5rem)] lg:grid-cols-[1fr_1.7fr]">
-            <h2 className="title">Why simulation comes first</h2>
-            <div className="thesis max-w-[33em] space-y-[1em]">
-              <p>Every great expansion of civilization has been preceded by the construction of infrastructure. Roads carried commerce before nations became industrial powers. Electrical grids made the twentieth century possible. The Internet became the operating infrastructure of the digital age. Space will prove no different.</p>
-              <p>The question is no longer whether more machines will inhabit orbit, but how those machines shall be understood, tested, governed and entrusted with increasingly independent operations.</p>
-              <p>Our work begins with software because software establishes capability before hardware establishes presence.</p>
-            </div>
-          </div>
+        <PageHead title="Engineering the future of space, starting with simulation.">
+          <p>Ikirere Orbital Labs makes one product today: <Link to="/systems" className="link text-ink">IkirereSim</Link>, mission validation software for the people who build satellites.</p>
+          <p className="mt-4">
+            <a href="https://orbit.ikirere.com" target="_blank" rel="noopener" className="link">IkirereOrbit</a> follows what is already in orbit. <Link to="/research" className="link">IkirereMesh</Link> and
+            the <Link to="/hardware" className="link">Horizon-1</Link> spacecraft are research.
+          </p>
+        </PageHead>
+      </section>
+
+      <section className="bench sheet band" aria-labelledby="team">
+        <div className="wrap">
+          <h2 id="team" className="heading">Founders and advisors</h2>
+          <ul className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+            {TEAM.map(p => (
+              <li key={p.name}>
+                <Portrait person={p} className="w-44" />
+                <h3 className="title mt-5">{p.name}</h3>
+                <p className="small text-ink-3">{p.role}</p>
+                <p className="small mt-4 text-ink-2">{p.bio}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -63,24 +60,6 @@ export default function About() {
               ))}
             </dl>
           </div>
-        </div>
-      </section>
-
-      <section className="bench sheet band" aria-labelledby="team">
-        <div className="wrap">
-          <h2 id="team" className="heading">Founders and advisors</h2>
-          <ul className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-            {TEAM.map(p => (
-              <li key={p.name}>
-                <div className="aspect-square w-44 overflow-hidden rounded-full bg-raised-2">
-                  <img src={asset(p.photo)} width={p.size[0]} height={p.size[1]} alt={p.name} loading="lazy" className={`h-full w-full object-cover ${p.crop}`} />
-                </div>
-                <h3 className="title mt-5">{p.name}</h3>
-                <p className="small text-ink-3">{p.role}</p>
-                <p className="small mt-4 text-ink-2">{p.bio}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 

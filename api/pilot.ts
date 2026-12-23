@@ -19,7 +19,7 @@ export interface PilotRequest {
   name: string
   email: string
   organisation: string
-  /** The mission carried over from the sandbox, in words, or nothing. */
+  /** The mission carried over from the sandbox, in words, or nothing. It can stand in for the decision. */
   mission: string
 }
 export type Field = keyof PilotRequest
@@ -31,7 +31,7 @@ export const LONGEST: Record<Field, number> = {
 /** What is wrong with a request, field by field, in words for the person who wrote it. Empty when it can be sent. */
 export function problemsWith(r: PilotRequest) {
   const problems: Partial<Record<Field, string>> = {}
-  if (r.decision.trim().length < 10) problems.decision = 'Describe the decision in a sentence or two.'
+  if (r.decision.trim().length < 10 && !r.mission.trim()) problems.decision = 'Describe the decision in a sentence or two.'
   if (!r.name.trim()) problems.name = 'Enter your name.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email.trim())) problems.email = 'Enter an email address we can answer.'
   if (!r.organisation.trim()) problems.organisation = 'Enter the organisation this is for.'
@@ -49,9 +49,9 @@ export const briefOf = (r: PilotRequest) => [
   `From: ${line(r.name)}, ${line(r.organisation)}`,
   `Email: ${line(r.email)}`,
   `Needed: ${line(r.when)}`,
-  `\nThe decision to make\n${r.decision.trim()}`,
-  r.today.trim() && `\nHow it is answered today\n${r.today.trim()}`,
   r.mission.trim() && `\nMission from the sandbox\n${line(r.mission)}`,
+  r.decision.trim() && `\nThe decision to make\n${r.decision.trim()}`,
+  r.today.trim() && `\nHow it is answered today\n${r.today.trim()}`,
 ].filter(Boolean).join('\n')
 
 const answer = (status: number, body: object) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })

@@ -67,10 +67,12 @@ export default function Nav() {
           ))}
           <Link to="/contact" {...early('/contact')} className="button solid compact ml-3">Request a pilot</Link>
         </nav>
-        <button type="button" className="-mr-3 flex h-12 items-center rounded-lg px-3 text-[0.9688rem] font-medium lg:hidden"
-          aria-expanded={open} aria-controls="menu" onClick={() => setOpenedAt(open ? null : pathname)}>
-          {open ? 'Close' : 'Menu'}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link to="/contact" onClick={close} className="button compact max-[22rem]:hidden">Request a pilot</Link>
+          <button type="button" className="-mr-3 flex h-12 items-center rounded-lg px-3 text-[0.9688rem] font-medium" aria-expanded={open} aria-controls="menu" onClick={() => setOpenedAt(open ? null : pathname)}>
+            {open ? 'Close' : 'Menu'}
+          </button>
+        </div>
       </div>
       {open && (
         <nav id="menu" aria-label="Main" className={`${surface} fixed inset-x-0 top-[68px] bottom-0 overflow-y-auto border-t border-line lg:hidden`}>

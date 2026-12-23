@@ -1,6 +1,6 @@
 /**
  * One mission, judged: can this spacecraft in this orbit picture a place in daylight, deliver the file to a ground
- * station and keep its battery up, all within a day?
+ * station and keep its battery up, all in the time allowed?
  *
  * This is the first-order model behind the sandbox on the home page. It answers in a few milliseconds, so it can run
  * on every slider movement. It is not IkirereSim: there is no drag, attitude, temperature, link budget or picture in it.
@@ -56,24 +56,36 @@ export interface Requirement {
   margin: number | null
 }
 
-export interface MissionResult {
+/** One day of the flight. Every time in it counts from the day's own start. */
+export interface Day {
   mission: Mission
-  periodS: number
-  node: number
+  /** Whole days flown before this one. */
+  before: number
   greenwich: number
   sun: Vec3
-  /** The first day of flight, sampled every `track.stepS` seconds. */
+  /** Sampled every `track.stepS` seconds. */
   track: Trajectory
   eclipses: Interval[]
   views: View[]
   contacts: Interval[]
-  /** The first daylight view, whether or not it comes in time. Null when none comes within the search. */
+  /** The picture, and the moment its file has landed. Null when they are not known. They may fall on another day. */
   picture: View | null
   deliveredAt: number | null
-  battery: { percent: Float32Array; stepS: number; lowestPercent: number; lowestAt: number }
+  /** The battery at each sample of the track. */
+  batteryPercent: Float32Array
+}
+
+/** The verdicts, with the first day of the flight. Its times therefore count from the start of the mission. */
+export interface MissionResult extends Day {
+  periodS: number
+  node: number
+  /** The lowest the battery falls, from the start until the file has landed or the time is up. */
+  battery: { lowestPercent: number; lowestAt: number }
   requirements: Requirement[]
   metCount: number
   achieved: boolean
+  /** The day worth watching: the one on which the picture is taken, when that is in time, and otherwise the first. */
+  shown: Day
 }
 
 /** Local solar time at which the orbit plane passes over the target's latitude at the start. */
@@ -193,6 +205,21 @@ function landing(contacts: Interval[], pictureAt: number, neededS: number) {
   return null
 }
 
+/** The Sun through one day, between its places at either end. */
+function sunThrough(startMs: number) {
+  const from = sunDirection(startMs), to = sunDirection(startMs + SECONDS_PER_DAY * 1000)
+  return (t: number): Vec3 => {
+    const f = t / SECONDS_PER_DAY
+    return [from[0] + (to[0] - from[0]) * f, from[1] + (to[1] - from[1]) * f, from[2] + (to[2] - from[2]) * f]
+  }
+}
+
+const findEclipses = (track: Trajectory, sunAt: (t: number) => Vec3) => findIntervals(t => {
+  const p = positionAt(track, t), s = sunAt(t), along = p[0] * s[0] + p[1] * s[1] + p[2] * s[2]
+  const off = Math.sqrt(Math.max(0, p[0] * p[0] + p[1] * p[1] + p[2] * p[2] - along * along))
+  return along > 0 ? -along : EARTH_RADIUS_KM - off
+}, track.count, track.stepS)
+
 export function evaluateMission(mission: Mission, startMs = MISSION_START): MissionResult {
   const { design, target, station, needs } = mission
   const inclination = design.inclinationDeg * DEG
@@ -200,17 +227,7 @@ export function evaluateMission(mission: Mission, startMs = MISSION_START): Miss
   const node = ascendingNodeFor(startMs, inclination, target.latitude * DEG, PLANE_LOCAL_HOUR)
   const track = flyOrbit(design.altitudeKm, inclination, node, START_ARGUMENT_OF_LATITUDE, SECONDS_PER_DAY, STEP_S)
   const deadlineS = needs.deadlineHours * 3600
-
-  const sunStart = sunDirection(startMs), sunEnd = sunDirection(startMs + SECONDS_PER_DAY * 1000)
-  const sunAt = (t: number): Vec3 => {
-    const f = t / SECONDS_PER_DAY
-    return [sunStart[0] + (sunEnd[0] - sunStart[0]) * f, sunStart[1] + (sunEnd[1] - sunStart[1]) * f, sunStart[2] + (sunEnd[2] - sunStart[2]) * f]
-  }
-  const eclipses = findIntervals(t => {
-    const p = positionAt(track, t), s = sunAt(t), along = p[0] * s[0] + p[1] * s[1] + p[2] * s[2]
-    const off = Math.sqrt(Math.max(0, p[0] * p[0] + p[1] * p[1] + p[2] * p[2] - along * along))
-    return along > 0 ? -along : EARTH_RADIUS_KM - off
-  }, track.count, track.stepS)
+  const dayMs = (day: number) => startMs + day * SECONDS_PER_DAY * 1000
 
   const views = findViews(track, 0, target, greenwich, startMs)
   const contacts = findContacts(track, 0, station, greenwich)
@@ -220,18 +237,27 @@ export function evaluateMission(mission: Mission, startMs = MISSION_START): Miss
   const choose = (list: View[]) => list.find(v => v.daylight && v.detailM <= needs.detailM) ?? list.find(v => v.daylight) ?? null
   let picture = choose(views)
   let deliveredAt = picture ? landing(contacts, picture.best, pictureSeconds) : null
-  let leg = track, legStart = 0
-  const laterContacts = picture ? contacts.filter(c => c.end > picture!.best) : []
+  const legs = [track], laterContacts = picture ? contacts.filter(c => c.end > picture!.best) : []
   for (let day = 1; day < SEARCH_DAYS && deliveredAt === null; day++) {
-    legStart += (leg.count - 1) * leg.stepS
-    leg = continueOrbit(leg, SECONDS_PER_DAY, FAR_STEP_S)
-    picture ??= choose(findViews(leg, legStart, target, greenwich, startMs))
+    const leg = continueOrbit(legs[day - 1], SECONDS_PER_DAY, FAR_STEP_S), from = day * SECONDS_PER_DAY
+    legs.push(leg)
+    picture ??= choose(findViews(leg, from, target, greenwich, startMs))
     if (!picture) continue
-    laterContacts.push(...findContacts(leg, legStart, station, greenwich).filter(c => c.end > picture!.best))
+    laterContacts.push(...findContacts(leg, from, station, greenwich).filter(c => c.end > picture!.best))
     deliveredAt = landing(laterContacts, picture.best, pictureSeconds)
   }
 
-  const battery = flyBattery(track, sunAt, design, picture, deliveredAt)
+  // The battery is followed until the file has landed or the time is up, whichever comes first.
+  const inTime = deliveredAt !== null && deliveredAt <= deadlineS
+  const lastDay = Math.min(legs.length, Math.ceil((inTime ? deliveredAt! : deadlineS) / SECONDS_PER_DAY)) - 1
+  const battery = { lowestPercent: 100, lowestAt: 0 }, chargeAtDawn = [100]
+  let batteryPercent = new Float32Array()
+  for (let day = 0; day <= Math.max(0, lastDay); day++) {
+    const from = day * SECONDS_PER_DAY, flown = flyBattery(legs[day], sunThrough(dayMs(day)), design, chargeAtDawn[day], later(picture, from), shift(deliveredAt, from))
+    chargeAtDawn.push(flown.percent[flown.percent.length - 1])
+    if (flown.lowest < battery.lowestPercent) { battery.lowestPercent = flown.lowest; battery.lowestAt = from + flown.lowestAt }
+    if (day === 0) batteryPercent = flown.percent
+  }
 
   const timed = (id: RequirementId, at: number | null): Requirement => ({
     id, required: deadlineS, computed: at, margin: at === null ? null : deadlineS - at,
@@ -252,22 +278,42 @@ export function evaluateMission(mission: Mission, startMs = MISSION_START): Miss
     },
   ]
   const metCount = requirements.filter(r => r.verdict === 'met').length
+
+  const first: Day = {
+    mission, before: 0, greenwich, sun: sunDirection(startMs), track, eclipses: findEclipses(track, sunThrough(startMs)), views, contacts, picture, deliveredAt, batteryPercent,
+  }
+  const pictureDay = picture && picture.best <= deadlineS ? Math.floor(picture.best / SECONDS_PER_DAY) : 0
   return {
-    mission, periodS: orbitalPeriod(design.altitudeKm), node, greenwich, sun: sunStart, track, eclipses, views, contacts,
-    picture, deliveredAt, battery, requirements, metCount, achieved: metCount === requirements.length,
+    ...first, periodS: orbitalPeriod(design.altitudeKm), node, battery, requirements, metCount, achieved: metCount === requirements.length,
+    shown: pictureDay === 0 ? first : flyDay(mission, pictureDay, legs[pictureDay], dayMs(pictureDay), chargeAtDawn[pictureDay], picture, deliveredAt),
+  }
+}
+
+const shift = (seconds: number | null, by: number) => (seconds === null ? null : seconds - by)
+const later = (view: View | null, by: number) => view && { ...view, start: view.start - by, best: view.best - by, end: view.end - by }
+
+/** A later day of the flight, laid out in the same detail as the first. */
+function flyDay(mission: Mission, before: number, leg: Trajectory, dayMs: number, charge: number, picture: View | null, deliveredAt: number | null): Day {
+  const from = before * SECONDS_PER_DAY, greenwich = greenwichAngle(dayMs), sunAt = sunThrough(dayMs)
+  const track = continueOrbit({ states: leg.states.subarray(0, 6), stepS: leg.stepS, count: 1 }, SECONDS_PER_DAY, STEP_S)
+  const taken = later(picture, from), landed = shift(deliveredAt, from)
+  return {
+    mission, before, greenwich, sun: sunAt(0), track, eclipses: findEclipses(track, sunAt), views: findViews(track, 0, mission.target, greenwich, dayMs),
+    contacts: findContacts(track, 0, mission.station, greenwich), picture: taken, deliveredAt: landed,
+    batteryPercent: flyBattery(track, sunAt, mission.design, charge, taken, landed).percent,
   }
 }
 
 /**
- * The battery over the first day. The array gives its rated power in sunlight while the spacecraft cruises facing the
- * Sun, and nothing while it is turned away to picture or to send. It starts full.
+ * The battery over one day, from the charge it begins with. The array gives its rated power in sunlight while the spacecraft
+ * cruises, as if the cells always faced the Sun then, and nothing while it is turned away to picture or to send.
  */
-function flyBattery(track: Trajectory, sunAt: (t: number) => Vec3, design: Design, picture: View | null, deliveredAt: number | null) {
+function flyBattery(track: Trajectory, sunAt: (t: number) => Vec3, design: Design, charge: number, picture: View | null, deliveredAt: number | null) {
   const percent = new Float32Array(track.count)
   const oneWay = Math.sqrt(SPACECRAFT.roundTripEfficiency)
   const capacity = design.batteryWh * 3600
-  let stored = capacity, lowest = capacity, lowestAt = 0
-  percent[0] = 100
+  let stored = (capacity * charge) / 100, lowest = stored, lowestAt = 0
+  percent[0] = charge
   for (let i = 1; i < track.count; i++) {
     const t = (i - 0.5) * track.stepS
     const o = (i - 1) * 6, n = o + 6, s = track.states
@@ -280,5 +326,5 @@ function flyBattery(track: Trajectory, sunAt: (t: number) => Vec3, design: Desig
     if (stored < lowest) { lowest = stored; lowestAt = i * track.stepS }
     percent[i] = (100 * stored) / capacity
   }
-  return { percent, stepS: track.stepS, lowestPercent: (100 * lowest) / capacity, lowestAt }
+  return { percent, lowest: (100 * lowest) / capacity, lowestAt }
 }
