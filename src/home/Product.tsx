@@ -43,7 +43,7 @@ export default function Product() {
               Design problems are expensive to correct once manufacturing begins, and often impossible to correct in orbit. IkirereSim helps your team find them while the design is still easy to
               change.
             </p>
-            <p className="mt-7"><Link to="/systems#film" className="button">Watch the film</Link></p>
+            <p className="mt-7"><Link to="/systems#film" className="button">Watch the full demonstration</Link></p>
           </div>
         </div>
 

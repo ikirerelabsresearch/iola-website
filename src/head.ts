@@ -18,9 +18,13 @@ const FILM = {
   '@type': 'VideoObject', name: 'IkirereSim: one mission from a sentence to a verdict', description: 'A spacecraft mission over Kigali, defined, designed, simulated and evaluated in IkirereSim.',
   thumbnailUrl: `${SITE_URL}/media/ikirere-sim-poster.jpg`, contentUrl: `${SITE_URL}/media/ikirere-sim.mp4`, uploadDate: '2026-12-10T00:00:00Z', duration: 'PT1M34S', publisher: organization,
 }
+const LAUNCH = {
+  '@type': 'VideoObject', name: 'Ikirere: simulate before you manufacture', description: 'A satellite that has not been built yet flies its mission in IkirereSim, and a battery problem is found and corrected while it is still a design.',
+  thumbnailUrl: `${SITE_URL}/media/ikirere-launch-poster.jpg`, contentUrl: `${SITE_URL}/media/ikirere-launch.mp4`, uploadDate: '2026-12-24T00:00:00Z', duration: 'PT37S', publisher: organization,
+}
 
 function structured(path: string): object[] {
-  if (path === '/') return [ORGANIZATION, { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Ikirere', url: SITE_URL, publisher: organization }, SOFTWARE]
+  if (path === '/') return [ORGANIZATION, { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'Ikirere', url: SITE_URL, publisher: organization }, SOFTWARE, LAUNCH]
   const crumbs = { '@type': 'BreadcrumbList', itemListElement: [['Ikirere', SITE_URL], [PAGES[path].title.split(/ [|:] ?|: /)[0], SITE_URL + path]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }
   return path === '/systems' ? [SOFTWARE, FILM, crumbs] : path === '/about' ? [ORGANIZATION, crumbs] : [crumbs]
 }

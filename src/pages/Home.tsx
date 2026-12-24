@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import Flown from '../home/Flown'
+import Launch from '../home/Launch'
 import Picture from '../home/Picture'
 import Pilot from '../home/Pilot'
 import Product from '../home/Product'
@@ -21,6 +22,7 @@ export default function Home() {
           <Link to="/systems" className="button">Explore IkirereSim</Link>
         </p>
       </Sandbox>
+      <Launch />
       <Who />
       <Product />
       <Flown />
