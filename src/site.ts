@@ -23,7 +23,7 @@ export interface PageMeta {
 
 export const PAGES: Record<string, PageMeta> = {
   '/': {
-    title: 'The mission validation sandbox for satellite builders | Ikirere',
+    title: 'Validate satellite missions in hours, not weeks | Ikirere',
     description: 'IkirereSim is an engineering platform for designing, simulating and validating satellite missions before committing capital to manufacturing.',
     surface: 'night', image: 'home',
   },
@@ -61,6 +61,11 @@ export const PAGES: Record<string, PageMeta> = {
     title: 'Let’s discuss your mission | Ikirere',
     description: 'Request an IkirereSim product demo or technical evaluation, or talk to us about enterprise licensing and partnership.',
     surface: 'bench', image: 'contact',
+  },
+  '/credits': {
+    title: 'Credits | Ikirere',
+    description: 'The music, imagery and data used on the Ikirere website and in its films.',
+    surface: 'bench', image: 'credits',
   },
   '/hardware': {
     title: 'Horizon-1 spacecraft concept | Ikirere',

@@ -50,6 +50,7 @@ export default function Footer() {
       </div>
       <div className="wrap note flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-line py-6">
         <p>© {__BUILD_YEAR__} {COMPANY}</p>
+        <p><Link to="/credits" className="transition-colors hover:text-ink">Credits</Link></p>
       </div>
     </footer>
   )

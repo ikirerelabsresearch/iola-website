@@ -25,6 +25,7 @@ export const routes = [
   { path: '/careers', ...page(() => import('./pages/Careers')) },
   { path: '/updates', ...page(() => import('./pages/Updates')) },
   { path: '/contact', ...page(() => import('./pages/Contact')) },
+  { path: '/credits', ...page(() => import('./pages/Credits')) },
   { path: '/hardware', ...page(() => import('./pages/Hardware')) },
 ]
 export const notFound = page(() => import('./pages/NotFound'))

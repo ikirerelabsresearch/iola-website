@@ -14,9 +14,6 @@ export default function Launch() {
           <Link to="/systems#film" className="button">Watch the full demonstration</Link>
         </div>
         <div className="mt-[clamp(2.5rem,5vw,4rem)]"><Film name="ikirere-launch" title="Ikirere: simulate before you manufacture" length="0:37" captions /></div>
-        <p className="small mt-4 text-ink-2">
-          Music: ‘Supernova’ by <a href="https://www.scottbuckley.com.au" className="link">Scott Buckley</a>, edited, <a href="https://creativecommons.org/licenses/by/4.0/" className="link">CC BY 4.0</a>. The narration is a synthetic voice.
-        </p>
       </div>
     </section>
   )

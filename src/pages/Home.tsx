@@ -13,7 +13,7 @@ export default function Home() {
     <>
       <Sandbox>
         <p className="settle mb-5 max-w-[36em] text-ink-2">IkirereSim is an engineering platform for designing, simulating and validating satellite missions before committing capital to manufacturing.</p>
-        <h1 className="settle text-[clamp(2.35rem,1.25rem+3.1vw,3.9rem)] leading-[1.03] font-medium tracking-[-0.026em]">The mission validation sandbox for satellite builders.</h1>
+        <h1 className="settle text-[clamp(2.35rem,1.25rem+3.1vw,3.9rem)] leading-[1.03] font-medium tracking-[-0.026em]">Validate satellite missions&nbsp;in&nbsp;hours, not&nbsp;weeks.</h1>
         <p className="lead settle mt-6" style={{ '--step': 1 } as CSSProperties}>
           Validate before you engineer.<br />Simulate before you manufacture.<br />Reduce mission risk before committing capital.
         </p>

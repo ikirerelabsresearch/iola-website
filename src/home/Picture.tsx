@@ -103,26 +103,6 @@ export default function Picture() {
           ))}
           <p className="note sm:ml-auto">Choose a place, or drag the frame to look around.</p>
         </div>
-
-        <div className="mt-8">
-          <details className="note">
-            <summary className="link w-fit">Where the pictures of the Earth come from</summary>
-            <div className="mt-3 max-w-[60em] space-y-2">
-              <p>Contains modified Copernicus Sentinel data 2024 (<a className="link" href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice">legal notice</a>), from 15 and 25 July 2024. Its finest detail is 9 m, and one pixel of the camera covers {METRES.toFixed(1)} m.</p>
-              <p>
-                Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights
-                reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
-              </p>
-              <p>
-                © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Zanaga, D., et al., 2022. ESA WorldCover 10 m 2021
-                v200. <a className="link" href="https://doi.org/10.5281/zenodo.7254221">doi.org/10.5281/zenodo.7254221</a>. Licensed under <a className="link" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; modified by IkirereSim.
-              </p>
-              <p>The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind. Licensed under CC BY 4.0; modified by IkirereSim.</p>
-              <p>The globe at the top of this page: NASA Earth Observatory, Blue Marble Next Generation and Black Marble 2016. Its clouds: Reto Stöckli, NASA Goddard Space Flight Center.</p>
-              <p>None of these organisations made, checked or endorses IkirereSim.</p>
-            </div>
-          </details>
-        </div>
       </div>
     </section>
   )
