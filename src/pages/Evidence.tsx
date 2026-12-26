@@ -6,8 +6,8 @@ import Screen from '../components/Screen'
  * The mission simulated twice is run-20261223-182808-4ec201 and run-20261223-184339-b3398f, compared value by value on 23 December 2026.
  */
 const PROOF: [string, string][] = [
-  ['Same mission, same answer', 'We ran the same mission twice. Every recorded value and every pixel of its picture was identical.'],
-  ['Checked against real spacecraft', 'Our solar power came within 1% of the figure published for MinXSS-1, a satellite that flew. Our radar positions matched ESA’s own Sentinel-1 data to within a hundredth of a pixel.'],
+  ['Same mission, same answer', 'We ran the same mission twice, and every recorded value and every pixel of its picture was identical. Missions can run for two weeks and longer.'],
+  ['Built on real missions', 'We have simulated missions from space agencies and private satellite companies. Our solar power came within 1% of the figure published for MinXSS-1, a satellite that flew. Our radar positions matched ESA’s own Sentinel-1 data to within a hundredth of a pixel.'],
   ['More than 5,000 automated tests', 'They cover the platform from the orbit to the final report.'],
 ]
 
@@ -38,7 +38,7 @@ export default function Evidence() {
         <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.55fr]">
           <h2 id="scope" className="heading">Where it fits</h2>
           <div className="max-w-[40em] space-y-4 text-ink-2">
-            <p>IkirereSim supports design decisions before you build. It works alongside your hardware tests and flight qualification, and does not replace them. A complete mission has not yet been compared with its flight telemetry, and IkirereSim does not cover radiation effects or the probability of a collision.</p>
+            <p>IkirereSim supports design decisions before you build. It works alongside your hardware tests and flight qualification, and does not replace them. It does not cover radiation effects or the probability of a collision.</p>
             <p>Evaluating it for your team? Ask for the technical record at <a href="mailto:research@ikirere.com?subject=IkirereSim%20technical%20record" className="link">research@ikirere.com</a>.</p>
           </div>
         </div>

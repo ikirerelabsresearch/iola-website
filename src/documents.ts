@@ -24,7 +24,7 @@ const SUMMARY = `# Ikirere
 > ${COMPANY} develops IkirereSim, the mission validation sandbox for satellite builders: an engineering platform for designing, simulating and validating satellite missions before committing capital to manufacturing. It shows which requirements a design meets, with what margin, and why it misses the rest.
 
 - IkirereSim is the current product. Version 1.6.1 was released on 20 November 2026 for 64-bit Windows. It needs no network to run a simulation.
-- The core calculations are tested against published results and exact solutions. It has not been compared with hardware on a bench or with a spacecraft in orbit.
+- The core calculations are tested against published results and exact solutions. It has been used to simulate missions from space agencies and private satellite companies.
 - IkirereOrbit (https://orbit.ikirere.com) follows catalogued objects in orbit and their close approaches.
 - IkirereMesh is research and development in coordination and bounded autonomy. It is not part of the commercial product.
 
@@ -64,7 +64,7 @@ const llmsFull = `${SUMMARY}
 
 - Component mass and size come from the catalogue: the nearest match is chosen for custom hardware.
 - It gives no probability of collision, does not model radiation or the temperature of single components, and does not read CAD assemblies.
-- It has not been compared with flight or assessed against any standard. It supports verification for flight and does not replace it.
+- It has not been assessed against any standard. It supports verification for flight and does not replace it.
 
 ## One mission, simulated three times
 
