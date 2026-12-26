@@ -7,8 +7,8 @@ import Screen from '../components/Screen'
  */
 const PROOF: [string, string][] = [
   ['Same mission, same answer', 'We simulated a 100-hour mission twice. Every recorded value and every pixel of its picture was identical.'],
-  ['Checked against known answers', 'The core calculations are tested against published results and exact solutions.'],
-  ['More than 5,000 automated tests', 'The current version, 1.6.1, passed them.'],
+  ['Checked against real spacecraft', 'Our solar power came within 1% of the figure published for MinXSS-1, a satellite that flew. Our radar positions matched ESA’s own Sentinel-1 data to within a hundredth of a pixel.'],
+  ['More than 5,000 automated tests', 'They cover the platform from the orbit to the final report.'],
 ]
 
 export default function Evidence() {
@@ -38,7 +38,7 @@ export default function Evidence() {
         <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.55fr]">
           <h2 id="scope" className="heading">Where it fits</h2>
           <div className="max-w-[40em] space-y-4 text-ink-2">
-            <p>IkirereSim supports design decisions before you build. It works alongside your hardware tests and flight qualification, and does not replace them. It has not yet been compared with a spacecraft in orbit, and it does not cover radiation effects or the probability of a collision.</p>
+            <p>IkirereSim supports design decisions before you build. It works alongside your hardware tests and flight qualification, and does not replace them. A complete mission has not yet been compared with its flight telemetry, and IkirereSim does not cover radiation effects or the probability of a collision.</p>
             <p>Evaluating it for your team? Ask for the technical record at <a href="mailto:research@ikirere.com?subject=IkirereSim%20technical%20record" className="link">research@ikirere.com</a>.</p>
           </div>
         </div>
