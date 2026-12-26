@@ -37,7 +37,7 @@ export default function Flown() {
         </div>
         <p className="mt-[clamp(2.5rem,4vw,3.5rem)] flex flex-wrap gap-x-7 gap-y-3">
           <a href={asset('/reports/kigali-in-a-week.html')} className="link">Read the engineering report for the initial design</a>
-          <Link to="/evidence" className="link">Model coverage and validation</Link>
+          <Link to="/evidence" className="link">How it is tested</Link>
         </p>
       </div>
     </section>

@@ -1,12 +1,10 @@
 /** The files written for machines: the site map, and the site in plain text for language models. All of it comes from the same data as the pages. */
 import { FLIGHTS, WINDOW } from './data/flight'
-import { countAt, GROUPS, LEVELS, MODELS } from './data/models'
 import { updates, when } from './data/updates'
 import { COMPANY, PAGES, SITE_URL } from './site'
 
 /** The pages the site points to. */
 const LISTED = Object.entries(PAGES).filter(([, page]) => !page.archived)
-const levelName = (id: string) => LEVELS.find(l => l.id === id)!.name
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -26,7 +24,7 @@ const SUMMARY = `# Ikirere
 > ${COMPANY} develops IkirereSim, the mission validation sandbox for satellite builders: an engineering platform for designing, simulating and validating satellite missions before committing capital to manufacturing. It shows which requirements a design meets, with what margin, and why it misses the rest.
 
 - IkirereSim is the current product. Version 1.6.1 was released on 20 November 2026 for 64-bit Windows. It needs no network to run a simulation.
-- Every model carries a verification record. Of ${MODELS.length} models, ${countAt('reference')} are reference-validated, ${countAt('analytical')} analytical and ${countAt('unverified')} unverified. None has been compared with hardware on a bench or with a spacecraft in orbit.
+- The core calculations are tested against published results and exact solutions. It has not been compared with hardware on a bench or with a spacecraft in orbit.
 - IkirereOrbit (https://orbit.ikirere.com) follows catalogued objects in orbit and their close approaches.
 - IkirereMesh is research and development in coordination and bounded autonomy. It is not part of the commercial product.
 
@@ -45,7 +43,7 @@ ${LISTED.map(([path, page]) => `- [${page.title}](${SITE_URL}${path}): ${page.de
 
 ## More
 
-- [The site in one text, with the full model evidence register](${SITE_URL}/llms-full.txt)
+- [The site in one text](${SITE_URL}/llms-full.txt)
 - [A mission report as IkirereSim writes it](${REPORT}): the first of three simulations over Kigali, whose battery fell below its limit
 
 ## Contact
@@ -75,12 +73,6 @@ Picture Kigali in daylight from a Sun-synchronous orbit at 500 km, bring the fil
 ${FLIGHTS.map(f => `- ${f.name}: a battery of ${f.batteryWh} Wh, ${f.massKg.toFixed(2)} kg of parts, ${f.rescues ? `broke off to recharge ${f.rescues} times` : 'never broke off to recharge'}, lowest charge ${f.lowest.percent.toFixed(1)} %. Mission ${f.achieved ? 'achieved' : 'not achieved'}.`).join('\n')}
 
 IkirereSim's own report of the first simulation: ${REPORT}
-
-## Model evidence register
-
-${LEVELS.map(l => `- ${l.name} (${countAt(l.id)}): ${l.means}`).join('\n')}
-
-${GROUPS.map(g => `### ${g.name}\n\n${g.models.map(m => `- ${m.name} [${levelName(m.level)}]${m.measured ? ` (${m.measured.join(' ')})` : ''}. Computes: ${m.computes} Verification: ${m.checked} Outside its scope: ${m.omits.join('; ')}.`).join('\n')}`).join('\n\n')}
 
 ## Updates
 

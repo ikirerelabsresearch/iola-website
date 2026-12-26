@@ -109,7 +109,7 @@ export default function Systems() {
           <div>
             <h2 id="needs-title" className="heading max-w-[13ch]">Deployment and system requirements</h2>
             <p className="mt-6 max-w-[32em] text-ink-2">IkirereSim runs on your own computers, alongside your specialist tools and formal verification process.</p>
-            <p className="mt-6"><Link to="/evidence" className="link">Model coverage and validation</Link></p>
+            <p className="mt-6"><Link to="/evidence" className="link">How it is tested</Link></p>
           </div>
           <dl className="rows">
             {NEEDS.map(([term, text]) => (

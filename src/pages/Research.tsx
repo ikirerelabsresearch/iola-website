@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import Closing from '../components/Closing'
 import Film from '../components/Film'
 import PageHead from '../components/PageHead'
@@ -10,15 +9,15 @@ const AREAS: [string, string, 'accent' | 'none', string][] = [
   ['Autonomous mission systems', 'Research and development', 'none', 'Planning, coordination, decision-making, learning and safe autonomous operations.'],
   ['Simulation-to-flight systems', 'Research and development', 'none', 'Keeping simulation, ground software and flight software technically consistent.'],
 ]
-/** Comparisons the register says have not been made, and the data each one needs. */
-const WANTED: [string, string, string][] = [
-  ['thermal_network', 'Spacecraft temperatures', 'Temperatures a small satellite recorded in flight, with its orbit, attitude and layout.'],
-  ['orbit_propagation', 'Orbit over longer spans, with drag', 'Precise orbits of a satellite in low Earth orbit, with its mass and cross-section.'],
-  ['communications_link', 'Ground contact', 'Recorded passes over a real station, with their times and signal strength.'],
-  ['attitude_dynamics', 'Attitude and control', 'Telemetry of a real slew: wheel speeds, body rates and pointing.'],
-  ['picture_atmosphere', 'Light reaching the camera', 'The same scene computed by an independent radiative transfer code, or measured from above the atmosphere.'],
-  ['picture_formation', 'The picture as a whole', 'A picture taken in orbit by a camera whose optics and detector are documented.'],
-  ['sar_picture_formation', 'The radar picture as a whole', 'A radar scene that includes a calibrated reflector.'],
+/** Comparisons with measured data we want to make, and the data each one needs. */
+const WANTED: [string, string][] = [
+  ['Spacecraft temperatures', 'Temperatures a small satellite recorded in flight, with its orbit, attitude and layout.'],
+  ['Orbit over longer spans, with drag', 'Precise orbits of a satellite in low Earth orbit, with its mass and cross-section.'],
+  ['Ground contact', 'Recorded passes over a real station, with their times and signal strength.'],
+  ['Attitude and control', 'Telemetry of a real slew: wheel speeds, body rates and pointing.'],
+  ['Light reaching the camera', 'The same scene computed by an independent radiative transfer code, or measured from above the atmosphere.'],
+  ['The picture as a whole', 'A picture taken in orbit by a camera whose optics and detector are documented.'],
+  ['The radar picture as a whole', 'A radar scene that includes a calibrated reflector.'],
 ]
 
 export default function Research() {
@@ -52,12 +51,10 @@ export default function Research() {
             <a href="mailto:research@ikirere.com?subject=Validation%20study%20proposal" className="button solid mt-8">Propose a validation study</a>
           </div>
           <ul className="rows">
-            {WANTED.map(([id, name, data]) => (
-              <li key={id}>
-                <Link to={`/evidence#${id}`} className="group block py-5">
-                  <h3 className="title underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-line-2">{name}</h3>
-                  <p className="mt-1 text-ink-2">{data}</p>
-                </Link>
+            {WANTED.map(([name, data]) => (
+              <li key={name} className="py-5">
+                <h3 className="title">{name}</h3>
+                <p className="mt-1 text-ink-2">{data}</p>
               </li>
             ))}
           </ul>
@@ -97,7 +94,7 @@ export default function Research() {
         </div>
       </section>
 
-      <Closing title="See the evidence behind IkirereSim." to="/evidence" action="Verification &amp; validation">Every model in the current release: what it computes, how it was verified and the scope of that verification.</Closing>
+      <Closing title="See the evidence behind IkirereSim." to="/evidence" action="See the evidence">How IkirereSim is tested, and what every result shows you.</Closing>
     </>
   )
 }

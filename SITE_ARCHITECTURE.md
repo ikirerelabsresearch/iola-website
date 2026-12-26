@@ -4,7 +4,7 @@ React 19 and Tailwind 4 on Vite, written out as static HTML at build time and ho
 
 ```
 pnpm dev      work on the site
-pnpm test     the sandbox's physics, the evidence register and the pilot function
+pnpm test     the sandbox's physics and the pilot function
 pnpm build    check types, build, and write every page as HTML into dist/
 ```
 
@@ -14,7 +14,7 @@ pnpm build    check types, build, and write every page as HTML into dist/
 |---|---|---|
 | `/` | Fly a mission in the browser, see who it is for, the four steps of the product, then what it found in one mission | `src/pages/Home.tsx`, `src/sandbox/`, `src/home/` |
 | `/systems` | IkirereSim in detail | `src/pages/Systems.tsx` |
-| `/evidence` | Every model in the product and how it was checked | `src/pages/Evidence.tsx`, `src/data/models.ts` |
+| `/evidence` | How the product is tested, what a result shows, and where it fits. No model names or methods: those go to customers on request | `src/pages/Evidence.tsx` |
 | `/research`, `/about`, `/careers`, `/updates` | The company | `src/pages/` |
 | `/contact` | Ask for a demo, an evaluation, a licence or a partnership. `?for=demo`, `evaluation`, `licensing` or `partnership` chooses one | `src/pages/Contact.tsx`, `api/pilot.ts` |
 | `/hardware` | Archived: the Horizon-1 concept in 3D. Not linked, and not in the site map | `src/pages/Hardware.tsx` |
@@ -27,7 +27,7 @@ An address that does not exist gets `404.html` with status 404.
 - **A new page:** add it to `src/routes.tsx` and `src/site.ts`. The build stops if either is missing.
 - **News:** `src/data/updates.ts`, newest first.
 - **Who it is for:** `src/home/Who.tsx`, and the same in plain text in `src/documents.ts`. **How an evaluation works:** `src/data/pilot.ts`, for the home page and `/contact`. **People:** `src/data/team.ts`, for `/about`.
-- **A new IkirereSim release:** `src/data/models.ts` for the evidence register (then the lists in `tests/models.test.ts`), what was tested on the whole application in `src/pages/Evidence.tsx`, the version in `src/head.ts` and `src/documents.ts`, and the screens in `public/sim`, listed in `src/components/Screen.tsx`.
+- **A new IkirereSim release:** what was tested on the whole application in `src/pages/Evidence.tsx`, the version in `src/head.ts` and `src/documents.ts`, and the screens in `public/sim`, listed in `src/components/Screen.tsx`.
 - **Share pictures:** `node scripts/share-images.mjs` draws `public/og` again after a headline changes.
 - **Colours and type:** the top of `src/index.css`. There are two surfaces, `.night` and `.bench`; a component reads its colours from the one it stands on. The bar at the top takes on the one passing behind it, so every section of a page needs one of the two.
 

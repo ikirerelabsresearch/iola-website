@@ -7,7 +7,6 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { dirname, extname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
-import { LEVELS, MODELS } from '../src/data/models.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), out = resolve(root, 'public/og')
 const TYPES = { '.webp': 'image/webp', '.woff2': 'font/woff2' }
@@ -17,12 +16,11 @@ const fill = file => `<img class="fill" src="/public/${file}"><div class="shade"
 const right = (file, style) => `<img class="right" src="/public/${file}" style="${style}">`
 const globe = `<img class="globe" src="/public/earth/poster-1400.webp">`
 const screen = name => `<img class="screen" src="/public/sim/${name}-phone.webp">`
-const ladder = `<div class="ladder">${LEVELS.map(l => l.id).filter(id => MODELS.some(m => m.level === id)).reverse().map(id => `<p>${MODELS.filter(m => m.level === id).map(() => `<i class="${id}"></i>`).join('')}</p>`).join('')}</div>`
 
 const CARDS = {
   home: ['Validate satellite missions in&nbsp;hours, not&nbsp;weeks.', globe],
   systems: ['Validate your mission before you engineer.', screen('requirements'), 'narrow'],
-  evidence: ['Verification &amp; validation', ladder],
+  evidence: ['Results you can check.', screen('telemetry'), 'narrow'],
   about: ['Building the software infrastructure behind better satellite missions.', right('media/africa-night-1920.webp', 'height: 820px; left: 210px; top: -70px')],
   research: ['Research must change what we can build.', fill('media/night-limb-1920.webp')],
   careers: ['Work on something that has to survive reality.', right('media/cubesat-release-1920.webp', 'height: 700px; left: 360px; top: -10px'), 'narrow'],
@@ -40,8 +38,7 @@ const STYLE = `
   .fill { position: absolute; width: 100%; height: 100%; object-fit: cover } .shade { position: absolute; inset: 0; background: linear-gradient(72deg, #0f0f10e8 12%, #0f0f1099 48%, #0f0f1000 78%) }
   .globe { position: absolute; width: 780px; right: -245px; top: 6px } .right { position: absolute; mix-blend-mode: screen }
   .narrow h1 { width: 560px } .light { background: #f1f1f2; color: #171717 } .light .right { mix-blend-mode: multiply } .light header b { color: #c98a00 }
-  .screen { position: absolute; left: 640px; top: 96px; height: 560px; border-radius: 14px 0 0; box-shadow: 0 0 0 1px #ededed2e, 0 30px 80px #000 }
-  .ladder { position: absolute; right: 64px; top: 64px; width: 420px; display: grid; gap: 34px } .ladder p { display: flex; flex-wrap: wrap; gap: 8px } .ladder i { width: 30px; height: 30px; border-radius: 4px; background: #4cc38a } .ladder .analytical { background: #6aa6f0 } .ladder .unverified { background: none; border: 2px solid #96969c }`
+  .screen { position: absolute; left: 640px; top: 96px; height: 560px; border-radius: 14px 0 0; box-shadow: 0 0 0 1px #ededed2e, 0 30px 80px #000 }`
 const LOGO = `<svg width="60" height="44" viewBox="0 0 60 44" fill="none" stroke-linecap="round"><path d="M10 34C8 16 22 4 36 6c8 1 13 5 15 9" stroke="#2f7af0" stroke-width="3.4"/><path d="M33 33c10-3 17-9 20-17" stroke="#f2b51d" stroke-width="3.4"/><path d="M4 40c14-10 38-10 52 0" stroke="currentColor" stroke-width="3.6"/><rect x="51" y="5" width="6" height="6" rx="1" transform="rotate(35 54 8)" fill="currentColor"/></svg>`
 
 mkdirSync(out, { recursive: true })

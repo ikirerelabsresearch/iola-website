@@ -33,8 +33,8 @@ export const PAGES: Record<string, PageMeta> = {
     surface: 'night', image: 'systems',
   },
   '/evidence': {
-    title: 'Verification & validation | IkirereSim',
-    description: 'The model register of IkirereSim: what each engineering model computes, how it was verified and the scope of that verification.',
+    title: 'Results you can check | IkirereSim',
+    description: 'How IkirereSim is tested, what every result shows you, and how to try it on a mission you already know.',
     surface: 'bench', image: 'evidence',
   },
   '/about': {

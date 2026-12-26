@@ -6,7 +6,7 @@ const COLUMNS = [
   { heading: 'IkirereSim', links: [
     { label: 'Product', to: '/systems' },
     { label: 'Who it is for', to: '/#who' },
-    { label: 'Verification & validation', to: '/evidence' },
+    { label: 'Evidence', to: '/evidence' },
     { label: 'Request a demo', to: '/contact' },
   ] },
   { heading: 'Research', links: [

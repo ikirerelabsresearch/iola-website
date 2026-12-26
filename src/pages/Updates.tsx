@@ -8,7 +8,7 @@ import { asset } from '../site'
 
 /** Where an entry leads, from what it is about. */
 function Onward({ update: { tags } }: { update: Update }) {
-  if (tags.includes('IkirereSim')) return <><Link to="/systems" className="button">Explore IkirereSim</Link><Link to="/evidence" className="button">Model coverage and validation</Link></>
+  if (tags.includes('IkirereSim')) return <><Link to="/systems" className="button">Explore IkirereSim</Link><Link to="/evidence" className="button">How it is tested</Link></>
   if (tags.includes('IkirereOrbit')) return <a href="https://orbit.ikirere.com" target="_blank" rel="noopener" className="button">Open IkirereOrbit</a>
   return null
 }
