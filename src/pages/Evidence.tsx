@@ -6,7 +6,7 @@ import Screen from '../components/Screen'
  * The mission simulated twice is run-20261223-182808-4ec201 and run-20261223-184339-b3398f, compared value by value on 23 December 2026.
  */
 const PROOF: [string, string][] = [
-  ['Same mission, same answer', 'We simulated a 100-hour mission twice. Every recorded value and every pixel of its picture was identical.'],
+  ['Same mission, same answer', 'We ran the same mission twice. Every recorded value and every pixel of its picture was identical.'],
   ['Checked against real spacecraft', 'Our solar power came within 1% of the figure published for MinXSS-1, a satellite that flew. Our radar positions matched ESA’s own Sentinel-1 data to within a hundredth of a pixel.'],
   ['More than 5,000 automated tests', 'They cover the platform from the orbit to the final report.'],
 ]
